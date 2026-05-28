@@ -23,7 +23,7 @@ end
 
 ## Custom indexers
 ### `self.foo`
-If `foo` is a field or method of the object, returns either the field or `REMethodDefinition` if it exists.
+If `foo` is a field or method of the object, returns either the field or [REMethodDefinition](types/REMethodDefinition.md) if it exists.
 
 ### `self:foo(bar, baz)`
 If `foo` is a method of the object, calls `foo` with the supplied arguments.

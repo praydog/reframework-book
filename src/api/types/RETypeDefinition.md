@@ -15,22 +15,22 @@ Returns the type name. Does not contain namespace.
 Returns the namespace this type is contained in.
 
 ### `self:get_method(name)`
-Returns an `REMethodDefinition`. To be used in things like `sdk.hook`.
+Returns an [REMethodDefinition](types/REMethodDefinition.md). To be used in things like `sdk.hook`.
 
 The full function prototype can be supplied to get an overloaded function.
 
 Example: `foo:get_method("Bar(System.Int32, System.Single)")`
 
 ### `self:get_methods()`
-Returns a list of `REMethodDefinition`
+Returns a list of [REMethodDefinition](types/REMethodDefinition.md)
 
 Filters out methods that are potentially just stubs or null.
 
 ### `self:get_field(name)`
-Returns an `REField`.
+Returns an [REField](types/REField.md).
 
 ### `self:get_fields()`
-Returns a list of `REField`
+Returns a list of [REField](types/REField.md)
 
 ### `self:get_parent_type()`
 Returns the `RETypeDefinition` this type inherits from.

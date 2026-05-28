@@ -36,7 +36,7 @@ Triggers `function` when a GUI element is being drawn.
 
 Requires that a `bool` is returned in `on_pre_gui_draw_element`. When `false` is returned, the GUI element is not drawn.
 
-`element` is an `REComponent*`.
+`element` is an [REComponent](types/REComponent.md)*.
 
 Example:
 ```

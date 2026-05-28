@@ -104,7 +104,7 @@ Returns a fully constructed [REManagedObject](types/REManagedObject.md) of type 
 Returns a fully constructed [REManagedObject](types/REManagedObject.md) of type `System.Double` given the `value`.
 
 ### `sdk.create_resource(typename, resource_path)`
-Returns an `REResource`.
+Returns an [REResource](types/REResource.md).
 
 If the typename does not correctly correspond to the resource file or is not a resource type, `nil` will be returned.
 

@@ -1,6 +1,6 @@
 `RETransform` is the basic building block of all GameObjects, they always contain one. 
 
-Inherits from `REComponent`.
+Inherits from [REComponent](types/REComponent.md).
 
 ## Methods
 ### `self:calculate_base_transform(joint)`

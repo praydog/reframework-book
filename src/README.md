@@ -60,7 +60,7 @@ Anything under `TDB Methods` or `TDB Fields` of something within the `ObjectExpl
 
 You **CANNOT** use the `Reflection Methods` or `Reflection Properties` yet without direct memory reading/writing, only the TDB versions are fully supported.
 
-Good APIs to start on: [sdk](https://github.com/praydog/REFramework/wiki/sdk) and [re](https://github.com/praydog/REFramework/wiki/re)
+Good APIs to start on: [sdk](api/sdk.md) and [re](api/re.md)
 
 [Example Scripts](examples/Example-Scripts.md)
 
