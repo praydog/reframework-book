@@ -140,7 +140,8 @@
 
                 <div id="content" class="content">
                     <main>
-                        <p>This is the filesystem API. REFramework restricts scripts from unrestricted access to a user's system. All file APIs focus on safe subdirectories.</p>
+                        <h1 id="fs"><a class="header" href="#fs">fs</a></h1>
+<p>This is the filesystem API. REFramework restricts scripts from unrestricted access to a user's system. All file APIs focus on safe subdirectories.</p>
 <p>In newer builds of REFramework, the <code>io</code> API is supported with safety wrapping. <code>io.popen</code> is explicitly disabled (returns <code>nil</code>).</p>
 <h2 id="path-safety-rules"><a class="header" href="#path-safety-rules">Path Safety Rules</a></h2>
 <p>All file APIs (<code>fs.read</code>, <code>fs.write</code>, <code>fs.glob</code>, <code>io.open</code>, <code>io.lines</code>, <code>io.input</code>, <code>io.output</code>, <code>require</code>, <code>package.loadlib</code>) enforce the following rules:</p>

@@ -1524,7 +1524,7 @@ return test
 -- Now you can call module1.foo()
 module1.foo()
 </code></pre>
-<div style="break-before: page; page-break-before: always;"></div><h2 id="lua-standard-libraries"><a class="header" href="#lua-standard-libraries">Lua Standard Libraries</a></h2>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="lua-standard-libraries"><a class="header" href="#lua-standard-libraries">Lua Standard Libraries</a></h1>
 <p>The following Lua standard libraries are available:</p>
 <table><thead><tr><th>Library</th><th>Status</th></tr></thead><tbody>
 <tr><td><code>base</code></td><td>Available</td></tr>
@@ -1555,7 +1555,8 @@ module1.foo()
 <li><code>debug.getregistry</code></li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="apis"><a class="header" href="#apis">APIs</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><p>Methods to be used on <a href="api/../re.html#reon_framefunction">re.on_frame</a> or <a href="api/../re.html#reon_draw_uifunction">re.on_draw_ui</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="draw"><a class="header" href="#draw">draw</a></h1>
+<p>Methods to be used on <a href="api/../re.html#reon_framefunction">re.on_frame</a> or <a href="api/../re.html#reon_draw_uifunction">re.on_draw_ui</a>.</p>
 <p>If you need more rendering functionality, check out the REFramework plugin <a href="https://github.com/cursey/reframework-d2d">reframework-d2d</a></p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="drawworld_to_screenworld_pos"><a class="header" href="#drawworld_to_screenworld_pos"><code>draw.world_to_screen(world_pos)</code></a></h3>
@@ -1603,7 +1604,8 @@ Draws a 3D capsule with a 2D approximation in world space.</p>
 </video>
 <h3 id="drawcubematrix"><a class="header" href="#drawcubematrix"><code>draw.cube(matrix)</code></a></h3>
 <h3 id="drawgridmatrix-size"><a class="header" href="#drawgridmatrix-size"><code>draw.grid(matrix, size)</code></a></h3>
-<div style="break-before: page; page-break-before: always;"></div><p>This is the filesystem API. REFramework restricts scripts from unrestricted access to a user's system. All file APIs focus on safe subdirectories.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="fs"><a class="header" href="#fs">fs</a></h1>
+<p>This is the filesystem API. REFramework restricts scripts from unrestricted access to a user's system. All file APIs focus on safe subdirectories.</p>
 <p>In newer builds of REFramework, the <code>io</code> API is supported with safety wrapping. <code>io.popen</code> is explicitly disabled (returns <code>nil</code>).</p>
 <h2 id="path-safety-rules"><a class="header" href="#path-safety-rules">Path Safety Rules</a></h2>
 <p>All file APIs (<code>fs.read</code>, <code>fs.write</code>, <code>fs.glob</code>, <code>io.open</code>, <code>io.lines</code>, <code>io.input</code>, <code>io.output</code>, <code>require</code>, <code>package.loadlib</code>) enforce the following rules:</p>
@@ -1650,7 +1652,8 @@ end
 <p>Reads <code>filename</code> and returns the data as a string.</p>
 <h3 id="fswritefilename-data"><a class="header" href="#fswritefilename-data"><code>fs.write(filename, data)</code></a></h3>
 <p>Writes <code>data</code> to <code>filename</code>. <code>data</code> is a string.</p>
-<div style="break-before: page; page-break-before: always;"></div><p>Bindings for ImGui. Can be used in the <a href="api/../re.html#reon_draw_uifunction">re.on_draw_ui</a> callback.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="imgui"><a class="header" href="#imgui">imgui</a></h1>
+<p>Bindings for ImGui. Can be used in the <a href="api/../re.html#reon_draw_uifunction">re.on_draw_ui</a> callback.</p>
 <p>Some methods can be used in <a href="api/../re.html#reon_framefunction">re.on_frame</a> if <a href="api/imgui.html#imguibegin_windowname-open-flags">imgui.begin_window</a>/<a href="api/imgui.html#imguiend_window">imgui.end_window</a> is used.</p>
 <p>Example:</p>
 <pre><code>local thing = 1
@@ -2119,7 +2122,8 @@ end)
 <li><code>self:path_bezier_quadratic_curve_to(p2, p3, num_segments)</code> — Adds a quadratic Bezier curve to the path.</li>
 <li><code>self:path_rect(min, max, rounding, flags)</code> — Adds a rectangle to the current path.</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><p>Bindings for <a href="https://github.com/Nelarius/imnodes">ImNodes</a>. Can be used in the <a href="api/../re.html#reon_framefunction">re.on_frame</a> callback.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="imnodes"><a class="header" href="#imnodes">imnodes</a></h1>
+<p>Bindings for <a href="https://github.com/Nelarius/imnodes">ImNodes</a>. Can be used in the <a href="api/../re.html#reon_framefunction">re.on_frame</a> callback.</p>
 <p>Real world examples can be found in the <a href="https://github.com/praydog/RE-BHVT-Editor">BHVT Editor</a></p>
 <video width="640" height="480" controls>
 <source src="https://user-images.githubusercontent.com/2909949/178182705-7f4e31bb-9be4-4a9f-8a9e-951a9668da32.mp4" type="video/mp4">
@@ -2194,13 +2198,14 @@ end)
 <h3 id="imnodesis_link_destroyed"><a class="header" href="#imnodesis_link_destroyed"><code>imnodes.is_link_destroyed</code></a></h3>
 <h3 id="imnodesget_selected_nodes"><a class="header" href="#imnodesget_selected_nodes"><code>imnodes.get_selected_nodes</code></a></h3>
 <h3 id="imnodesget_selected_links"><a class="header" href="#imnodesget_selected_links"><code>imnodes.get_selected_links</code></a></h3>
-<div style="break-before: page; page-break-before: always;"></div><h2 id="imguizmo"><a class="header" href="#imguizmo">imguizmo</a></h2>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="imguizmo"><a class="header" href="#imguizmo">imguizmo</a></h1>
 <p>APIs for Imguizmo. For drawing widgets, see the <a href="api/draw.html">draw</a> API.</p>
 <h3 id="imguizmois_over"><a class="header" href="#imguizmois_over"><code>imguizmo.is_over()</code></a></h3>
 <p>Returns true if any imguizmo element is being hovered by the user.</p>
 <h3 id="imguizmois_using"><a class="header" href="#imguizmois_using"><code>imguizmo.is_using()</code></a></h3>
 <p>Returns true if any imguizmo element is being edited by the user.</p>
-<div style="break-before: page; page-break-before: always;"></div><p>Functions for converting Lua values to/from JSON. Useful for saving configuration setting tables (ideally in a <a href="api/re.html#reon_config_savefunction">config save callback</a>), importing data that users are intended to edit externally, and storing large data structures outside your Lua code.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="json"><a class="header" href="#json">json</a></h1>
+<p>Functions for converting Lua values to/from JSON. Useful for saving configuration setting tables (ideally in a <a href="api/re.html#reon_config_savefunction">config save callback</a>), importing data that users are intended to edit externally, and storing large data structures outside your Lua code.</p>
 <p>The <code>indent</code> parameter is an integer specifying the number of spaces to indent with when dumping tables. 0 disables indentation, and -1 also disables line breaks.</p>
 <p>Supports Lua's boolean, number, string, and table (see warning below) types. Other types will be converted to <code>nil</code>, stored as JSON <code>null</code>s. Due to JSON limitations, non-string table keys will be converted to strings (if numbers) or an empty string (if another type), unless the table is a sequence (consecutive integer keys, starting at 1; see the <a href="https://www.lua.org/manual/5.4/manual.html#3.4.7">lua manual</a> for more details). Sequences are stored as JSON arrays.</p>
 <p><strong>WARNING:</strong> Care should be taken when storing non-sequence tables with numeric keys, as those keys will be converted to strings. Extra work must be done to convert those keys back into numbers.</p>
@@ -2225,7 +2230,8 @@ local function f() end
 <p>Loads a JSON file identified by <code>filepath</code> relative to the <code>reframework/data</code> subdirectory and returns it as a Lua value (usually a table). Returns <code>nil</code> if the file does not exist.</p>
 <h3 id="jsondump_filefilepath-value-indent"><a class="header" href="#jsondump_filefilepath-value-indent"><code>json.dump_file(filepath, value, [indent])</code></a></h3>
 <p>Takes a Lua value (usually a table), and turns it into a JSON file identified as <code>filepath</code> relative to the <code>reframework/data</code> subdirectory.  Returns <code>true</code> if the dump was successful, <code>false</code> otherwise. If unspecified, <code>indent</code> will default to 4</p>
-<div style="break-before: page; page-break-before: always;"></div><p>Tools for logging to REFramework's log.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="log"><a class="header" href="#log">log</a></h1>
+<p>Tools for logging to REFramework's log.</p>
 <h2 id="methods-4"><a class="header" href="#methods-4">Methods</a></h2>
 <h3 id="loginfotext"><a class="header" href="#loginfotext"><code>log.info(text)</code></a></h3>
 <h3 id="logwarntext"><a class="header" href="#logwarntext"><code>log.warn(text)</code></a></h3>
@@ -2234,7 +2240,8 @@ local function f() end
 <h3 id="logerrortext"><a class="header" href="#logerrortext"><code>log.error(text)</code></a></h3>
 <h3 id="logset_levellevel"><a class="header" href="#logset_levellevel"><code>log.set_level(level)</code></a></h3>
 <p>Sets the minimum log level. <code>level</code> is a string: <code>&quot;info&quot;</code>, <code>&quot;warn&quot;</code>, <code>&quot;error&quot;</code>, or <code>&quot;debug&quot;</code>. Messages below this level will not be logged.</p>
-<div style="break-before: page; page-break-before: always;"></div><p>Contains some utility functions and callback creators.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="re-callbacks"><a class="header" href="#re-callbacks">re (Callbacks)</a></h1>
+<p>Contains some utility functions and callback creators.</p>
 <h2 id="methods-5"><a class="header" href="#methods-5">Methods</a></h2>
 <h3 id="remsgtext"><a class="header" href="#remsgtext"><code>re.msg(text)</code></a></h3>
 <p>Creates a MessageBox with <code>text</code>. Note that this will pause game execution until the user presses OK.</p>
@@ -2656,9 +2663,11 @@ FinalizeDialog
 FinalizeMixer
 FinalizeGameCore
 </code></pre>
-<div style="break-before: page; page-break-before: always;"></div><h3 id="reframeworksave_config"><a class="header" href="#reframeworksave_config"><code>reframework:save_config()</code></a></h3>
-<p>Triggers REFramework to save its configuration.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="reframework"><a class="header" href="#reframework">reframework</a></h1>
+<p>Contains some utility functions and callback creators.</p>
 <h2 id="methods-6"><a class="header" href="#methods-6">Methods</a></h2>
+<h3 id="reframeworksave_config"><a class="header" href="#reframeworksave_config"><code>reframework:save_config()</code></a></h3>
+<p>Triggers REFramework to save its configuration.</p>
 <h3 id="reframeworkis_drawing_ui"><a class="header" href="#reframeworkis_drawing_ui"><code>reframework:is_drawing_ui()</code></a></h3>
 <p>Returns <code>true</code> if the REFramework menu is open.</p>
 <h3 id="reframeworkget_game_name"><a class="header" href="#reframeworkget_game_name"><code>reframework:get_game_name()</code></a></h3>
@@ -2695,7 +2704,8 @@ FinalizeGameCore
 <p>Returns the date that REFramework was built (mm/dd/yyyy).</p>
 <h3 id="reframeworkget_build_time"><a class="header" href="#reframeworkget_build_time"><code>reframework:get_build_time()</code></a></h3>
 <p>Returns the time that REFramework was built.</p>
-<div style="break-before: page; page-break-before: always;"></div><p>Main starting point for most things.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="sdk"><a class="header" href="#sdk">sdk</a></h1>
+<p>Main starting point for most things.</p>
 <h2 id="methods-7"><a class="header" href="#methods-7">Methods</a></h2>
 <h3 id="sdkget_tdb_version"><a class="header" href="#sdkget_tdb_version"><code>sdk.get_tdb_version()</code></a></h3>
 <p>Returns the version of the type database. A good approximation of the version of the RE Engine the game is running on.</p>
@@ -2932,7 +2942,8 @@ If <code>obj</code> is already a ValueType, it is returned unchanged.</li>
 <li><code>sdk.PreHookResult.CALL_ORIGINAL</code></li>
 <li><code>sdk.PreHookResult.SKIP_ORIGINAL</code></li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><p>Bindings to access VR from lua.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="vrmod"><a class="header" href="#vrmod">vrmod</a></h1>
+<p>Bindings to access VR from lua.</p>
 <h2 id="methods-8"><a class="header" href="#methods-8">Methods</a></h2>
 <h3 id="vrmodget_controllers"><a class="header" href="#vrmodget_controllers"><code>vrmod:get_controllers()</code></a></h3>
 <p>Returns a list of device indices for the active controllers.</p>
@@ -2998,7 +3009,8 @@ If <code>obj</code> is already a ValueType, it is returned unchanged.</li>
 <p>Applies the headset's transform to the given rotation and position. Both parameters are in and out parameters.</p>
 <h3 id="vrmodapply_haptic_vibrationseconds_from_now-duration-frequency-amplitude-source"><a class="header" href="#vrmodapply_haptic_vibrationseconds_from_now-duration-frequency-amplitude-source"><code>vrmod:apply_haptic_vibration(seconds_from_now, duration, frequency, amplitude, source)</code></a></h3>
 <h3 id="vrmodget_last_render_matrix"><a class="header" href="#vrmodget_last_render_matrix"><code>vrmod:get_last_render_matrix()</code></a></h3>
-<div style="break-before: page; page-break-before: always;"></div><p>Gives access to some of the Object Explorer's UI display. Can be called from any Lua context.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="object_explorer"><a class="header" href="#object_explorer">object_explorer</a></h1>
+<p>Gives access to some of the Object Explorer's UI display. Can be called from any Lua context.</p>
 <h2 id="methods-9"><a class="header" href="#methods-9">Methods</a></h2>
 <h3 id="object_explorerhandle_addressaddr"><a class="header" href="#object_explorerhandle_addressaddr"><code>object_explorer:handle_address(addr)</code></a></h3>
 <p>Same as typing in the address in the Object Explorer.</p>
@@ -3033,7 +3045,8 @@ sdk.hook(
 )
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="types"><a class="header" href="#types">Types</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><p>There are 3 <code>VectorXf</code> types:</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="vectorxf"><a class="header" href="#vectorxf">VectorXf</a></h1>
+<p>There are 3 <code>VectorXf</code> types:</p>
 <ul>
 <li><code>Vector2f</code></li>
 <li><code>Vector3f</code></li>
@@ -3096,7 +3109,8 @@ sdk.hook(
 <p><code>VectorXf</code> subtraction.</p>
 <h3 id="vectorxf--scalar"><a class="header" href="#vectorxf--scalar"><code>VectorXf * scalar</code></a></h3>
 <p><code>VectorXf</code> <code>scalar</code> multiplication.</p>
-<div style="break-before: page; page-break-before: always;"></div><h2 id="constructors"><a class="header" href="#constructors">Constructors</a></h2>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="matrix4x4f"><a class="header" href="#matrix4x4f">Matrix4x4f</a></h1>
+<h2 id="constructors"><a class="header" href="#constructors">Constructors</a></h2>
 <h3 id="matrix4x4fnew"><a class="header" href="#matrix4x4fnew"><code>Matrix4x4f.new()</code></a></h3>
 <p>Creates a zero matrix.</p>
 <h3 id="matrix4x4fnewcol1-col2-col3-col4"><a class="header" href="#matrix4x4fnewcol1-col2-col3-col4"><code>Matrix4x4f.new(col1, col2, col3, col4)</code></a></h3>
@@ -3128,7 +3142,8 @@ sdk.hook(
 <p><code>Matrix4x4f</code> element indexing (read). Valid range is <code>[0, 4)</code>. Returns a <a href="api/types/types/VectorXf.html">Vector4f</a>.</p>
 <h3 id="matrix4x4fi--vector4f"><a class="header" href="#matrix4x4fi--vector4f"><code>Matrix4x4f[i] = Vector4f</code></a></h3>
 <p><code>Matrix4x4f</code> element assignment (write). Sets row <code>i</code> to the given <a href="api/types/types/VectorXf.html">Vector4f</a>.</p>
-<div style="break-before: page; page-break-before: always;"></div><h2 id="constructors-1"><a class="header" href="#constructors-1">Constructors</a></h2>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="quaternion"><a class="header" href="#quaternion">Quaternion</a></h1>
+<h2 id="constructors-1"><a class="header" href="#constructors-1">Constructors</a></h2>
 <h3 id="quaternionnew"><a class="header" href="#quaternionnew"><code>Quaternion.new()</code></a></h3>
 <p>Creates a zero quaternion.</p>
 <h3 id="quaternionneww-x-y-z"><a class="header" href="#quaternionneww-x-y-z"><code>Quaternion.new(w, x, y, z)</code></a></h3>
@@ -3181,11 +3196,13 @@ sdk.hook(
 <p><code>Quaternion</code> element indexing (read). Valid range is <code>[0, 4)</code>.</p>
 <h3 id="quaternioni--float"><a class="header" href="#quaternioni--float"><code>Quaternion[i] = float</code></a></h3>
 <p><code>Quaternion</code> element assignment (write). Sets component <code>i</code> to the given float.</p>
-<div style="break-before: page; page-break-before: always;"></div><p><code>REComponents</code> are fundamental building blocks for all <code>GameObjects</code>. They can be removed and added at runtime to <code>GameObjects</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="recomponent"><a class="header" href="#recomponent">REComponent</a></h1>
+<p><code>REComponents</code> are fundamental building blocks for all <code>GameObjects</code>. They can be removed and added at runtime to <code>GameObjects</code>.</p>
 <p>Inherits from <a href="api/types/types/REManagedObject.html">REManagedObject</a>.</p>
 <h2 id="methods-13"><a class="header" href="#methods-13">Methods</a></h2>
 <p>None at the moment.</p>
-<div style="break-before: page; page-break-before: always;"></div><h2 id="methods-14"><a class="header" href="#methods-14">Methods</a></h2>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="refield"><a class="header" href="#refield">REField</a></h1>
+<h2 id="methods-14"><a class="header" href="#methods-14">Methods</a></h2>
 <h3 id="selfget_name"><a class="header" href="#selfget_name"><code>self:get_name()</code></a></h3>
 <h3 id="selfget_type"><a class="header" href="#selfget_type"><code>self:get_type()</code></a></h3>
 <p>Returns an <a href="api/types/types/RETypeDefinition.html">RETypeDefinition</a>*.</p>
@@ -3203,7 +3220,8 @@ sdk.hook(
 <li><a href="api/types/types/REManagedObject.html">REManagedObject</a>*</li>
 <li><code>void*</code> pointing to a <a href="api/types/types/REManagedObject.html">REManagedObject</a> or <a href="api/types/types/ValueType.html">ValueType</a></li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><p>REManagedObjects are the basic building blocks of most types in the engine (unless they're native types).</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="remanagedobject"><a class="header" href="#remanagedobject">REManagedObject</a></h1>
+<p>REManagedObjects are the basic building blocks of most types in the engine (unless they're native types).</p>
 <p>They are returned from methods like:</p>
 <ul>
 <li><a href="api/types/../sdk.html#sdkcall_native_funcobject-type_definition-method_name-args">sdk.call_native_func</a></li>
@@ -3285,7 +3303,8 @@ end
 <h3 id="selfwrite_qwordoffset-value"><a class="header" href="#selfwrite_qwordoffset-value"><code>self:write_qword(offset, value)</code></a></h3>
 <h3 id="selfwrite_floatoffset-value"><a class="header" href="#selfwrite_floatoffset-value"><code>self:write_float(offset, value)</code></a></h3>
 <h3 id="selfwrite_doubleoffset-value"><a class="header" href="#selfwrite_doubleoffset-value"><code>self:write_double(offset, value)</code></a></h3>
-<div style="break-before: page; page-break-before: always;"></div><p>Method descriptor.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="remethoddefinition"><a class="header" href="#remethoddefinition">REMethodDefinition</a></h1>
+<p>Method descriptor.</p>
 <h2 id="methods-16"><a class="header" href="#methods-16">Methods</a></h2>
 <h3 id="selfget_name-1"><a class="header" href="#selfget_name-1"><code>self:get_name()</code></a></h3>
 <h3 id="selfget_return_type"><a class="header" href="#selfget_return_type"><code>self:get_return_type()</code></a></h3>
@@ -3305,7 +3324,8 @@ end
 <h3 id="selfcallobj-args"><a class="header" href="#selfcallobj-args"><code>self:call(obj, args...)</code></a></h3>
 <p>Equivalent to calling <code>obj:call(args...)</code></p>
 <p>Can also use <code>self(obj, args...)</code></p>
-<div style="break-before: page; page-break-before: always;"></div><p>Type descriptor for objects in the RE Engine. </p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="retypedefinition"><a class="header" href="#retypedefinition">RETypeDefinition</a></h1>
+<p>Type descriptor for objects in the RE Engine.</p>
 <p>Returned from things like <code>REManagedObject:get_type_definition()</code> or <code>sdk.find_type_definition(name)</code></p>
 <h2 id="methods-17"><a class="header" href="#methods-17">Methods</a></h2>
 <h3 id="selfget_full_name"><a class="header" href="#selfget_full_name"><code>self:get_full_name()</code></a></h3>
@@ -3363,7 +3383,8 @@ end
 <h2 id="meta-methods-4"><a class="header" href="#meta-methods-4">Meta-methods</a></h2>
 <h3 id="retypedefinition--retypedefinition"><a class="header" href="#retypedefinition--retypedefinition"><code>RETypeDefinition == RETypeDefinition</code></a></h3>
 <p>Compares two RETypeDefinitions for equality. Returns <code>true</code> if they represent the same type.</p>
-<div style="break-before: page; page-break-before: always;"></div><p><code>RETransform</code> is the basic building block of all GameObjects, they always contain one. </p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="retransform"><a class="header" href="#retransform">RETransform</a></h1>
+<p><code>RETransform</code> is the basic building block of all GameObjects, they always contain one.</p>
 <p>Inherits from <a href="api/types/types/REComponent.html">REComponent</a>.</p>
 <h2 id="methods-18"><a class="header" href="#methods-18">Methods</a></h2>
 <h3 id="selfcalculate_base_transformjoint"><a class="header" href="#selfcalculate_base_transformjoint"><code>self:calculate_base_transform(joint)</code></a></h3>
@@ -3383,7 +3404,8 @@ end
 <p>Applies T-pose to a list of joints. Takes a Lua table of REJoint objects and an optional parent depth offset.</p>
 <h3 id="selfhook_updatefn"><a class="header" href="#selfhook_updatefn"><code>self:hook_update(fn)</code></a></h3>
 <p>Registers a Lua function to be called every frame for this specific transform. Useful for per-frame transform manipulation without a global update hook.</p>
-<div style="break-before: page; page-break-before: always;"></div><h2 id="methods-19"><a class="header" href="#methods-19">Methods</a></h2>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="reresource"><a class="header" href="#reresource">REResource</a></h1>
+<h2 id="methods-19"><a class="header" href="#methods-19">Methods</a></h2>
 <h3 id="selfadd_ref-1"><a class="header" href="#selfadd_ref-1"><code>self:add_ref()</code></a></h3>
 <p>Adds a reference to <code>self</code>. <code>REResource</code> types are not automatically reference counted like <a href="api/types/types/REManagedObject.html">REManagedObject</a>.</p>
 <h3 id="selfrelease-1"><a class="header" href="#selfrelease-1"><code>self:release()</code></a></h3>
@@ -3395,7 +3417,8 @@ end
 <pre><code class="language-lua">local res = sdk.create_resource(&quot;via.motion.MotionFsm2Resource&quot;, &quot;_Chainsaw/AppSystem/Character/ch0Common/Motion/Fsm/ch0Common.motfsm2&quot;):add_ref()
 local holder = res:create_holder(&quot;via.motion.MotionFsm2ResourceHolder&quot;):add_ref()
 </code></pre>
-<div style="break-before: page; page-break-before: always;"></div><p>Easy-to-use wrapper over <code>System.Array</code>. Functions calls that return arrays or objects will automatically get converted to <code>SystemArray</code> types if eligible.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="systemarray"><a class="header" href="#systemarray">SystemArray</a></h1>
+<p>Easy-to-use wrapper over <code>System.Array</code>. Functions calls that return arrays or objects will automatically get converted to <code>SystemArray</code> types if eligible.</p>
 <p>Inherits from <a href="api/types/types/REManagedObject.html">REManagedObject</a>.</p>
 <h2 id="notes"><a class="header" href="#notes">Notes</a></h2>
 <p>Do not use <code>ipairs</code> on <code>SystemArray</code> types. Use <code>pairs</code> instead, unless you return the elements in a lua array via <code>get_elements()</code>. Using <code>ipairs</code> will skip the first element and go past the end of the array.</p>
@@ -3408,9 +3431,10 @@ local holder = res:create_holder(&quot;via.motion.MotionFsm2ResourceHolder&quot;
 <h3 id="selfget_size-1"><a class="header" href="#selfget_size-1"><code>self:get_size()</code></a></h3>
 <p>Returns the size of the array.</p>
 <h2 id="meta-methods-5"><a class="header" href="#meta-methods-5">Meta-methods</a></h2>
-<h3 id="systemarray"><a class="header" href="#systemarray"><code>SystemArray[]</code></a></h3>
+<h3 id="systemarray-1"><a class="header" href="#systemarray-1"><code>SystemArray[]</code></a></h3>
 <p>Wrapper for <code>self:get_element(index)</code></p>
-<div style="break-before: page; page-break-before: always;"></div><p>Container for unknown ValueTypes.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="valuetype"><a class="header" href="#valuetype">ValueType</a></h1>
+<p>Container for unknown ValueTypes.</p>
 <h2 id="methods-21"><a class="header" href="#methods-21">Methods</a></h2>
 <h3 id="valuetypenewtype_definition"><a class="header" href="#valuetypenewtype_definition"><code>ValueType.new(type_definition)</code></a></h3>
 <h3 id="selfcallname-args"><a class="header" href="#selfcallname-args"><code>self:call(name, args...)</code></a></h3>

@@ -140,7 +140,8 @@
 
                 <div id="content" class="content">
                     <main>
-                        <p>Functions for converting Lua values to/from JSON. Useful for saving configuration setting tables (ideally in a <a href="re.html#reon_config_savefunction">config save callback</a>), importing data that users are intended to edit externally, and storing large data structures outside your Lua code.</p>
+                        <h1 id="json"><a class="header" href="#json">json</a></h1>
+<p>Functions for converting Lua values to/from JSON. Useful for saving configuration setting tables (ideally in a <a href="re.html#reon_config_savefunction">config save callback</a>), importing data that users are intended to edit externally, and storing large data structures outside your Lua code.</p>
 <p>The <code>indent</code> parameter is an integer specifying the number of spaces to indent with when dumping tables. 0 disables indentation, and -1 also disables line breaks.</p>
 <p>Supports Lua's boolean, number, string, and table (see warning below) types. Other types will be converted to <code>nil</code>, stored as JSON <code>null</code>s. Due to JSON limitations, non-string table keys will be converted to strings (if numbers) or an empty string (if another type), unless the table is a sequence (consecutive integer keys, starting at 1; see the <a href="https://www.lua.org/manual/5.4/manual.html#3.4.7">lua manual</a> for more details). Sequences are stored as JSON arrays.</p>
 <p><strong>WARNING:</strong> Care should be taken when storing non-sequence tables with numeric keys, as those keys will be converted to strings. Extra work must be done to convert those keys back into numbers.</p>
