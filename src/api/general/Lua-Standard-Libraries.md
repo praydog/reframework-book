@@ -1,4 +1,4 @@
-## Lua Standard Libraries
+# Lua Standard Libraries
 
 The following Lua standard libraries are available:
 

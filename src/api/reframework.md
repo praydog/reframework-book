@@ -2,9 +2,11 @@
 
 Contains some utility functions and callback creators.
 
-### `reframework:save_config()`
-
 ## Methods
+
+### `reframework:save_config()`
+Triggers REFramework to save its configuration.
+
 ### `reframework:is_drawing_ui()`
 Returns `true` if the REFramework menu is open.
 
