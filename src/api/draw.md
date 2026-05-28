@@ -4,8 +4,8 @@ If you need more rendering functionality, check out the REFramework plugin [refr
 
 ## Methods
 ### `draw.world_to_screen(world_pos)`
-Returns an optional `Vector2f` corresponding to the 2D screen position. Returns `nil` if `world_pos` is not visible.
-`world_pos` accepts `Vector2f`, `Vector3f`, or `Vector4f`.
+Returns an optional [Vector2f](types/VectorXf.md) corresponding to the 2D screen position. Returns `nil` if `world_pos` is not visible.
+`world_pos` accepts [Vector2f](types/VectorXf.md), [Vector3f](types/VectorXf.md), or [Vector4f](types/VectorXf.md).
 ### `draw.world_text(text, 3d_pos, color)`
 `color` is optional, defaults to `0xFFFFFFFF` (white).
 ### `draw.text(text, x, y, color)`
@@ -19,16 +19,16 @@ Returns an optional `Vector2f` corresponding to the 2D screen position. Returns 
 ### `draw.outline_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)`
 ### `draw.filled_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)`
 ### `draw.sphere(world_pos, radius, color, outline)`
-`world_pos` accepts `Vector2f`, `Vector3f`, or `Vector4f`.
+`world_pos` accepts [Vector2f](types/VectorXf.md), [Vector3f](types/VectorXf.md), or [Vector4f](types/VectorXf.md).
 Draws a 3D sphere with a 2D approximation in world space.
 
 ### `draw.capsule(world_start_pos, world_end_pos, radius, color, outline)`
-`world_start_pos` and `world_end_pos` accept `Vector2f`, `Vector3f`, or `Vector4f`.
+`world_start_pos` and `world_end_pos` accept [Vector2f](types/VectorXf.md), [Vector3f](types/VectorXf.md), or [Vector4f](types/VectorXf.md).
 Draws a 3D capsule with a 2D approximation in world space.
 
 ### `draw.gizmo(unique_id, matrix, operation, mode)`
 * `unique_id`, an int64 that must be unique for every gizmo. Usually an address of an object will work. The same ID will control multiple gizmos with the same ID.
-* `matrix`, the Matrix4x4f the gizmo is modifying.
+* `matrix`, the [Matrix4x4f](types/Matrix4x4f.md) the gizmo is modifying.
 * `operation`, defaults to UNIVERSAL. Use `imgui.ImGuizmoOperation` enum.
 * `mode`, defaults to WORLD. WORLD or LOCAL. Use `imgui.ImGuizmoMode` enum.
 

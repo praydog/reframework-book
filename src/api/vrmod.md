@@ -20,22 +20,22 @@ Returns the velocity for a given device index.
 Returns the angular velocity for a given device index.
 
 ### `vrmod:get_left_stick_axis()`
-Returns a `Vector2f`.
+Returns a [Vector2f](types/VectorXf.md).
 
 ### `vrmod:get_right_stick_axis()`
-Returns a `Vector2f`.
+Returns a [Vector2f](types/VectorXf.md).
 
 ### `vrmod:get_current_eye_transform(flip)`
 ### `vrmod:get_current_projection_matrix(flip)`
 ### `vrmod:get_standing_origin()`
 ### `vrmod:set_standing_origin(pos)`
-`pos` is a Vector4f.
+`pos` is a [Vector4f](types/VectorXf.md).
 
 ### `vrmod:get_rotation_offset()`
 ### `vrmod:set_rotation_offset(quat)`
 ### `vrmod:recenter_view()`
 ### `vrmod:recenter_gui(from)`
-`from` is a `Quaternion`.
+`from` is a [Quaternion](types/Quaternion.md).
 
 ### `vrmod:get_action_set()`
 ### `vrmod:get_active_action_set()`

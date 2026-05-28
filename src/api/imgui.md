@@ -138,7 +138,7 @@ Returns a tuple of `changed, value`.
 
 ### `imgui.color_picker(label, color, flags)`
 
-Returns a tuple of `changed`, `value`. `color` is an integer color in the form ABGR which `imgui` and `draw` APIs expect.
+Returns a tuple of `changed`, `value`. `color` is an integer color in the form ABGR which `imgui` and [draw](draw.md) APIs expect.
 
 ### `imgui.color_picker_argb(label, color, flags)`
 
@@ -154,7 +154,7 @@ Returns a tuple of `changed`, `value`
 
 ### `imgui.color_edit(label, color, flags)`
 
-Returns a tuple of `changed`, `value`. `color` is an integer color in the form ABGR which `imgui` and `draw` APIs expect.
+Returns a tuple of `changed`, `value`. `color` is an integer color in the form ABGR which `imgui` and [draw](draw.md) APIs expect.
 
 ### `imgui.color_edit_argb(label, color, flags)`
 
@@ -222,12 +222,12 @@ enum ImGuiCond_
 ### `imgui.get_id()`
 
 ### `imgui.get_mouse()`
-Returns a `Vector2f` corresponding to the user's mouse position in window space.
+Returns a [Vector2f](types/VectorXf.md) corresponding to the user's mouse position in window space.
 
 ### `imgui.progress_bar(progress, size, overlay)`
 `progress` is a float between 0 and 1.
 
-`size` is a `Vector2f` or a size 2 array.
+`size` is a [Vector2f](types/VectorXf.md) or a size 2 array.
 
 `overlay` is a string on top of the progress bar.
 
@@ -260,7 +260,7 @@ Clears the current window's draw list path.
 
 Adds a line to the current window's draw list path given the specified `pos`
 
-- `pos` is a `Vector2f` or a size 2 array.
+- `pos` is a [Vector2f](types/VectorXf.md) or a size 2 array.
 
 ### `imgui.draw_list_path_stroke(color, closed, thickness)`
 
@@ -395,16 +395,16 @@ Pushes a new style variable onto the style stack.
 Pops count style variables off the style stack.
 ### `imgui.get_cursor_pos()`
 
-Returns the current cursor position as a `Vector2f`.
+Returns the current cursor position as a [Vector2f](types/VectorXf.md).
 ### `imgui.set_cursor_pos(pos)`
 
 Sets the current cursor position to `pos`.
 ### `imgui.get_cursor_start_pos()`
 
-Returns the initial cursor position as a `Vector2f`.
+Returns the initial cursor position as a [Vector2f](types/VectorXf.md).
 ### `imgui.get_cursor_screen_pos()`
 
-Returns the current cursor position in screen coordinates as a `Vector2f`.
+Returns the current cursor position in screen coordinates as a [Vector2f](types/VectorXf.md).
 ### `imgui.set_cursor_screen_pos(pos)`
 
 Sets the current cursor position in screen coordinates to `pos`.
@@ -453,7 +453,7 @@ Begins a new table with the specified `str_id`, `column` count, `flags`, `outer_
 - `str_id` is a string.
 - `column` is an integer.
 - `flags` is an optional `ImGuiTableFlags` enum.
-- `outer_size` is a `Vector2f` or a size 2 array.
+- `outer_size` is a [Vector2f](types/VectorXf.md) or a size 2 array.
 - `inner_width` is an optional float.
 
 ### `imgui.end_table()`
@@ -508,13 +508,13 @@ Sets the background color of the specified `target` in the current table with th
 
 
 ### `imgui.get_window_draw_list()`
-Returns the current window's `ImDrawList`.
+Returns the current window's [ImDrawList](#imdrawlist).
 
 ### `imgui.get_background_draw_list()`
-Returns the background `ImDrawList` (drawn behind everything).
+Returns the background [ImDrawList](#imdrawlist) (drawn behind everything).
 
 ### `imgui.get_foreground_draw_list()`
-Returns the foreground `ImDrawList` (drawn over everything).
+Returns the foreground [ImDrawList](#imdrawlist) (drawn over everything).
 
 ### `imgui.separator()`
 Draws a horizontal separator line.

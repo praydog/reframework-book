@@ -33,7 +33,7 @@ Returns an [REField](types/REField.md).
 Returns a list of [REField](types/REField.md)
 
 ### `self:get_parent_type()`
-Returns the `RETypeDefinition` this type inherits from.
+Returns the [RETypeDefinition](types/RETypeDefinition.md) this type inherits from.
 
 ### `self:get_runtime_type()`
 Returns a `System.Type`. Useful for methods that require this. Equivalent to `typeof` in C#.
@@ -49,7 +49,7 @@ Returns the value type size. e.g. 4 for `System.Int32`.
 ### `self:get_generic_type_definition()`
 
 ### `self:is_a(typename or RETypeDefinition)`
-Returns whether `self` or its parents are a `typename` or the `RETypeDefinition` passed.
+Returns whether `self` or its parents are a `typename` or the [RETypeDefinition](types/RETypeDefinition.md) passed.
 
 ### `self:is_value_type()`
 Returns whether the type is a [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype?view=net-5.0).
@@ -67,13 +67,13 @@ Does not necessarily need to inherit from `System.ValueType` for this to be true
 ### `self:is_generic_type_definition()`
 
 ### `self:create_instance()`
-Returns an `REManagedObject`.
+Returns an [REManagedObject](types/REManagedObject.md).
 
 ### `self:create_instance_gc_safe()`
 Like `create_instance` but also registers the object as a global in Lua for GC safety. The object will not be garbage collected by Lua.
 
 ### `self:get_types_inheriting_from_this()`
-Returns a list of all `RETypeDefinition` objects that inherit from this type.
+Returns a list of all [RETypeDefinition](types/RETypeDefinition.md) objects that inherit from this type.
 
 ### `self:get_fqn_hash()`
 Returns the FNV-1a hash of the fully qualified name.

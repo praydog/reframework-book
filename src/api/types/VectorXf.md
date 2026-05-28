@@ -75,10 +75,10 @@ Converts `self` to a `Vector2f`.
 Converts `self` to a `Vector4f` (w=0).
 
 ### `self:to_mat()`
-Converts `self` to a `Matrix4x4f`. Treats `self` as the forward vector.
+Converts `self` to a [Matrix4x4f](types/Matrix4x4f.md). Treats `self` as the forward vector.
 
 ### `self:to_quat()`
-Converts `self` to a `Quaternion`. Treats `self` as the forward vector.
+Converts `self` to a [Quaternion](types/Quaternion.md). Treats `self` as the forward vector.
 
 ### `Vector4f` only
 

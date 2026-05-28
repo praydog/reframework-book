@@ -31,10 +31,10 @@ The W component of the `Quaternion`.
 ## Methods
 
 ### `self:to_mat4()`
-Returns a `Matrix4x4f` built from `self`.
+Returns a [Matrix4x4f](types/Matrix4x4f.md) built from `self`.
 
 ### `self:to_euler()`
-Returns a `Vector3f` representing the Euler angles for this Quaternion.
+Returns a [Vector3f](types/VectorXf.md) representing the Euler angles for this Quaternion.
 
 ### `self:inverse()`
 Returns a `Quaternion` that is the inverse of `self`.
@@ -69,10 +69,10 @@ Returns a copy of `self`.
 `Quaternion` multiplication.
 
 ### `Quaternion * Vector3f`
-`Quaternion` `Vector3f` multiplication.
+`Quaternion` [Vector3f](types/VectorXf.md) multiplication.
 
 ### `Quaternion * Vector4f`
-`Quaternion` `Vector4f` multiplication.
+`Quaternion` [Vector4f](types/VectorXf.md) multiplication.
 
 ### `Quaternion[i]`
 `Quaternion` element indexing (read). Valid range is `[0, 4)`.
