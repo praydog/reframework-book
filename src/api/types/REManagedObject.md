@@ -25,7 +25,7 @@ end
 
 ## Custom indexers
 ### `self.foo`
-If `foo` is a field or method of the object, returns either the field or [REMethodDefinition](types/REMethodDefinition.md) if it exists.
+If `foo` is a field or method of the object, returns either the field or [REMethodDefinition](REMethodDefinition.md) if it exists.
 
 ### `self:foo(bar, baz)`
 If `foo` is a method of the object, calls `foo` with the supplied arguments.
@@ -90,7 +90,7 @@ Decrements the object's internal reference count. Destroys the object if it reac
 ### `self:force_release()`
 Decrements the object's internal reference count. Destroys the object if it reaches 0. Can be used on any REManagedObject. Can crash the game or cause undefined behavior.
 
-When a new Lua reference is created to an [REManagedObject](types/REManagedObject.md), REFramework automatically increments its reference count internally with `self:add_ref()`. This will keep the object alive until you are no longer referencing the object in Lua. `self:release()` is automatically called when Lua is no longer referencing the object anywhere.
+When a new Lua reference is created to an [REManagedObject](REManagedObject.md), REFramework automatically increments its reference count internally with `self:add_ref()`. This will keep the object alive until you are no longer referencing the object in Lua. `self:release()` is automatically called when Lua is no longer referencing the object anywhere.
 
 The only time you will need to manually call `self:add_ref()` and `self:release()` is when a newly created object is returned by the engine, e.g. an array, or something from `sdk.create_instance()`.
 

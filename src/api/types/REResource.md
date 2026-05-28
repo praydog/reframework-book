@@ -2,10 +2,10 @@
 
 ## Methods
 ### `self:add_ref()`
-Adds a reference to `self`. `REResource` types are not automatically reference counted like [REManagedObject](types/REManagedObject.md).
+Adds a reference to `self`. `REResource` types are not automatically reference counted like [REManagedObject](REManagedObject.md).
 
 ### `self:release()`
-Releases a reference to `self`. `REResource` types are not automatically reference counted like [REManagedObject](types/REManagedObject.md).
+Releases a reference to `self`. `REResource` types are not automatically reference counted like [REManagedObject](REManagedObject.md).
 
 ### `self:get_address()`
 Returns the address of `self`.
