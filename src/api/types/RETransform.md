@@ -19,3 +19,12 @@ Gets the world position (`Vector4f`) of the transform.
 
 ### `self:get_rotation()`
 Gets the world rotation (`Quaternion`) of the transform.
+
+### `self:calculate_tpose_pos_world(joint, depth)`
+Returns the world-space T-pose position for a joint at a given depth from the root. Returns `Vector4f`. `depth` defaults to 1.
+
+### `self:apply_joints_tpose(joints_table, additional_parents)`
+Applies T-pose to a list of joints. Takes a Lua table of REJoint objects and an optional parent depth offset.
+
+### `self:hook_update(fn)`
+Registers a Lua function to be called every frame for this specific transform. Useful for per-frame transform manipulation without a global update hook.

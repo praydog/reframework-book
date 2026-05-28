@@ -68,3 +68,26 @@ Does not necessarily need to inherit from `System.ValueType` for this to be true
 
 ### `self:create_instance()`
 Returns an `REManagedObject`.
+
+### `self:create_instance_gc_safe()`
+Like `create_instance` but also registers the object as a global in Lua for GC safety. The object will not be garbage collected by Lua.
+
+### `self:get_types_inheriting_from_this()`
+Returns a list of all `RETypeDefinition` objects that inherit from this type.
+
+### `self:get_fqn_hash()`
+Returns the FNV-1a hash of the fully qualified name.
+
+### `self:get_crc_hash()`
+Returns the CRC hash of the type.
+
+### `self:is_enum()`
+Returns whether the type is an enum.
+
+### `self:is_array()`
+Returns whether the type is an array.
+
+## Meta-methods
+
+### `RETypeDefinition == RETypeDefinition`
+Compares two RETypeDefinitions for equality. Returns `true` if they represent the same type.

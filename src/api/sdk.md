@@ -38,6 +38,11 @@ Equivalent to calling `sdk.find_type_definition(typename):create_instance()`
 
 `simplify` - defaults to `false`. Set this to `true` if this function is returning `nil`.
 
+### `sdk.create_instance_global(typename, simplify)`
+Returns an [REManagedObject](types/REManagedObject.md), marked as a global object to prevent Lua GC from releasing it.
+
+Identical to `sdk.create_instance` but the returned object will not be garbage collected by Lua.
+
 ### `sdk.create_managed_string(str)`
 Creates and returns a new `System.String` from `str`.
 
@@ -105,6 +110,9 @@ If the typename does not correctly correspond to the resource file or is not a r
 
 ### `sdk.create_userdata(typename, userdata_path)`
 Returns an [REManagedObject](types/REManagedObject.md) which is a `via.UserData`. `typename` can be `"via.UserData"` unless you know the full typename.
+
+### `sdk.create_userdata_global(type_name, name)`
+Returns an [REManagedObject](types/REManagedObject.md) which is a `via.UserData`, marked as a global object to prevent Lua GC from releasing it. `typename` can be `"via.UserData"` unless you know the full typename.
 
 ### `sdk.deserialize(data)`
 Returns a list of [REManagedObject](types/REManagedObject.md) generated from `data`. 
@@ -283,13 +291,16 @@ Attempts to convert `obj` to `t`
 
 * [RETypeDefinition](types/RETypeDefinition.md)
 * string
+If `obj` is already a ValueType, it is returned unchanged.
 
 ### `sdk.float_to_ptr(number)`
 Converts `number` to a `void*`.
 
 ### `sdk.copy_to_clipboard(text)`
 
-Copies `text` to the clipboard.
+Copies `text` to the clipboard. Returns `true` on success, `false` if clipboard operations fail.
+### `sdk.to_resource(ptr)`
+Casts a `void*` to an [REResource](types/REResource.md).
 
 ## Enums
 ### `sdk.PreHookResult`

@@ -41,6 +41,11 @@ Checks if the object has a `get_Item` method and calls it with `i`.
 ### `self[i] = foo`
 Checks if the object has a `set_Item` method and calls it with `i` and `foo` as the respective parameters.
 
+## Meta-methods
+
+### `REManagedObject == REManagedObject`
+Compares two REManagedObjects for equality. Returns `true` if they point to the same object.
+
 ## Methods
 ### `self:call(method_name, args...)`
 Return value is dependent on the method's return type. Wrapper over `sdk.call_object_func`.
@@ -57,6 +62,9 @@ Return type is dependent on the field type.
 ### `self:set_field(name, value)`
 ### `self:get_address()`
 ### `self:get_reference_count()`
+
+### `self:get_object_size()`
+Returns the size of the object in bytes.
 
 ### `self:deserialize_native(data, objects)`
 Experimental API to deserialize `data` into `self`.

@@ -4,6 +4,7 @@ There are 3 `VectorXf` types:
 * `Vector4f`
 
 ## Creation
+
 ### `Vector2f.new(x, y)`
 
 ### `Vector3f.new(x, y, z)`
@@ -26,11 +27,10 @@ The W component of the `VectorXf`. Only `Vector4f` has this field.
 
 ## Methods
 
+### Common to all types
+
 ### `self:dot(other)`
 Returns the dot product between `self` and `other`.
-
-### `self:cross(other)`
-Returns the cross product between `self` and `other`.
 
 ### `self:length()`
 Returns the length of `self`.
@@ -40,6 +40,24 @@ Normalizes `self`. Nothing is returned.
 
 ### `self:normalized()`
 Returns the normalization of `self`.
+
+### `self:clone()`
+Returns a copy of `self`.
+
+### `Vector2f` only
+
+### `self:to_vec3()`
+Converts `self` to a `Vector3f` (z=0).
+
+### `self:to_vec4()`
+Converts `self` to a `Vector4f` (z=0, w=0).
+
+### `Vector3f` only
+
+All Vector2f methods, plus:
+
+### `self:cross(other)`
+Returns the cross product between `self` and `other`.
 
 ### `self:reflect(normal)`
 Returns the reflection of `self` over `normal`.
@@ -51,13 +69,10 @@ Returns the refraction of `self` over `normal` with the given `eta`.
 Returns the linear interpolation between `self` and `other` with the given `t`.
 
 ### `self:to_vec2()`
-Converts `self` to a `Vector2f`. Not available if `self` is already a `Vector2f`.
-
-### `self:to_vec3()`
-Converts `self` to a `Vector3f`. Not available if `self` is already a `Vector3f`.
+Converts `self` to a `Vector2f`.
 
 ### `self:to_vec4()`
-Converts `self` to a `Vector4f`. Not available if `self` is already a `Vector4f`.
+Converts `self` to a `Vector4f` (w=0).
 
 ### `self:to_mat()`
 Converts `self` to a `Matrix4x4f`. Treats `self` as the forward vector.
@@ -65,7 +80,9 @@ Converts `self` to a `Matrix4x4f`. Treats `self` as the forward vector.
 ### `self:to_quat()`
 Converts `self` to a `Quaternion`. Treats `self` as the forward vector.
 
-Equivalent to `self:to_mat():to_quat()`.
+### `Vector4f` only
+
+All Vector3f methods, plus `w` field.
 
 ## Meta-methods
 

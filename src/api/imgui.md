@@ -31,6 +31,12 @@ end)
 
 ### `imgui.ImGuiStyleVar`
 
+### `imgui.ImGuizmoOperation`
+- `TRANSLATE`, `ROTATE`, `SCALE`, `SCALEU`, `UNIVERSAL`
+
+### `imgui.ImGuizmoMode`
+- `WORLD`, `LOCAL`
+
 ## Methods
 ### `imgui.begin_window(name, open, flags)`
 Creates a new window with the title of `name`.
@@ -182,8 +188,8 @@ All of the above `tree` functions must have a corresponding `tree_pop`!
 ### `imgui.load_font(filepath, size, [ranges])`
 Loads a font file from the `reframework/fonts` subdirectory at the specified `size` with optional Unicode `ranges` (an array of start, end pairs ending with 0). Returns a handle for use with `imgui.push_font()`. If `filepath` is nil, it will load the default font at the specified size.
 
-### `imgui.push_font(font)`
-Sets the font to be used for the next set of ImGui widgets/draw commands until `imgui.pop_font` is called.
+### `imgui.push_font(font, size)`
+Sets the font to be used for the next set of ImGui widgets/draw commands until `imgui.pop_font` is called. `size` is optional.
 
 ### `imgui.pop_font()`
 Unsets the previously pushed font.
@@ -242,9 +248,9 @@ end)
 
 ### `imgui.item_size(pos, size)`
 
-### `imgui.item_add(pos, size)`
+### `imgui.item_add(label, pos, size)`
 
-Adds an item with the specified position and size to the current window.
+Adds an item with the specified label, position, and size to the current window.
 
 ### `imgui.draw_list_path_clear()`
 
@@ -499,3 +505,73 @@ Returns the flags of the specified `column` in the current table.
 ### `imgui.table_set_bg_color(target, color, column)`
 
 Sets the background color of the specified `target` in the current table with the given `color` and `column` index.
+
+
+### `imgui.get_window_draw_list()`
+Returns the current window's `ImDrawList`.
+
+### `imgui.get_background_draw_list()`
+Returns the background `ImDrawList` (drawn behind everything).
+
+### `imgui.get_foreground_draw_list()`
+Returns the foreground `ImDrawList` (drawn over everything).
+
+### `imgui.separator()`
+Draws a horizontal separator line.
+
+### `imgui.set_clipboard(text)`
+Copies `text` to the system clipboard.
+
+### `imgui.get_clipboard()`
+Returns the current clipboard text.
+
+### `imgui.push_font_size(size)`
+Pushes a font size change without changing the font face. Use `imgui.pop_font_size()` to restore.
+
+### `imgui.pop_font_size()`
+Restores the previous font after `push_font_size`.
+
+## ImDrawList
+
+Returned from `imgui.get_window_draw_list()`, `imgui.get_background_draw_list()`, or `imgui.get_foreground_draw_list()`.
+
+### Shape Drawing
+
+- `self:add_line(p1, p2, color, thickness)` — Draws a line.
+- `self:add_rect(min, max, color, rounding, flags, thickness)` — Draws a rectangle outline.
+- `self:add_rect_filled(min, max, color, rounding, flags)` — Draws a filled rectangle.
+- `self:add_rect_filled_multi_color(min, max, col_upr_left, col_upr_right, col_bot_right, col_bot_left)` — Draws a filled rectangle with different corner colors.
+- `self:add_quad(p1, p2, p3, p4, color, thickness)` — Draws a quad outline.
+- `self:add_quad_filled(p1, p2, p3, p4, color)` — Draws a filled quad.
+- `self:add_triangle(p1, p2, p3, color, thickness)` — Draws a triangle outline.
+- `self:add_triangle_filled(p1, p2, p3, color)` — Draws a filled triangle.
+- `self:add_circle(center, radius, color, num_segments, thickness)` — Draws a circle outline.
+- `self:add_circle_filled(center, radius, color, num_segments)` — Draws a filled circle.
+- `self:add_ngon(center, radius, color, num_segments, thickness)` — Draws an N-sided polygon outline.
+- `self:add_ngon_filled(center, radius, color, num_segments)` — Draws a filled N-sided polygon.
+- `self:add_ellipse(center, radius, color, rot, num_segments, thickness)` — Draws an ellipse outline.
+- `self:add_ellipse_filled(center, radius, color, rot, num_segments)` — Draws a filled ellipse.
+- `self:add_text(pos, color, text)` — Draws text at the specified position.
+- `self:add_bezier_cubic(p1, p2, p3, p4, color, thickness)` — Draws a cubic Bezier curve.
+- `self:add_bezier_quadratic(p1, p2, p3, color, thickness)` — Draws a quadratic Bezier curve.
+
+### Clip Rect
+
+- `self:push_clip_rect(min, max, intersect_with_current)` — Pushes a clip rectangle.
+- `self:push_clip_rect_fullscreen()` — Pushes a fullscreen clip rectangle.
+- `self:pop_clip_rect()` — Pops the last clip rectangle.
+
+### Path Drawing
+
+- `self:path_clear()` — Clears the current path.
+- `self:path_line_to(pos)` — Adds a line to the current path.
+- `self:path_line_to_merge_duplicate(pos)` — Adds a line, merging if duplicate.
+- `self:path_fill_convex(color)` — Fills the current path as convex.
+- `self:path_fill_concave(color)` — Fills the current path as concave.
+- `self:path_stroke(color, flags, thickness)` — Strokes the current path.
+- `self:path_arc_to(center, radius, a_min, a_max, num_segments)` — Adds an arc to the current path.
+- `self:path_arc_to_fast(center, radius, a_min_of_12, a_max_of_12)` — Adds a fast arc to the current path.
+- `self:path_elliptical_arc_to(center, radius, a_min, a_max, num_segments)` — Adds an elliptical arc.
+- `self:path_bezier_cubic_curve_to(p2, p3, p4, num_segments)` — Adds a cubic Bezier curve to the path.
+- `self:path_bezier_quadratic_curve_to(p2, p3, num_segments)` — Adds a quadratic Bezier curve to the path.
+- `self:path_rect(min, max, rounding, flags)` — Adds a rectangle to the current path.

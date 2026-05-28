@@ -5,19 +5,25 @@ If you need more rendering functionality, check out the REFramework plugin [refr
 ## Methods
 ### `draw.world_to_screen(world_pos)`
 Returns an optional `Vector2f` corresponding to the 2D screen position. Returns `nil` if `world_pos` is not visible.
+`world_pos` accepts `Vector2f`, `Vector3f`, or `Vector4f`.
 ### `draw.world_text(text, 3d_pos, color)`
+`color` is optional, defaults to `0xFFFFFFFF` (white).
 ### `draw.text(text, x, y, color)`
 ### `draw.filled_rect(x, y, w, h, color)`
 ### `draw.outline_rect(x, y, w, h, color)`
 ### `draw.line(x1, y1, x2, y2, color)`
 ### `draw.outline_circle(x, y, radius, color, num_segments)`
+`num_segments` is optional, defaults to 32.
 ### `draw.filled_circle(x, y, radius, color, num_segments)`
+`num_segments` is optional, defaults to 32.
 ### `draw.outline_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)`
 ### `draw.filled_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)`
 ### `draw.sphere(world_pos, radius, color, outline)`
+`world_pos` accepts `Vector2f`, `Vector3f`, or `Vector4f`.
 Draws a 3D sphere with a 2D approximation in world space.
 
 ### `draw.capsule(world_start_pos, world_end_pos, radius, color, outline)`
+`world_start_pos` and `world_end_pos` accept `Vector2f`, `Vector3f`, or `Vector4f`.
 Draws a 3D capsule with a 2D approximation in world space.
 
 ### `draw.gizmo(unique_id, matrix, operation, mode)`

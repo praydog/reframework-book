@@ -14,3 +14,9 @@ These functions have auto conversions for some types:
     * Gets converted to Vector2f, Vector3f, Vector4f
 * `via.mat4`
     * Gets converted to Matrix4x4f
+* `via.quat`
+    * Gets converted to Quaternion
+* `System.SByte`, `System.Byte`, `System.Int16`, `System.UInt16`, `System.Int32`, `System.UInt32`, `System.Int64`, `System.UInt64`
+    * Gets converted to native Lua number
+* `System.Double`
+    * Gets converted to native Lua number (float)

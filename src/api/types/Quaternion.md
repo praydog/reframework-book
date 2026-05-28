@@ -1,11 +1,21 @@
-## Constructor
+## Constructors
+
+### `Quaternion.new()`
+Creates a zero quaternion.
+
 ### `Quaternion.new(w, x, y, z)`
+Creates a quaternion from individual components.
+
+### `Quaternion.new(Vector3f)`
+Creates a quaternion from Euler angles.
 
 ## Static Methods
+
 ### `Quaternion.identity()`
 Returns the identity quaternion.
 
 ## Fields
+
 ### `x: number`
 The X component of the `Quaternion`.
 
@@ -50,6 +60,9 @@ Returns the length of `self`.
 ### `self:conjugate()`
 Returns a `Quaternion` that is the conjugate of `self`.
 
+### `self:clone()`
+Returns a copy of `self`.
+
 ## Meta-methods
 
 ### `Quaternion * Quaternion`
@@ -61,5 +74,8 @@ Returns a `Quaternion` that is the conjugate of `self`.
 ### `Quaternion * Vector4f`
 `Quaternion` `Vector4f` multiplication.
 
-### `Quaternion[]`
-`Quaternion` element indexing. Valid range is `[0, 4)`.
+### `Quaternion[i]`
+`Quaternion` element indexing (read). Valid range is `[0, 4)`.
+
+### `Quaternion[i] = float`
+`Quaternion` element assignment (write). Sets component `i` to the given float.

@@ -8,6 +8,22 @@ Real world examples can be found in the [BHVT Editor](https://github.com/praydog
 
 ---
 
+## Enums
+
+### `imnodes.ImNodesPinShape`
+- `DEFAULT`, `RADIUS`, `NONE`
+
+### `imnodes.ImNodesMiniMapLocation`
+- `NONE`, `BOTTOM_LEFT`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_RIGHT`
+
+### `imnodes.ImNodesCol`
+Style color identifiers (GRAPHCOLORCOUNT total).
+
+### `imnodes.ImNodesStyleVar`
+Style variable identifiers (STYLEVARCOUNT total).
+
+---
+
 ### `imnodes.is_editor_hovered`
 
 ### `imnodes.is_node_hovered`
@@ -28,11 +44,13 @@ Real world examples can be found in the [BHVT Editor](https://github.com/praydog
 
 ### `imnodes.end_node_titlebar`
 
-### `imnodes.begin_input_attribute`
+### `imnodes.begin_input_attribute(attr, shape)`
+`shape` is optional, defaults to `DEFAULT`. Use `imnodes.ImNodesPinShape` enum.
 
 ### `imnodes.end_input_attribute`
 
-### `imnodes.begin_output_attribute`
+### `imnodes.begin_output_attribute(attr, shape)`
+`shape` is optional, defaults to `DEFAULT`. Use `imnodes.ImNodesPinShape` enum.
 
 ### `imnodes.end_output_attribute`
 
@@ -40,9 +58,11 @@ Real world examples can be found in the [BHVT Editor](https://github.com/praydog
 
 ### `imnodes.end_static_attribute`
 
-### `imnodes.minimap`
+### `imnodes.minimap(size_fraction, location)`
+`size_fraction` is the size of the minimap as a fraction of the editor. `location` is optional, use `imnodes.ImNodesMiniMapLocation` enum.
 
-### `imnodes.link`
+### `imnodes.link(id, start_attr_id, end_attr_id)`
+Creates a link between two attributes with the specified `id`.
 
 ### `imnodes.get_node_dimensions`
 
@@ -92,7 +112,8 @@ Real world examples can be found in the [BHVT Editor](https://github.com/praydog
 
 ### `imnodes.editor_move_to_node`
 
-### `imnodes.editor_reset_panning`
+### `imnodes.editor_reset_panning(x, y)`
+Resets the editor panning to the specified `x` and `y` coordinates.
 
 ### `imnodes.editor_get_panning`
 
