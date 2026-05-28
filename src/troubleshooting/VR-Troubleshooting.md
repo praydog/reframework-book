@@ -1,3 +1,5 @@
+# VR Troubleshooting
+
 Here you'll find various solutions and FAQ to various problems you may encounter with the VR mod.
 
 [Getting Started Guide](https://beastsaber.notion.site/beastsaber/Praydog-s-Resident-Evil-2-3-VR-mod-3db8bd110ebf4a38870e1a5114b16998)

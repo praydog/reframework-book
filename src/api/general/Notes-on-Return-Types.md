@@ -1,3 +1,5 @@
+# Notes on Return Types
+
 This page refers to functions like:
 * [sdk.call_native_func](../sdk.md#sdkcall_native_funcobject-type_definition-method_name-args)
 * [sdk.call_object_func](../sdk.md#sdkcall_object_funcmanaged_object-method_name-args)

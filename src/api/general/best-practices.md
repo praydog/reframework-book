@@ -1,3 +1,5 @@
+# Best Practices
+
 ## Shared State
 Lua uses a shared state across all scripts. Use `local` variables *and* `local` functions (not necessary for local tables) so as to not cause conflicts with other scripts.
 
