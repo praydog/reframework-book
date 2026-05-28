@@ -1,3 +1,5 @@
+# REResource
+
 ## Methods
 ### `self:add_ref()`
 Adds a reference to `self`. `REResource` types are not automatically reference counted like [REManagedObject](types/REManagedObject.md).

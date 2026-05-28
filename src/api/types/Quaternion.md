@@ -1,3 +1,5 @@
+# Quaternion
+
 ## Constructors
 
 ### `Quaternion.new()`

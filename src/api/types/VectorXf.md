@@ -1,3 +1,5 @@
+# VectorXf
+
 There are 3 `VectorXf` types:
 * `Vector2f`
 * `Vector3f`
