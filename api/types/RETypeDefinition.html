@@ -152,18 +152,18 @@
 <h3 id="selfget_namespace"><a class="header" href="#selfget_namespace"><code>self:get_namespace()</code></a></h3>
 <p>Returns the namespace this type is contained in.</p>
 <h3 id="selfget_methodname"><a class="header" href="#selfget_methodname"><code>self:get_method(name)</code></a></h3>
-<p>Returns an <a href="types/REMethodDefinition.html">REMethodDefinition</a>. To be used in things like <a href="../sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a>.</p>
+<p>Returns an <a href="REMethodDefinition.html">REMethodDefinition</a>. To be used in things like <a href="../sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a>.</p>
 <p>The full function prototype can be supplied to get an overloaded function.</p>
 <p>Example: <code>foo:get_method(&quot;Bar(System.Int32, System.Single)&quot;)</code></p>
 <h3 id="selfget_methods"><a class="header" href="#selfget_methods"><code>self:get_methods()</code></a></h3>
-<p>Returns a list of <a href="types/REMethodDefinition.html">REMethodDefinition</a></p>
+<p>Returns a list of <a href="REMethodDefinition.html">REMethodDefinition</a></p>
 <p>Filters out methods that are potentially just stubs or null.</p>
 <h3 id="selfget_fieldname"><a class="header" href="#selfget_fieldname"><code>self:get_field(name)</code></a></h3>
-<p>Returns an <a href="types/REField.html">REField</a>.</p>
+<p>Returns an <a href="REField.html">REField</a>.</p>
 <h3 id="selfget_fields"><a class="header" href="#selfget_fields"><code>self:get_fields()</code></a></h3>
-<p>Returns a list of <a href="types/REField.html">REField</a></p>
+<p>Returns a list of <a href="REField.html">REField</a></p>
 <h3 id="selfget_parent_type"><a class="header" href="#selfget_parent_type"><code>self:get_parent_type()</code></a></h3>
-<p>Returns the <a href="types/RETypeDefinition.html">RETypeDefinition</a> this type inherits from.</p>
+<p>Returns the <a href="RETypeDefinition.html">RETypeDefinition</a> this type inherits from.</p>
 <h3 id="selfget_runtime_type"><a class="header" href="#selfget_runtime_type"><code>self:get_runtime_type()</code></a></h3>
 <p>Returns a <code>System.Type</code>. Useful for methods that require this. Equivalent to <code>typeof</code> in C#.</p>
 <h3 id="selfget_size"><a class="header" href="#selfget_size"><code>self:get_size()</code></a></h3>
@@ -173,7 +173,7 @@
 <h3 id="selfget_generic_argument_types"><a class="header" href="#selfget_generic_argument_types"><code>self:get_generic_argument_types()</code></a></h3>
 <h3 id="selfget_generic_type_definition"><a class="header" href="#selfget_generic_type_definition"><code>self:get_generic_type_definition()</code></a></h3>
 <h3 id="selfis_atypename-or-retypedefinition"><a class="header" href="#selfis_atypename-or-retypedefinition"><code>self:is_a(typename or RETypeDefinition)</code></a></h3>
-<p>Returns whether <code>self</code> or its parents are a <code>typename</code> or the <a href="types/RETypeDefinition.html">RETypeDefinition</a> passed.</p>
+<p>Returns whether <code>self</code> or its parents are a <code>typename</code> or the <a href="RETypeDefinition.html">RETypeDefinition</a> passed.</p>
 <h3 id="selfis_value_type"><a class="header" href="#selfis_value_type"><code>self:is_value_type()</code></a></h3>
 <p>Returns whether the type is a <a href="https://docs.microsoft.com/en-us/dotnet/api/system.valuetype?view=net-5.0">ValueType</a>.</p>
 <p>Does not necessarily need to inherit from <code>System.ValueType</code> for this to be true. An example would be <code>via.vec3</code>.</p>
@@ -183,11 +183,11 @@
 <h3 id="selfis_generic_type"><a class="header" href="#selfis_generic_type"><code>self:is_generic_type()</code></a></h3>
 <h3 id="selfis_generic_type_definition"><a class="header" href="#selfis_generic_type_definition"><code>self:is_generic_type_definition()</code></a></h3>
 <h3 id="selfcreate_instance"><a class="header" href="#selfcreate_instance"><code>self:create_instance()</code></a></h3>
-<p>Returns an <a href="types/REManagedObject.html">REManagedObject</a>.</p>
+<p>Returns an <a href="REManagedObject.html">REManagedObject</a>.</p>
 <h3 id="selfcreate_instance_gc_safe"><a class="header" href="#selfcreate_instance_gc_safe"><code>self:create_instance_gc_safe()</code></a></h3>
 <p>Like <code>create_instance</code> but also registers the object as a global in Lua for GC safety. The object will not be garbage collected by Lua.</p>
 <h3 id="selfget_types_inheriting_from_this"><a class="header" href="#selfget_types_inheriting_from_this"><code>self:get_types_inheriting_from_this()</code></a></h3>
-<p>Returns a list of all <a href="types/RETypeDefinition.html">RETypeDefinition</a> objects that inherit from this type.</p>
+<p>Returns a list of all <a href="RETypeDefinition.html">RETypeDefinition</a> objects that inherit from this type.</p>
 <h3 id="selfget_fqn_hash"><a class="header" href="#selfget_fqn_hash"><code>self:get_fqn_hash()</code></a></h3>
 <p>Returns the FNV-1a hash of the fully qualified name.</p>
 <h3 id="selfget_crc_hash"><a class="header" href="#selfget_crc_hash"><code>self:get_crc_hash()</code></a></h3>
