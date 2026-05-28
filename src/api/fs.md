@@ -34,40 +34,7 @@ The standard Lua `io` library is available but wrapped with path safety:
 - `require` is wrapped with the same path safety rules. `package.path`, `package.cpath`, and `package.searchers` are reset to pristine values before each `require` call.
 - `package.loadlib` is restricted to safe paths and only allows `.dll` extensions.
 
-## Lua Standard Libraries
-
-The following Lua standard libraries are available:
-
-| Library | Status |
-|---------|--------|
-| `base` | Available |
-| `package` | Available |
-| `string` | Available |
-| `math` | Available |
-| `table` | Available |
-| `bit32` | Available |
-| `utf8` | Available |
-| `os` | Partially disabled |
-| `coroutine` | Available |
-| `debug` | Partially disabled |
-| `io` | Safety-wrapped |
-
-### Disabled `os` functions
-
-The following `os` functions are set to `nil`:
-
-- `os.remove`
-- `os.rename`
-- `os.execute`
-- `os.exit`
-- `os.setlocale`
-- `os.getenv`
-
-### Disabled `debug` functions
-
-The following `debug` functions are set to `nil`:
-
-- `debug.getregistry`
+For a complete list of available Lua standard libraries and disabled functions, see [Lua Standard Libraries](general/Lua-Standard-Libraries.md).
 
 ## Methods
 

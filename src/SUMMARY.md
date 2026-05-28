@@ -21,6 +21,7 @@
     - [Notes on Return Types](api/general/Notes-on-Return-Types.md)
     - [Notes on Method Arguments](api/general/Notes-on-Method-Arguments.md)
     - [Best Practices](api/general/best-practices.md)
+    - [Lua Standard Libraries](api/general/Lua-Standard-Libraries.md)
 - [APIs](api/README.md)
     - [draw](api/draw.md)
     - [fs](api/fs.md)
