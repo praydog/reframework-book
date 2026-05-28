@@ -140,7 +140,8 @@
 
                 <div id="content" class="content">
                     <main>
-                        <h2 id="sdkhook-method-arguments"><a class="header" href="#sdkhook-method-arguments"><a href="../sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a> method arguments</a></h2>
+                        <h1 id="notes-on-method-arguments"><a class="header" href="#notes-on-method-arguments">Notes on Method Arguments</a></h1>
+<h2 id="sdkhook-method-arguments"><a class="header" href="#sdkhook-method-arguments"><a href="../sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a> method arguments</a></h2>
 <p><code>ByRef</code> parameters are not correctly supported by REFramework. <code>ByRef</code> parameters are essentially <code>T**</code> instead of <code>T*</code> type pointers. They are usually used for out parameters.</p>
 <p>These will need to be manually dereferenced using a trick by instantiating a <code>System.UInt64</code> and reading the <code>mValue</code> field to dereference it.</p>
 <pre><code class="language-lua">local function deref_ptr(ptr)
