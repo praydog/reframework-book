@@ -141,21 +141,21 @@
                 <div id="content" class="content">
                     <main>
                         <p><code>RETransform</code> is the basic building block of all GameObjects, they always contain one. </p>
-<p>Inherits from <code>REComponent</code>.</p>
+<p>Inherits from <a href="types/REComponent.html">REComponent</a>.</p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="selfcalculate_base_transformjoint"><a class="header" href="#selfcalculate_base_transformjoint"><code>self:calculate_base_transform(joint)</code></a></h3>
-<p>Returns a <code>Matrix4x4f</code>. Returns the reference pose (T-pose) for a specific joint relative to the transform's origin (in local transform space).</p>
+<p>Returns a <a href="types/Matrix4x4f.html">Matrix4x4f</a>. Returns the reference pose (T-pose) for a specific joint relative to the transform's origin (in local transform space).</p>
 <h3 id="selfset_positionposition-no_dirty"><a class="header" href="#selfset_positionposition-no_dirty"><code>self:set_position(position, no_dirty)</code></a></h3>
-<p>Sets the world position (<code>Vector4f</code>) of the transform.</p>
+<p>Sets the world position (<a href="types/VectorXf.html">Vector4f</a>) of the transform.</p>
 <p>When <code>no_dirty</code> is <code>true</code>, the transform and its parents will not be marked as dirty. This seems to be necessary when the scene is locked, because parent transforms will end up getting stuck.</p>
 <h3 id="selfset_rotationrotation"><a class="header" href="#selfset_rotationrotation"><code>self:set_rotation(rotation)</code></a></h3>
-<p>Sets the world rotation (<code>Quaternion</code>) of the transform.</p>
+<p>Sets the world rotation (<a href="types/Quaternion.html">Quaternion</a>) of the transform.</p>
 <h3 id="selfget_position"><a class="header" href="#selfget_position"><code>self:get_position()</code></a></h3>
-<p>Gets the world position (<code>Vector4f</code>) of the transform.</p>
+<p>Gets the world position (<a href="types/VectorXf.html">Vector4f</a>) of the transform.</p>
 <h3 id="selfget_rotation"><a class="header" href="#selfget_rotation"><code>self:get_rotation()</code></a></h3>
-<p>Gets the world rotation (<code>Quaternion</code>) of the transform.</p>
+<p>Gets the world rotation (<a href="types/Quaternion.html">Quaternion</a>) of the transform.</p>
 <h3 id="selfcalculate_tpose_pos_worldjoint-depth"><a class="header" href="#selfcalculate_tpose_pos_worldjoint-depth"><code>self:calculate_tpose_pos_world(joint, depth)</code></a></h3>
-<p>Returns the world-space T-pose position for a joint at a given depth from the root. Returns <code>Vector4f</code>. <code>depth</code> defaults to 1.</p>
+<p>Returns the world-space T-pose position for a joint at a given depth from the root. Returns <a href="types/VectorXf.html">Vector4f</a>. <code>depth</code> defaults to 1.</p>
 <h3 id="selfapply_joints_tposejoints_table-additional_parents"><a class="header" href="#selfapply_joints_tposejoints_table-additional_parents"><code>self:apply_joints_tpose(joints_table, additional_parents)</code></a></h3>
 <p>Applies T-pose to a list of joints. Takes a Lua table of REJoint objects and an optional parent depth offset.</p>
 <h3 id="selfhook_updatefn"><a class="header" href="#selfhook_updatefn"><code>self:hook_update(fn)</code></a></h3>

@@ -164,7 +164,7 @@ end
 <p><img src="https://user-images.githubusercontent.com/2909949/178127784-2f5103df-6959-4150-8fc4-b1d7713b875a.png" alt="dghsdfgsd" />
 <img src="https://user-images.githubusercontent.com/2909949/178127840-af14513c-30f5-4f88-8268-2ec963b4b24e.png" alt="dont do it" /></p>
 <h2 id="hooking-performance-considerations"><a class="header" href="#hooking-performance-considerations">Hooking performance considerations</a></h2>
-<p>Using <code>sdk.hook</code> is very useful. However, this comes with a few things to take note of.</p>
+<p>Using <a href="../sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a> is very useful. However, this comes with a few things to take note of.</p>
 <p>When you are hooking something like an <code>update</code> function that runs every frame, for every entity in the game, this can cause performance problems if you are calling a lot of functions within the hook.</p>
 <p>A way to work around this, if it's possible in your script, is to stagger the function calls across multiple ticks. Also cache the methods and fields. <a href="https://github.com/GreenComfyTea/MHR-Overlay/pull/19">A real world example can be found here</a>.</p>
 <p>You can also create a plugin that will run the heavy code natively, and then call it from Lua.</p>

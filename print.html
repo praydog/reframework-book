@@ -175,7 +175,7 @@
 <p><code>Native Singletons</code> have fields and methods exposed, but they are usually hand picked. These ones were written in C++, and have the least amount of data exposed about them.</p>
 <p>Anything under <code>TDB Methods</code> or <code>TDB Fields</code> of something within the <code>ObjectExplorer</code> can be called or grabbed using the various call and field getter/setter methods found here in the wiki. </p>
 <p>You <strong>CANNOT</strong> use the <code>Reflection Methods</code> or <code>Reflection Properties</code> yet without direct memory reading/writing, only the TDB versions are fully supported.</p>
-<p>Good APIs to start on: <a href="https://github.com/praydog/REFramework/wiki/sdk">sdk</a> and <a href="https://github.com/praydog/REFramework/wiki/re">re</a></p>
+<p>Good APIs to start on: <a href="api/sdk.html">sdk</a> and <a href="api/re.html">re</a></p>
 <p><a href="examples/Example-Scripts.html">Example Scripts</a></p>
 <p><a href="object_explorer/object_explorer.html">Further Object Explorer Documentation</a></p>
 <hr />
@@ -1382,11 +1382,11 @@ end)
 </ul>
 <div style="break-before: page; page-break-before: always;"></div><p>This page refers to functions like:</p>
 <ul>
-<li><code>sdk.call_native_func</code></li>
-<li><code>sdk.call_object_func</code></li>
-<li><code>sdk.get_native_field</code></li>
-<li><code>REManagedObject:call</code></li>
-<li><code>REManagedObject:get_field</code></li>
+<li><a href="api/general/../sdk.html#sdkcall_native_funcobject-type_definition-method_name-args">sdk.call_native_func</a></li>
+<li><a href="api/general/../sdk.html#sdkcall_object_funcmanaged_object-method_name-args">sdk.call_object_func</a></li>
+<li><a href="api/general/../sdk.html#sdkget_native_fieldobject-type_definition-field_name">sdk.get_native_field</a></li>
+<li><a href="api/general/../types/REManagedObject.html#selfcallmethod_name-args">REManagedObject:call</a></li>
+<li><a href="api/general/../types/REManagedObject.html#selfget_fieldname">REManagedObject:get_field</a></li>
 </ul>
 <p>These functions have auto conversions for some types:</p>
 <ul>
@@ -1402,17 +1402,17 @@ end)
 </li>
 <li><code>via.vec2</code>, <code>via.vec3</code>, <code>via.vec4</code>
 <ul>
-<li>Gets converted to Vector2f, Vector3f, Vector4f</li>
+<li>Gets converted to <a href="api/general/../types/VectorXf.html">Vector2f</a>, <a href="api/general/../types/VectorXf.html">Vector3f</a>, <a href="api/general/../types/VectorXf.html">Vector4f</a></li>
 </ul>
 </li>
 <li><code>via.mat4</code>
 <ul>
-<li>Gets converted to Matrix4x4f</li>
+<li>Gets converted to <a href="api/general/../types/Matrix4x4f.html">Matrix4x4f</a></li>
 </ul>
 </li>
 <li><code>via.quat</code>
 <ul>
-<li>Gets converted to Quaternion</li>
+<li>Gets converted to <a href="api/general/../types/Quaternion.html">Quaternion</a></li>
 </ul>
 </li>
 <li><code>System.SByte</code>, <code>System.Byte</code>, <code>System.Int16</code>, <code>System.UInt16</code>, <code>System.Int32</code>, <code>System.UInt32</code>, <code>System.Int64</code>, <code>System.UInt64</code>
@@ -1426,7 +1426,7 @@ end)
 </ul>
 </li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h2 id="sdkhook-method-arguments"><a class="header" href="#sdkhook-method-arguments"><code>sdk.hook</code> method arguments</a></h2>
+<div style="break-before: page; page-break-before: always;"></div><h2 id="sdkhook-method-arguments"><a class="header" href="#sdkhook-method-arguments"><a href="api/general/../sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a> method arguments</a></h2>
 <p><code>ByRef</code> parameters are not correctly supported by REFramework. <code>ByRef</code> parameters are essentially <code>T**</code> instead of <code>T*</code> type pointers. They are usually used for out parameters.</p>
 <p>These will need to be manually dereferenced using a trick by instantiating a <code>System.UInt64</code> and reading the <code>mValue</code> field to dereference it.</p>
 <pre><code class="language-lua">local function deref_ptr(ptr)
@@ -1485,7 +1485,7 @@ end
 <p><img src="https://user-images.githubusercontent.com/2909949/178127784-2f5103df-6959-4150-8fc4-b1d7713b875a.png" alt="dghsdfgsd" />
 <img src="https://user-images.githubusercontent.com/2909949/178127840-af14513c-30f5-4f88-8268-2ec963b4b24e.png" alt="dont do it" /></p>
 <h2 id="hooking-performance-considerations"><a class="header" href="#hooking-performance-considerations">Hooking performance considerations</a></h2>
-<p>Using <code>sdk.hook</code> is very useful. However, this comes with a few things to take note of.</p>
+<p>Using <a href="api/general/../sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a> is very useful. However, this comes with a few things to take note of.</p>
 <p>When you are hooking something like an <code>update</code> function that runs every frame, for every entity in the game, this can cause performance problems if you are calling a lot of functions within the hook.</p>
 <p>A way to work around this, if it's possible in your script, is to stagger the function calls across multiple ticks. Also cache the methods and fields. <a href="https://github.com/GreenComfyTea/MHR-Overlay/pull/19">A real world example can be found here</a>.</p>
 <p>You can also create a plugin that will run the heavy code natively, and then call it from Lua.</p>
@@ -1524,12 +1524,12 @@ return test
 module1.foo()
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="apis"><a class="header" href="#apis">APIs</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><p>Methods to be used on <code>re.on_frame</code> or <code>re.on_draw_ui</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div><p>Methods to be used on <a href="api/../re.html#reon_framefunction">re.on_frame</a> or <a href="api/../re.html#reon_draw_uifunction">re.on_draw_ui</a>.</p>
 <p>If you need more rendering functionality, check out the REFramework plugin <a href="https://github.com/cursey/reframework-d2d">reframework-d2d</a></p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="drawworld_to_screenworld_pos"><a class="header" href="#drawworld_to_screenworld_pos"><code>draw.world_to_screen(world_pos)</code></a></h3>
-<p>Returns an optional <code>Vector2f</code> corresponding to the 2D screen position. Returns <code>nil</code> if <code>world_pos</code> is not visible.
-<code>world_pos</code> accepts <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.</p>
+<p>Returns an optional <a href="api/types/VectorXf.html">Vector2f</a> corresponding to the 2D screen position. Returns <code>nil</code> if <code>world_pos</code> is not visible.
+<code>world_pos</code> accepts <a href="api/types/VectorXf.html">Vector2f</a>, <a href="api/types/VectorXf.html">Vector3f</a>, or <a href="api/types/VectorXf.html">Vector4f</a>.</p>
 <h3 id="drawworld_texttext-3d_pos-color"><a class="header" href="#drawworld_texttext-3d_pos-color"><code>draw.world_text(text, 3d_pos, color)</code></a></h3>
 <p><code>color</code> is optional, defaults to <code>0xFFFFFFFF</code> (white).</p>
 <h3 id="drawtexttext-x-y-color"><a class="header" href="#drawtexttext-x-y-color"><code>draw.text(text, x, y, color)</code></a></h3>
@@ -1543,15 +1543,15 @@ module1.foo()
 <h3 id="drawoutline_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><a class="header" href="#drawoutline_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><code>draw.outline_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)</code></a></h3>
 <h3 id="drawfilled_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><a class="header" href="#drawfilled_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><code>draw.filled_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)</code></a></h3>
 <h3 id="drawsphereworld_pos-radius-color-outline"><a class="header" href="#drawsphereworld_pos-radius-color-outline"><code>draw.sphere(world_pos, radius, color, outline)</code></a></h3>
-<p><code>world_pos</code> accepts <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.
+<p><code>world_pos</code> accepts <a href="api/types/VectorXf.html">Vector2f</a>, <a href="api/types/VectorXf.html">Vector3f</a>, or <a href="api/types/VectorXf.html">Vector4f</a>.
 Draws a 3D sphere with a 2D approximation in world space.</p>
 <h3 id="drawcapsuleworld_start_pos-world_end_pos-radius-color-outline"><a class="header" href="#drawcapsuleworld_start_pos-world_end_pos-radius-color-outline"><code>draw.capsule(world_start_pos, world_end_pos, radius, color, outline)</code></a></h3>
-<p><code>world_start_pos</code> and <code>world_end_pos</code> accept <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.
+<p><code>world_start_pos</code> and <code>world_end_pos</code> accept <a href="api/types/VectorXf.html">Vector2f</a>, <a href="api/types/VectorXf.html">Vector3f</a>, or <a href="api/types/VectorXf.html">Vector4f</a>.
 Draws a 3D capsule with a 2D approximation in world space.</p>
 <h3 id="drawgizmounique_id-matrix-operation-mode"><a class="header" href="#drawgizmounique_id-matrix-operation-mode"><code>draw.gizmo(unique_id, matrix, operation, mode)</code></a></h3>
 <ul>
 <li><code>unique_id</code>, an int64 that must be unique for every gizmo. Usually an address of an object will work. The same ID will control multiple gizmos with the same ID.</li>
-<li><code>matrix</code>, the Matrix4x4f the gizmo is modifying.</li>
+<li><code>matrix</code>, the <a href="api/types/Matrix4x4f.html">Matrix4x4f</a> the gizmo is modifying.</li>
 <li><code>operation</code>, defaults to UNIVERSAL. Use <code>imgui.ImGuizmoOperation</code> enum.</li>
 <li><code>mode</code>, defaults to WORLD. WORLD or LOCAL. Use <code>imgui.ImGuizmoMode</code> enum.</li>
 </ul>
@@ -1648,8 +1648,8 @@ end
 <p>Reads <code>filename</code> and returns the data as a string.</p>
 <h3 id="fswritefilename-data"><a class="header" href="#fswritefilename-data"><code>fs.write(filename, data)</code></a></h3>
 <p>Writes <code>data</code> to <code>filename</code>. <code>data</code> is a string.</p>
-<div style="break-before: page; page-break-before: always;"></div><p>Bindings for ImGui. Can be used in the <code>re.on_draw_ui</code> callback.</p>
-<p>Some methods can be used in <code>re.on_frame</code> if <code>begin_window</code>/<code>end_window</code> is used.</p>
+<div style="break-before: page; page-break-before: always;"></div><p>Bindings for ImGui. Can be used in the <a href="api/../re.html#reon_draw_uifunction">re.on_draw_ui</a> callback.</p>
+<p>Some methods can be used in <a href="api/../re.html#reon_framefunction">re.on_frame</a> if <a href="api/imgui.html#imguibegin_windowname-open-flags">imgui.begin_window</a>/<a href="api/imgui.html#imguiend_window">imgui.end_window</a> is used.</p>
 <p>Example:</p>
 <pre><code>local thing = 1
 local things = { &quot;hi&quot;, &quot;hello&quot;, &quot;howdy&quot;, &quot;hola&quot;, &quot;aloha&quot; }
@@ -1741,7 +1741,7 @@ end)
 <p><code>value</code> is the selection index within <code>values</code> (a table)</p>
 <p><code>values</code> can be a table with any type of keys, as long as the values are strings.</p>
 <h3 id="imguicolor_pickerlabel-color-flags"><a class="header" href="#imguicolor_pickerlabel-color-flags"><code>imgui.color_picker(label, color, flags)</code></a></h3>
-<p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ABGR which <code>imgui</code> and <code>draw</code> APIs expect.</p>
+<p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ABGR which <code>imgui</code> and <a href="api/draw.html">draw</a> APIs expect.</p>
 <h3 id="imguicolor_picker_argblabel-color-flags"><a class="header" href="#imguicolor_picker_argblabel-color-flags"><code>imgui.color_picker_argb(label, color, flags)</code></a></h3>
 <p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ARGB.</p>
 <h3 id="imguicolor_picker3label-color-vector3f-flags"><a class="header" href="#imguicolor_picker3label-color-vector3f-flags"><code>imgui.color_picker3(label, color (Vector3f), flags)</code></a></h3>
@@ -1749,7 +1749,7 @@ end)
 <h3 id="imguicolor_picker4label-color-vector4f-flags"><a class="header" href="#imguicolor_picker4label-color-vector4f-flags"><code>imgui.color_picker4(label, color (Vector4f), flags)</code></a></h3>
 <p>Returns a tuple of <code>changed</code>, <code>value</code></p>
 <h3 id="imguicolor_editlabel-color-flags"><a class="header" href="#imguicolor_editlabel-color-flags"><code>imgui.color_edit(label, color, flags)</code></a></h3>
-<p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ABGR which <code>imgui</code> and <code>draw</code> APIs expect.</p>
+<p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ABGR which <code>imgui</code> and <a href="api/draw.html">draw</a> APIs expect.</p>
 <h3 id="imguicolor_edit_argblabel-color-flags"><a class="header" href="#imguicolor_edit_argblabel-color-flags"><code>imgui.color_edit_argb(label, color, flags)</code></a></h3>
 <p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ARGB.</p>
 <h3 id="imguicolor_edit3label-color-vector3f-flags"><a class="header" href="#imguicolor_edit3label-color-vector3f-flags"><code>imgui.color_edit3(label, color (Vector3f), flags)</code></a></h3>
@@ -1772,7 +1772,7 @@ end)
 <h3 id="imguiload_fontfilepath-size-ranges"><a class="header" href="#imguiload_fontfilepath-size-ranges"><code>imgui.load_font(filepath, size, [ranges])</code></a></h3>
 <p>Loads a font file from the <code>reframework/fonts</code> subdirectory at the specified <code>size</code> with optional Unicode <code>ranges</code> (an array of start, end pairs ending with 0). Returns a handle for use with <code>imgui.push_font()</code>. If <code>filepath</code> is nil, it will load the default font at the specified size.</p>
 <h3 id="imguipush_fontfont-size"><a class="header" href="#imguipush_fontfont-size"><code>imgui.push_font(font, size)</code></a></h3>
-<p>Sets the font to be used for the next set of ImGui widgets/draw commands until <code>imgui.pop_font</code> is called. <code>size</code> is optional.</p>
+<p>Sets the font to be used for the next set of ImGui widgets/draw commands until <a href="api/imgui.html#imguipop_font">imgui.pop_font</a> is called. <code>size</code> is optional.</p>
 <h3 id="imguipop_font"><a class="header" href="#imguipop_font"><code>imgui.pop_font()</code></a></h3>
 <p>Unsets the previously pushed font.</p>
 <h3 id="imguiget_default_font_size"><a class="header" href="#imguiget_default_font_size"><code>imgui.get_default_font_size()</code></a></h3>
@@ -1795,10 +1795,10 @@ end)
 <h3 id="imguipop_id"><a class="header" href="#imguipop_id"><code>imgui.pop_id()</code></a></h3>
 <h3 id="imguiget_id"><a class="header" href="#imguiget_id"><code>imgui.get_id()</code></a></h3>
 <h3 id="imguiget_mouse"><a class="header" href="#imguiget_mouse"><code>imgui.get_mouse()</code></a></h3>
-<p>Returns a <code>Vector2f</code> corresponding to the user's mouse position in window space.</p>
+<p>Returns a <a href="api/types/VectorXf.html">Vector2f</a> corresponding to the user's mouse position in window space.</p>
 <h3 id="imguiprogress_barprogress-size-overlay"><a class="header" href="#imguiprogress_barprogress-size-overlay"><code>imgui.progress_bar(progress, size, overlay)</code></a></h3>
 <p><code>progress</code> is a float between 0 and 1.</p>
-<p><code>size</code> is a <code>Vector2f</code> or a size 2 array.</p>
+<p><code>size</code> is a <a href="api/types/VectorXf.html">Vector2f</a> or a size 2 array.</p>
 <p><code>overlay</code> is a string on top of the progress bar.</p>
 <pre><code class="language-lua">local progress = 0.0
 
@@ -1821,7 +1821,7 @@ end)
 <h3 id="imguidraw_list_path_line_topos"><a class="header" href="#imguidraw_list_path_line_topos"><code>imgui.draw_list_path_line_to(pos)</code></a></h3>
 <p>Adds a line to the current window's draw list path given the specified <code>pos</code></p>
 <ul>
-<li><code>pos</code> is a <code>Vector2f</code> or a size 2 array.</li>
+<li><code>pos</code> is a <a href="api/types/VectorXf.html">Vector2f</a> or a size 2 array.</li>
 </ul>
 <h3 id="imguidraw_list_path_strokecolor-closed-thickness"><a class="header" href="#imguidraw_list_path_strokecolor-closed-thickness"><code>imgui.draw_list_path_stroke(color, closed, thickness)</code></a></h3>
 <p>Strokes the current window's draw list path with the specified <code>color</code>, <code>closed</code> state, and <code>thickness</code>.</p>
@@ -1913,13 +1913,13 @@ end)
 <h3 id="imguipop_style_varcount"><a class="header" href="#imguipop_style_varcount"><code>imgui.pop_style_var(count)</code></a></h3>
 <p>Pops count style variables off the style stack.</p>
 <h3 id="imguiget_cursor_pos"><a class="header" href="#imguiget_cursor_pos"><code>imgui.get_cursor_pos()</code></a></h3>
-<p>Returns the current cursor position as a <code>Vector2f</code>.</p>
+<p>Returns the current cursor position as a <a href="api/types/VectorXf.html">Vector2f</a>.</p>
 <h3 id="imguiset_cursor_pospos"><a class="header" href="#imguiset_cursor_pospos"><code>imgui.set_cursor_pos(pos)</code></a></h3>
 <p>Sets the current cursor position to <code>pos</code>.</p>
 <h3 id="imguiget_cursor_start_pos"><a class="header" href="#imguiget_cursor_start_pos"><code>imgui.get_cursor_start_pos()</code></a></h3>
-<p>Returns the initial cursor position as a <code>Vector2f</code>.</p>
+<p>Returns the initial cursor position as a <a href="api/types/VectorXf.html">Vector2f</a>.</p>
 <h3 id="imguiget_cursor_screen_pos"><a class="header" href="#imguiget_cursor_screen_pos"><code>imgui.get_cursor_screen_pos()</code></a></h3>
-<p>Returns the current cursor position in screen coordinates as a <code>Vector2f</code>.</p>
+<p>Returns the current cursor position in screen coordinates as a <a href="api/types/VectorXf.html">Vector2f</a>.</p>
 <h3 id="imguiset_cursor_screen_pospos"><a class="header" href="#imguiset_cursor_screen_pospos"><code>imgui.set_cursor_screen_pos(pos)</code></a></h3>
 <p>Sets the current cursor position in screen coordinates to <code>pos</code>.</p>
 <h3 id="imguiset_item_default_focus"><a class="header" href="#imguiset_item_default_focus"><code>imgui.set_item_default_focus()</code></a></h3>
@@ -1952,7 +1952,7 @@ end)
 <li><code>str_id</code> is a string.</li>
 <li><code>column</code> is an integer.</li>
 <li><code>flags</code> is an optional <code>ImGuiTableFlags</code> enum.</li>
-<li><code>outer_size</code> is a <code>Vector2f</code> or a size 2 array.</li>
+<li><code>outer_size</code> is a <a href="api/types/VectorXf.html">Vector2f</a> or a size 2 array.</li>
 <li><code>inner_width</code> is an optional float.</li>
 </ul>
 <h3 id="imguiend_table"><a class="header" href="#imguiend_table"><code>imgui.end_table()</code></a></h3>
@@ -1990,11 +1990,11 @@ end)
 <h3 id="imguitable_set_bg_colortarget-color-column"><a class="header" href="#imguitable_set_bg_colortarget-color-column"><code>imgui.table_set_bg_color(target, color, column)</code></a></h3>
 <p>Sets the background color of the specified <code>target</code> in the current table with the given <code>color</code> and <code>column</code> index.</p>
 <h3 id="imguiget_window_draw_list"><a class="header" href="#imguiget_window_draw_list"><code>imgui.get_window_draw_list()</code></a></h3>
-<p>Returns the current window's <code>ImDrawList</code>.</p>
+<p>Returns the current window's <a href="api/imgui.html#imdrawlist">ImDrawList</a>.</p>
 <h3 id="imguiget_background_draw_list"><a class="header" href="#imguiget_background_draw_list"><code>imgui.get_background_draw_list()</code></a></h3>
-<p>Returns the background <code>ImDrawList</code> (drawn behind everything).</p>
+<p>Returns the background <a href="api/imgui.html#imdrawlist">ImDrawList</a> (drawn behind everything).</p>
 <h3 id="imguiget_foreground_draw_list"><a class="header" href="#imguiget_foreground_draw_list"><code>imgui.get_foreground_draw_list()</code></a></h3>
-<p>Returns the foreground <code>ImDrawList</code> (drawn over everything).</p>
+<p>Returns the foreground <a href="api/imgui.html#imdrawlist">ImDrawList</a> (drawn over everything).</p>
 <h3 id="imguiseparator"><a class="header" href="#imguiseparator"><code>imgui.separator()</code></a></h3>
 <p>Draws a horizontal separator line.</p>
 <h3 id="imguiset_clipboardtext"><a class="header" href="#imguiset_clipboardtext"><code>imgui.set_clipboard(text)</code></a></h3>
@@ -2048,7 +2048,7 @@ end)
 <li><code>self:path_bezier_quadratic_curve_to(p2, p3, num_segments)</code> — Adds a quadratic Bezier curve to the path.</li>
 <li><code>self:path_rect(min, max, rounding, flags)</code> — Adds a rectangle to the current path.</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><p>Bindings for <a href="https://github.com/Nelarius/imnodes">ImNodes</a>. Can be used in the <code>re.on_frame</code> callback.</p>
+<div style="break-before: page; page-break-before: always;"></div><p>Bindings for <a href="https://github.com/Nelarius/imnodes">ImNodes</a>. Can be used in the <a href="api/../re.html#reon_framefunction">re.on_frame</a> callback.</p>
 <p>Real world examples can be found in the <a href="https://github.com/praydog/RE-BHVT-Editor">BHVT Editor</a></p>
 <video width="640" height="480" controls>
 <source src="https://user-images.githubusercontent.com/2909949/178182705-7f4e31bb-9be4-4a9f-8a9e-951a9668da32.mp4" type="video/mp4">
@@ -2124,7 +2124,7 @@ end)
 <h3 id="imnodesget_selected_nodes"><a class="header" href="#imnodesget_selected_nodes"><code>imnodes.get_selected_nodes</code></a></h3>
 <h3 id="imnodesget_selected_links"><a class="header" href="#imnodesget_selected_links"><code>imnodes.get_selected_links</code></a></h3>
 <div style="break-before: page; page-break-before: always;"></div><h2 id="imguizmo"><a class="header" href="#imguizmo">imguizmo</a></h2>
-<p>APIs for Imguizmo. For drawing widgets, see the <code>draw</code> API.</p>
+<p>APIs for Imguizmo. For drawing widgets, see the <a href="api/draw.html">draw</a> API.</p>
 <h3 id="imguizmois_over"><a class="header" href="#imguizmois_over"><code>imguizmo.is_over()</code></a></h3>
 <p>Returns true if any imguizmo element is being hovered by the user.</p>
 <h3 id="imguizmois_using"><a class="header" href="#imguizmois_using"><code>imguizmo.is_using()</code></a></h3>
@@ -2175,9 +2175,9 @@ local function f() end
 <p>Called when REFramework wants to save its config.</p>
 <h3 id="reon_draw_uifunction"><a class="header" href="#reon_draw_uifunction"><code>re.on_draw_ui(function)</code></a></h3>
 <p>Called every frame when the &quot;Script Generated UI&quot; in the menu is open. </p>
-<p><code>imgui</code> functions can be called here, and will be placed in their own dropdown in the REFramework menu.</p>
+<p><a href="api/imgui.html">imgui</a> functions can be called here, and will be placed in their own dropdown in the REFramework menu.</p>
 <h3 id="reon_framefunction"><a class="header" href="#reon_framefunction"><code>re.on_frame(function)</code></a></h3>
-<p>Called every frame. <code>draw</code> functions can be used here. Don't use <code>imgui</code> functions unless using <code>begin_window</code> etc...</p>
+<p>Called every frame. <a href="api/draw.html">draw</a> functions can be used here. Don't use <a href="api/imgui.html">imgui</a> functions unless using <code>begin_window</code> etc...</p>
 <p>Try to minimize calling game methods when inside <code>on_frame</code> and <code>on_draw_ui</code>.</p>
 <h3 id="reon_pre_application_entryname-function"><a class="header" href="#reon_pre_application_entryname-function"><code>re.on_pre_application_entry(name, function)</code></a></h3>
 <h3 id="reon_application_entryname-function"><a class="header" href="#reon_application_entryname-function"><code>re.on_application_entry(name, function)</code></a></h3>
@@ -2188,7 +2188,7 @@ local function f() end
 <p>Function prototype: <code>function on_*_draw_element(element, context)</code></p>
 <p>Triggers <code>function</code> when a GUI element is being drawn.</p>
 <p>Requires that a <code>bool</code> is returned in <code>on_pre_gui_draw_element</code>. When <code>false</code> is returned, the GUI element is not drawn.</p>
-<p><code>element</code> is an <code>REComponent*</code>.</p>
+<p><code>element</code> is an <a href="api/types/REComponent.html">REComponent</a>*.</p>
 <p>Example:</p>
 <pre><code>re.on_pre_gui_draw_element(function(element, context)
     local game_object = element:call(&quot;get_GameObject&quot;)
@@ -2651,7 +2651,7 @@ FinalizeGameCore
 <p><code>simplify</code> - defaults to <code>false</code>. Set this to <code>true</code> if this function is returning <code>nil</code>.</p>
 <h3 id="sdkcreate_instance_globaltypename-simplify"><a class="header" href="#sdkcreate_instance_globaltypename-simplify"><code>sdk.create_instance_global(typename, simplify)</code></a></h3>
 <p>Returns an <a href="api/types/REManagedObject.html">REManagedObject</a>, marked as a global object to prevent Lua GC from releasing it.</p>
-<p>Identical to <code>sdk.create_instance</code> but the returned object will not be garbage collected by Lua.</p>
+<p>Identical to <a href="api/sdk.html#sdkcreate_instancetypename-simplify">sdk.create_instance</a> but the returned object will not be garbage collected by Lua.</p>
 <h3 id="sdkcreate_managed_stringstr"><a class="header" href="#sdkcreate_managed_stringstr"><code>sdk.create_managed_string(str)</code></a></h3>
 <p>Creates and returns a new <code>System.String</code> from <code>str</code>.</p>
 <h3 id="sdkcreate_managed_arraytype-length"><a class="header" href="#sdkcreate_managed_arraytype-length"><code>sdk.create_managed_array(type, length)</code></a></h3>
@@ -2695,7 +2695,7 @@ FinalizeGameCore
 <h3 id="sdkcreate_doublevalue"><a class="header" href="#sdkcreate_doublevalue"><code>sdk.create_double(value)</code></a></h3>
 <p>Returns a fully constructed <a href="api/types/REManagedObject.html">REManagedObject</a> of type <code>System.Double</code> given the <code>value</code>.</p>
 <h3 id="sdkcreate_resourcetypename-resource_path"><a class="header" href="#sdkcreate_resourcetypename-resource_path"><code>sdk.create_resource(typename, resource_path)</code></a></h3>
-<p>Returns an <code>REResource</code>.</p>
+<p>Returns an <a href="api/types/REResource.html">REResource</a>.</p>
 <p>If the typename does not correctly correspond to the resource file or is not a resource type, <code>nil</code> will be returned.</p>
 <h3 id="sdkcreate_userdatatypename-userdata_path"><a class="header" href="#sdkcreate_userdatatypename-userdata_path"><code>sdk.create_userdata(typename, userdata_path)</code></a></h3>
 <p>Returns an <a href="api/types/REManagedObject.html">REManagedObject</a> which is a <code>via.UserData</code>. <code>typename</code> can be <code>&quot;via.UserData&quot;</code> unless you know the full typename.</p>
@@ -2785,7 +2785,7 @@ end
 sdk.hook(sdk.find_type_definition(&quot;via.Scene&quot;):get_method(&quot;get_TimeScale&quot;), on_pre_get_timescale, on_post_get_timescale)
 </code></pre>
 <h3 id="sdkhook_vtableobj-method-pre-post"><a class="header" href="#sdkhook_vtableobj-method-pre-post"><code>sdk.hook_vtable(obj, method, pre, post)</code></a></h3>
-<p>Similar to <code>sdk.hook</code> but hooks on a <strong>per-object</strong> basis instead, instead of hooking the function globally for all objects.</p>
+<p>Similar to <a href="api/sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a> but hooks on a <strong>per-object</strong> basis instead, instead of hooking the function globally for all objects.</p>
 <p>Only works if the target method is a <strong>virtual method</strong>.</p>
 <h3 id="sdkis_managed_objectvalue"><a class="header" href="#sdkis_managed_objectvalue"><code>sdk.is_managed_object(value)</code></a></h3>
 <p>Returns true if <code>value</code> is a valid <a href="api/types/REManagedObject.html">REManagedObject</a>.</p>
@@ -2876,19 +2876,19 @@ If <code>obj</code> is already a ValueType, it is returned unchanged.</li>
 <h3 id="vrmodget_angular_velocityindex"><a class="header" href="#vrmodget_angular_velocityindex"><code>vrmod:get_angular_velocity(index)</code></a></h3>
 <p>Returns the angular velocity for a given device index.</p>
 <h3 id="vrmodget_left_stick_axis"><a class="header" href="#vrmodget_left_stick_axis"><code>vrmod:get_left_stick_axis()</code></a></h3>
-<p>Returns a <code>Vector2f</code>.</p>
+<p>Returns a <a href="api/types/VectorXf.html">Vector2f</a>.</p>
 <h3 id="vrmodget_right_stick_axis"><a class="header" href="#vrmodget_right_stick_axis"><code>vrmod:get_right_stick_axis()</code></a></h3>
-<p>Returns a <code>Vector2f</code>.</p>
+<p>Returns a <a href="api/types/VectorXf.html">Vector2f</a>.</p>
 <h3 id="vrmodget_current_eye_transformflip"><a class="header" href="#vrmodget_current_eye_transformflip"><code>vrmod:get_current_eye_transform(flip)</code></a></h3>
 <h3 id="vrmodget_current_projection_matrixflip"><a class="header" href="#vrmodget_current_projection_matrixflip"><code>vrmod:get_current_projection_matrix(flip)</code></a></h3>
 <h3 id="vrmodget_standing_origin"><a class="header" href="#vrmodget_standing_origin"><code>vrmod:get_standing_origin()</code></a></h3>
 <h3 id="vrmodset_standing_originpos"><a class="header" href="#vrmodset_standing_originpos"><code>vrmod:set_standing_origin(pos)</code></a></h3>
-<p><code>pos</code> is a Vector4f.</p>
+<p><code>pos</code> is a <a href="api/types/VectorXf.html">Vector4f</a>.</p>
 <h3 id="vrmodget_rotation_offset"><a class="header" href="#vrmodget_rotation_offset"><code>vrmod:get_rotation_offset()</code></a></h3>
 <h3 id="vrmodset_rotation_offsetquat"><a class="header" href="#vrmodset_rotation_offsetquat"><code>vrmod:set_rotation_offset(quat)</code></a></h3>
 <h3 id="vrmodrecenter_view"><a class="header" href="#vrmodrecenter_view"><code>vrmod:recenter_view()</code></a></h3>
 <h3 id="vrmodrecenter_guifrom"><a class="header" href="#vrmodrecenter_guifrom"><code>vrmod:recenter_gui(from)</code></a></h3>
-<p><code>from</code> is a <code>Quaternion</code>.</p>
+<p><code>from</code> is a <a href="api/types/Quaternion.html">Quaternion</a>.</p>
 <h3 id="vrmodget_action_set"><a class="header" href="#vrmodget_action_set"><code>vrmod:get_action_set()</code></a></h3>
 <h3 id="vrmodget_active_action_set"><a class="header" href="#vrmodget_active_action_set"><code>vrmod:get_active_action_set()</code></a></h3>
 <h3 id="vrmodget_action_trigger"><a class="header" href="#vrmodget_action_trigger"><code>vrmod:get_action_trigger()</code></a></h3>
@@ -2941,7 +2941,7 @@ If <code>obj</code> is already a ValueType, it is returned unchanged.</li>
 <h2 id="threadget_hash"><a class="header" href="#threadget_hash"><code>thread.get_hash()</code></a></h2>
 <p>Returns the hash of the ID of the current thread.</p>
 <h2 id="threadget_hook_storage"><a class="header" href="#threadget_hook_storage"><code>thread.get_hook_storage()</code></a></h2>
-<p>Returns the ephemeral hook storage meant to be used within <code>sdk.hook</code>.</p>
+<p>Returns the ephemeral hook storage meant to be used within <a href="api/sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a>.</p>
 <p>This is preferred over storing variables you need in a global variable in the <code>pre</code> hook when you need the data in the <code>post</code> hook.</p>
 <p>The hook storage is popped/destroyed at the end of the <code>post</code> hook. Safe to be used within a recursive context.</p>
 <p>This API is preferred because there are no longer any guarantees that the entire hook will be locked during pre/post hooks, due to deadlocking issues seen.</p>
@@ -3013,9 +3013,9 @@ sdk.hook(
 <h3 id="selfto_vec4-1"><a class="header" href="#selfto_vec4-1"><code>self:to_vec4()</code></a></h3>
 <p>Converts <code>self</code> to a <code>Vector4f</code> (w=0).</p>
 <h3 id="selfto_mat"><a class="header" href="#selfto_mat"><code>self:to_mat()</code></a></h3>
-<p>Converts <code>self</code> to a <code>Matrix4x4f</code>. Treats <code>self</code> as the forward vector.</p>
+<p>Converts <code>self</code> to a <a href="api/types/types/Matrix4x4f.html">Matrix4x4f</a>. Treats <code>self</code> as the forward vector.</p>
 <h3 id="selfto_quat"><a class="header" href="#selfto_quat"><code>self:to_quat()</code></a></h3>
-<p>Converts <code>self</code> to a <code>Quaternion</code>. Treats <code>self</code> as the forward vector.</p>
+<p>Converts <code>self</code> to a <a href="api/types/types/Quaternion.html">Quaternion</a>. Treats <code>self</code> as the forward vector.</p>
 <h3 id="vector4f-only"><a class="header" href="#vector4f-only"><code>Vector4f</code> only</a></h3>
 <p>All Vector3f methods, plus <code>w</code> field.</p>
 <h2 id="meta-methods"><a class="header" href="#meta-methods">Meta-methods</a></h2>
@@ -3029,7 +3029,7 @@ sdk.hook(
 <h3 id="matrix4x4fnew"><a class="header" href="#matrix4x4fnew"><code>Matrix4x4f.new()</code></a></h3>
 <p>Creates a zero matrix.</p>
 <h3 id="matrix4x4fnewcol1-col2-col3-col4"><a class="header" href="#matrix4x4fnewcol1-col2-col3-col4"><code>Matrix4x4f.new(col1, col2, col3, col4)</code></a></h3>
-<p>Creates a matrix from 4 <code>Vector4f</code> columns.</p>
+<p>Creates a matrix from 4 <a href="api/types/types/VectorXf.html">Vector4f</a> columns.</p>
 <h3 id="matrix4x4fnewx1-y1-z1-w1-x2-y2-z2-w2-x3-y3-z3-w3-x4-y4-z4-w4"><a class="header" href="#matrix4x4fnewx1-y1-z1-w1-x2-y2-z2-w2-x3-y3-z3-w3-x4-y4-z4-w4"><code>Matrix4x4f.new(x1, y1, z1, w1, x2, y2, z2, w2, x3, y3, z3, w3, x4, y4, z4, w4)</code></a></h3>
 <p>Creates a matrix from 16 individual float components.</p>
 <h2 id="static-methods"><a class="header" href="#static-methods">Static methods</a></h2>
@@ -3037,7 +3037,7 @@ sdk.hook(
 <p>Returns the identity matrix.</p>
 <h2 id="methods-11"><a class="header" href="#methods-11">Methods</a></h2>
 <h3 id="selfto_quat-1"><a class="header" href="#selfto_quat-1"><code>self:to_quat()</code></a></h3>
-<p>Returns a <code>Quaternion</code> built from <code>self</code>.</p>
+<p>Returns a <a href="api/types/types/Quaternion.html">Quaternion</a> built from <code>self</code>.</p>
 <h3 id="selfinverse"><a class="header" href="#selfinverse"><code>self:inverse()</code></a></h3>
 <p>Returns a <code>Matrix4x4f</code> that is the inverse of <code>self</code>.</p>
 <h3 id="selfinvert"><a class="header" href="#selfinvert"><code>self:invert()</code></a></h3>
@@ -3052,11 +3052,11 @@ sdk.hook(
 <h3 id="matrix4x4f--matrix4x4f"><a class="header" href="#matrix4x4f--matrix4x4f"><code>Matrix4x4f * Matrix4x4f</code></a></h3>
 <p><code>Matrix4x4f</code> multiplication.</p>
 <h3 id="matrix4x4f--vector4f"><a class="header" href="#matrix4x4f--vector4f"><code>Matrix4x4f * Vector4f</code></a></h3>
-<p><code>Matrix4x4f</code> <code>Vector4f</code> multiplication.</p>
+<p><code>Matrix4x4f</code> <a href="api/types/types/VectorXf.html">Vector4f</a> multiplication.</p>
 <h3 id="matrix4x4fi"><a class="header" href="#matrix4x4fi"><code>Matrix4x4f[i]</code></a></h3>
-<p><code>Matrix4x4f</code> element indexing (read). Valid range is <code>[0, 4)</code>. Returns a <code>Vector4f</code>.</p>
+<p><code>Matrix4x4f</code> element indexing (read). Valid range is <code>[0, 4)</code>. Returns a <a href="api/types/types/VectorXf.html">Vector4f</a>.</p>
 <h3 id="matrix4x4fi--vector4f"><a class="header" href="#matrix4x4fi--vector4f"><code>Matrix4x4f[i] = Vector4f</code></a></h3>
-<p><code>Matrix4x4f</code> element assignment (write). Sets row <code>i</code> to the given <code>Vector4f</code>.</p>
+<p><code>Matrix4x4f</code> element assignment (write). Sets row <code>i</code> to the given <a href="api/types/types/VectorXf.html">Vector4f</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div><h2 id="constructors-1"><a class="header" href="#constructors-1">Constructors</a></h2>
 <h3 id="quaternionnew"><a class="header" href="#quaternionnew"><code>Quaternion.new()</code></a></h3>
 <p>Creates a zero quaternion.</p>
@@ -3078,9 +3078,9 @@ sdk.hook(
 <p>The W component of the <code>Quaternion</code>.</p>
 <h2 id="methods-12"><a class="header" href="#methods-12">Methods</a></h2>
 <h3 id="selfto_mat4"><a class="header" href="#selfto_mat4"><code>self:to_mat4()</code></a></h3>
-<p>Returns a <code>Matrix4x4f</code> built from <code>self</code>.</p>
+<p>Returns a <a href="api/types/types/Matrix4x4f.html">Matrix4x4f</a> built from <code>self</code>.</p>
 <h3 id="selfto_euler"><a class="header" href="#selfto_euler"><code>self:to_euler()</code></a></h3>
-<p>Returns a <code>Vector3f</code> representing the Euler angles for this Quaternion.</p>
+<p>Returns a <a href="api/types/types/VectorXf.html">Vector3f</a> representing the Euler angles for this Quaternion.</p>
 <h3 id="selfinverse-1"><a class="header" href="#selfinverse-1"><code>self:inverse()</code></a></h3>
 <p>Returns a <code>Quaternion</code> that is the inverse of <code>self</code>.</p>
 <h3 id="selfinvert-1"><a class="header" href="#selfinvert-1"><code>self:invert()</code></a></h3>
@@ -3103,21 +3103,21 @@ sdk.hook(
 <h3 id="quaternion--quaternion"><a class="header" href="#quaternion--quaternion"><code>Quaternion * Quaternion</code></a></h3>
 <p><code>Quaternion</code> multiplication.</p>
 <h3 id="quaternion--vector3f"><a class="header" href="#quaternion--vector3f"><code>Quaternion * Vector3f</code></a></h3>
-<p><code>Quaternion</code> <code>Vector3f</code> multiplication.</p>
+<p><code>Quaternion</code> <a href="api/types/types/VectorXf.html">Vector3f</a> multiplication.</p>
 <h3 id="quaternion--vector4f"><a class="header" href="#quaternion--vector4f"><code>Quaternion * Vector4f</code></a></h3>
-<p><code>Quaternion</code> <code>Vector4f</code> multiplication.</p>
+<p><code>Quaternion</code> <a href="api/types/types/VectorXf.html">Vector4f</a> multiplication.</p>
 <h3 id="quaternioni"><a class="header" href="#quaternioni"><code>Quaternion[i]</code></a></h3>
 <p><code>Quaternion</code> element indexing (read). Valid range is <code>[0, 4)</code>.</p>
 <h3 id="quaternioni--float"><a class="header" href="#quaternioni--float"><code>Quaternion[i] = float</code></a></h3>
 <p><code>Quaternion</code> element assignment (write). Sets component <code>i</code> to the given float.</p>
 <div style="break-before: page; page-break-before: always;"></div><p><code>REComponents</code> are fundamental building blocks for all <code>GameObjects</code>. They can be removed and added at runtime to <code>GameObjects</code>.</p>
-<p>Inherits from <code>REManagedObject</code>.</p>
+<p>Inherits from <a href="api/types/types/REManagedObject.html">REManagedObject</a>.</p>
 <h2 id="methods-13"><a class="header" href="#methods-13">Methods</a></h2>
 <p>None at the moment.</p>
 <div style="break-before: page; page-break-before: always;"></div><h2 id="methods-14"><a class="header" href="#methods-14">Methods</a></h2>
 <h3 id="selfget_name"><a class="header" href="#selfget_name"><code>self:get_name()</code></a></h3>
 <h3 id="selfget_type"><a class="header" href="#selfget_type"><code>self:get_type()</code></a></h3>
-<p>Returns an <code>RETypeDefinition*</code>.</p>
+<p>Returns an <a href="api/types/types/RETypeDefinition.html">RETypeDefinition</a>*.</p>
 <h3 id="selfget_offset_from_base"><a class="header" href="#selfget_offset_from_base"><code>self:get_offset_from_base()</code></a></h3>
 <h3 id="selfget_offset_from_fieldptr"><a class="header" href="#selfget_offset_from_fieldptr"><code>self:get_offset_from_fieldptr()</code></a></h3>
 <h3 id="selfget_declaring_type"><a class="header" href="#selfget_declaring_type"><code>self:get_declaring_type()</code></a></h3>
@@ -3129,16 +3129,16 @@ sdk.hook(
 <p><code>obj</code> can be any of the following type:</p>
 <ul>
 <li><code>nil</code>, if the field is static</li>
-<li><code>REManagedObject*</code></li>
-<li><code>void*</code> pointing to a <code>REManagedObject</code> or <code>ValueType</code></li>
+<li><a href="api/types/types/REManagedObject.html">REManagedObject</a>*</li>
+<li><code>void*</code> pointing to a <a href="api/types/types/REManagedObject.html">REManagedObject</a> or <a href="api/types/types/ValueType.html">ValueType</a></li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div><p>REManagedObjects are the basic building blocks of most types in the engine (unless they're native types).</p>
 <p>They are returned from methods like:</p>
 <ul>
-<li><code>sdk.call_native_func</code></li>
-<li><code>sdk.call_object_func</code></li>
-<li><code>sdk.get_managed_singleton</code></li>
-<li><code>REManagedObject:call</code></li>
+<li><a href="api/types/../sdk.html#sdkcall_native_funcobject-type_definition-method_name-args">sdk.call_native_func</a></li>
+<li><a href="api/types/../sdk.html#sdkcall_object_funcmanaged_object-method_name-args">sdk.call_object_func</a></li>
+<li><a href="api/types/../sdk.html#sdkget_managed_singletonname">sdk.get_managed_singleton</a></li>
+<li><a href="api/types/REManagedObject.html#selfcallmethod_name-args">REManagedObject:call</a></li>
 </ul>
 <p>Example usage:</p>
 <pre><code class="language-lua">local scene_manager = sdk.get_native_singleton(&quot;via.SceneManager&quot;)
@@ -3155,7 +3155,7 @@ end
 </code></pre>
 <h2 id="custom-indexers"><a class="header" href="#custom-indexers">Custom indexers</a></h2>
 <h3 id="selffoo"><a class="header" href="#selffoo"><code>self.foo</code></a></h3>
-<p>If <code>foo</code> is a field or method of the object, returns either the field or <code>REMethodDefinition</code> if it exists.</p>
+<p>If <code>foo</code> is a field or method of the object, returns either the field or <a href="api/types/types/REMethodDefinition.html">REMethodDefinition</a> if it exists.</p>
 <h3 id="selffoobar-baz"><a class="header" href="#selffoobar-baz"><code>self:foo(bar, baz)</code></a></h3>
 <p>If <code>foo</code> is a method of the object, calls <code>foo</code> with the supplied arguments.</p>
 <p>If the method is an overloaded function, you must instead use <code>self:call(name, args...)</code> with the correct function prototype, as this does not deduce the correct function based on the passed arguments.</p>
@@ -3171,7 +3171,7 @@ end
 <p>Compares two REManagedObjects for equality. Returns <code>true</code> if they point to the same object.</p>
 <h2 id="methods-15"><a class="header" href="#methods-15">Methods</a></h2>
 <h3 id="selfcallmethod_name-args"><a class="header" href="#selfcallmethod_name-args"><code>self:call(method_name, args...)</code></a></h3>
-<p>Return value is dependent on the method's return type. Wrapper over <code>sdk.call_object_func</code>.</p>
+<p>Return value is dependent on the method's return type. Wrapper over <a href="api/types/../sdk.html#sdkcall_object_funcmanaged_object-method_name-args">sdk.call_object_func</a>.</p>
 <p>Full function prototype can be passed as <code>method_name</code> if there are multiple functions with the same name but different parameters.</p>
 <p>e.g. <code>self:call(&quot;foo(System.String, System.Single, System.UInt32, System.Object)&quot;, a, b, c, d)</code></p>
 <p>Valid method names can be found in the Object Explorer. Find the type you're looking for, and valid methods will be found under <code>TDB Methods</code>.</p>
@@ -3198,7 +3198,7 @@ end
 <p>Decrements the object's internal reference count. Destroys the object if it reaches 0. Can only be used on objects managed by Lua.</p>
 <h3 id="selfforce_release"><a class="header" href="#selfforce_release"><code>self:force_release()</code></a></h3>
 <p>Decrements the object's internal reference count. Destroys the object if it reaches 0. Can be used on any REManagedObject. Can crash the game or cause undefined behavior.</p>
-<p>When a new Lua reference is created to an <code>REManagedObject</code>, REFramework automatically increments its reference count internally with <code>self:add_ref()</code>. This will keep the object alive until you are no longer referencing the object in Lua. <code>self:release()</code> is automatically called when Lua is no longer referencing the object anywhere.</p>
+<p>When a new Lua reference is created to an <a href="api/types/types/REManagedObject.html">REManagedObject</a>, REFramework automatically increments its reference count internally with <code>self:add_ref()</code>. This will keep the object alive until you are no longer referencing the object in Lua. <code>self:release()</code> is automatically called when Lua is no longer referencing the object anywhere.</p>
 <p>The only time you will need to manually call <code>self:add_ref()</code> and <code>self:release()</code> is when a newly created object is returned by the engine, e.g. an array, or something from <code>sdk.create_instance()</code>.</p>
 <p>A more in-depth explanation can be found in the &quot;FrameGC Algorithm&quot; section of this GDC presentation by Capcom:</p>
 <p><a href="https://github.com/praydog/re-engine-blog-backup/blob/master/3d-reengine/2021_03_10_achieve_rapid_iteration_re_engine_design.md#framegc-method">https://github.com/kasicass/blog/blob/master/3d-reengine/2021_03_10_achieve_rapid_iteration_re_engine_design.md#framegc-algorithm-17</a></p>
@@ -3218,15 +3218,15 @@ end
 <h2 id="methods-16"><a class="header" href="#methods-16">Methods</a></h2>
 <h3 id="selfget_name-1"><a class="header" href="#selfget_name-1"><code>self:get_name()</code></a></h3>
 <h3 id="selfget_return_type"><a class="header" href="#selfget_return_type"><code>self:get_return_type()</code></a></h3>
-<p>Returns an <code>RETypeDefinition*</code>.</p>
+<p>Returns an <a href="api/types/types/RETypeDefinition.html">RETypeDefinition</a>*.</p>
 <h3 id="selfget_function"><a class="header" href="#selfget_function"><code>self:get_function()</code></a></h3>
 <p>Returns a <code>void*</code>. Pointer to the actual function in memory.</p>
 <h3 id="selfget_declaring_type-1"><a class="header" href="#selfget_declaring_type-1"><code>self:get_declaring_type()</code></a></h3>
-<p>Returns an <code>RETypeDefinition*</code> corresponding to the class/type that declared this method.</p>
+<p>Returns an <a href="api/types/types/RETypeDefinition.html">RETypeDefinition</a>* corresponding to the class/type that declared this method.</p>
 <h3 id="selfget_num_params"><a class="header" href="#selfget_num_params"><code>self:get_num_params()</code></a></h3>
 <p>Returns the number of parameters required to call the function.</p>
 <h3 id="selfget_param_types"><a class="header" href="#selfget_param_types"><code>self:get_param_types()</code></a></h3>
-<p>Returns a list of <code>RETypeDefinition</code></p>
+<p>Returns a list of <a href="api/types/types/RETypeDefinition.html">RETypeDefinition</a></p>
 <h3 id="selfget_param_names"><a class="header" href="#selfget_param_names"><code>self:get_param_names()</code></a></h3>
 <p>Returns a list of strings for the parameter names</p>
 <h3 id="selfis_static-1"><a class="header" href="#selfis_static-1"><code>self:is_static()</code></a></h3>
@@ -3245,18 +3245,18 @@ end
 <h3 id="selfget_namespace"><a class="header" href="#selfget_namespace"><code>self:get_namespace()</code></a></h3>
 <p>Returns the namespace this type is contained in.</p>
 <h3 id="selfget_methodname"><a class="header" href="#selfget_methodname"><code>self:get_method(name)</code></a></h3>
-<p>Returns an <code>REMethodDefinition</code>. To be used in things like <code>sdk.hook</code>.</p>
+<p>Returns an <a href="api/types/types/REMethodDefinition.html">REMethodDefinition</a>. To be used in things like <a href="api/types/../sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a>.</p>
 <p>The full function prototype can be supplied to get an overloaded function.</p>
 <p>Example: <code>foo:get_method(&quot;Bar(System.Int32, System.Single)&quot;)</code></p>
 <h3 id="selfget_methods"><a class="header" href="#selfget_methods"><code>self:get_methods()</code></a></h3>
-<p>Returns a list of <code>REMethodDefinition</code></p>
+<p>Returns a list of <a href="api/types/types/REMethodDefinition.html">REMethodDefinition</a></p>
 <p>Filters out methods that are potentially just stubs or null.</p>
 <h3 id="selfget_fieldname-1"><a class="header" href="#selfget_fieldname-1"><code>self:get_field(name)</code></a></h3>
-<p>Returns an <code>REField</code>.</p>
+<p>Returns an <a href="api/types/types/REField.html">REField</a>.</p>
 <h3 id="selfget_fields"><a class="header" href="#selfget_fields"><code>self:get_fields()</code></a></h3>
-<p>Returns a list of <code>REField</code></p>
+<p>Returns a list of <a href="api/types/types/REField.html">REField</a></p>
 <h3 id="selfget_parent_type"><a class="header" href="#selfget_parent_type"><code>self:get_parent_type()</code></a></h3>
-<p>Returns the <code>RETypeDefinition</code> this type inherits from.</p>
+<p>Returns the <a href="api/types/types/RETypeDefinition.html">RETypeDefinition</a> this type inherits from.</p>
 <h3 id="selfget_runtime_type"><a class="header" href="#selfget_runtime_type"><code>self:get_runtime_type()</code></a></h3>
 <p>Returns a <code>System.Type</code>. Useful for methods that require this. Equivalent to <code>typeof</code> in C#.</p>
 <h3 id="selfget_size"><a class="header" href="#selfget_size"><code>self:get_size()</code></a></h3>
@@ -3266,7 +3266,7 @@ end
 <h3 id="selfget_generic_argument_types"><a class="header" href="#selfget_generic_argument_types"><code>self:get_generic_argument_types()</code></a></h3>
 <h3 id="selfget_generic_type_definition"><a class="header" href="#selfget_generic_type_definition"><code>self:get_generic_type_definition()</code></a></h3>
 <h3 id="selfis_atypename-or-retypedefinition"><a class="header" href="#selfis_atypename-or-retypedefinition"><code>self:is_a(typename or RETypeDefinition)</code></a></h3>
-<p>Returns whether <code>self</code> or its parents are a <code>typename</code> or the <code>RETypeDefinition</code> passed.</p>
+<p>Returns whether <code>self</code> or its parents are a <code>typename</code> or the <a href="api/types/types/RETypeDefinition.html">RETypeDefinition</a> passed.</p>
 <h3 id="selfis_value_type"><a class="header" href="#selfis_value_type"><code>self:is_value_type()</code></a></h3>
 <p>Returns whether the type is a <a href="https://docs.microsoft.com/en-us/dotnet/api/system.valuetype?view=net-5.0">ValueType</a>.</p>
 <p>Does not necessarily need to inherit from <code>System.ValueType</code> for this to be true. An example would be <code>via.vec3</code>.</p>
@@ -3276,11 +3276,11 @@ end
 <h3 id="selfis_generic_type"><a class="header" href="#selfis_generic_type"><code>self:is_generic_type()</code></a></h3>
 <h3 id="selfis_generic_type_definition"><a class="header" href="#selfis_generic_type_definition"><code>self:is_generic_type_definition()</code></a></h3>
 <h3 id="selfcreate_instance"><a class="header" href="#selfcreate_instance"><code>self:create_instance()</code></a></h3>
-<p>Returns an <code>REManagedObject</code>.</p>
+<p>Returns an <a href="api/types/types/REManagedObject.html">REManagedObject</a>.</p>
 <h3 id="selfcreate_instance_gc_safe"><a class="header" href="#selfcreate_instance_gc_safe"><code>self:create_instance_gc_safe()</code></a></h3>
 <p>Like <code>create_instance</code> but also registers the object as a global in Lua for GC safety. The object will not be garbage collected by Lua.</p>
 <h3 id="selfget_types_inheriting_from_this"><a class="header" href="#selfget_types_inheriting_from_this"><code>self:get_types_inheriting_from_this()</code></a></h3>
-<p>Returns a list of all <code>RETypeDefinition</code> objects that inherit from this type.</p>
+<p>Returns a list of all <a href="api/types/types/RETypeDefinition.html">RETypeDefinition</a> objects that inherit from this type.</p>
 <h3 id="selfget_fqn_hash"><a class="header" href="#selfget_fqn_hash"><code>self:get_fqn_hash()</code></a></h3>
 <p>Returns the FNV-1a hash of the fully qualified name.</p>
 <h3 id="selfget_crc_hash"><a class="header" href="#selfget_crc_hash"><code>self:get_crc_hash()</code></a></h3>
@@ -3293,30 +3293,30 @@ end
 <h3 id="retypedefinition--retypedefinition"><a class="header" href="#retypedefinition--retypedefinition"><code>RETypeDefinition == RETypeDefinition</code></a></h3>
 <p>Compares two RETypeDefinitions for equality. Returns <code>true</code> if they represent the same type.</p>
 <div style="break-before: page; page-break-before: always;"></div><p><code>RETransform</code> is the basic building block of all GameObjects, they always contain one. </p>
-<p>Inherits from <code>REComponent</code>.</p>
+<p>Inherits from <a href="api/types/types/REComponent.html">REComponent</a>.</p>
 <h2 id="methods-18"><a class="header" href="#methods-18">Methods</a></h2>
 <h3 id="selfcalculate_base_transformjoint"><a class="header" href="#selfcalculate_base_transformjoint"><code>self:calculate_base_transform(joint)</code></a></h3>
-<p>Returns a <code>Matrix4x4f</code>. Returns the reference pose (T-pose) for a specific joint relative to the transform's origin (in local transform space).</p>
+<p>Returns a <a href="api/types/types/Matrix4x4f.html">Matrix4x4f</a>. Returns the reference pose (T-pose) for a specific joint relative to the transform's origin (in local transform space).</p>
 <h3 id="selfset_positionposition-no_dirty"><a class="header" href="#selfset_positionposition-no_dirty"><code>self:set_position(position, no_dirty)</code></a></h3>
-<p>Sets the world position (<code>Vector4f</code>) of the transform.</p>
+<p>Sets the world position (<a href="api/types/types/VectorXf.html">Vector4f</a>) of the transform.</p>
 <p>When <code>no_dirty</code> is <code>true</code>, the transform and its parents will not be marked as dirty. This seems to be necessary when the scene is locked, because parent transforms will end up getting stuck.</p>
 <h3 id="selfset_rotationrotation"><a class="header" href="#selfset_rotationrotation"><code>self:set_rotation(rotation)</code></a></h3>
-<p>Sets the world rotation (<code>Quaternion</code>) of the transform.</p>
+<p>Sets the world rotation (<a href="api/types/types/Quaternion.html">Quaternion</a>) of the transform.</p>
 <h3 id="selfget_position"><a class="header" href="#selfget_position"><code>self:get_position()</code></a></h3>
-<p>Gets the world position (<code>Vector4f</code>) of the transform.</p>
+<p>Gets the world position (<a href="api/types/types/VectorXf.html">Vector4f</a>) of the transform.</p>
 <h3 id="selfget_rotation"><a class="header" href="#selfget_rotation"><code>self:get_rotation()</code></a></h3>
-<p>Gets the world rotation (<code>Quaternion</code>) of the transform.</p>
+<p>Gets the world rotation (<a href="api/types/types/Quaternion.html">Quaternion</a>) of the transform.</p>
 <h3 id="selfcalculate_tpose_pos_worldjoint-depth"><a class="header" href="#selfcalculate_tpose_pos_worldjoint-depth"><code>self:calculate_tpose_pos_world(joint, depth)</code></a></h3>
-<p>Returns the world-space T-pose position for a joint at a given depth from the root. Returns <code>Vector4f</code>. <code>depth</code> defaults to 1.</p>
+<p>Returns the world-space T-pose position for a joint at a given depth from the root. Returns <a href="api/types/types/VectorXf.html">Vector4f</a>. <code>depth</code> defaults to 1.</p>
 <h3 id="selfapply_joints_tposejoints_table-additional_parents"><a class="header" href="#selfapply_joints_tposejoints_table-additional_parents"><code>self:apply_joints_tpose(joints_table, additional_parents)</code></a></h3>
 <p>Applies T-pose to a list of joints. Takes a Lua table of REJoint objects and an optional parent depth offset.</p>
 <h3 id="selfhook_updatefn"><a class="header" href="#selfhook_updatefn"><code>self:hook_update(fn)</code></a></h3>
 <p>Registers a Lua function to be called every frame for this specific transform. Useful for per-frame transform manipulation without a global update hook.</p>
 <div style="break-before: page; page-break-before: always;"></div><h2 id="methods-19"><a class="header" href="#methods-19">Methods</a></h2>
 <h3 id="selfadd_ref-1"><a class="header" href="#selfadd_ref-1"><code>self:add_ref()</code></a></h3>
-<p>Adds a reference to <code>self</code>. <code>REResource</code> types are not automatically reference counted like <code>REManagedObject</code>.</p>
+<p>Adds a reference to <code>self</code>. <code>REResource</code> types are not automatically reference counted like <a href="api/types/types/REManagedObject.html">REManagedObject</a>.</p>
 <h3 id="selfrelease-1"><a class="header" href="#selfrelease-1"><code>self:release()</code></a></h3>
-<p>Releases a reference to <code>self</code>. <code>REResource</code> types are not automatically reference counted like <code>REManagedObject</code>.</p>
+<p>Releases a reference to <code>self</code>. <code>REResource</code> types are not automatically reference counted like <a href="api/types/types/REManagedObject.html">REManagedObject</a>.</p>
 <h3 id="selfget_address-1"><a class="header" href="#selfget_address-1"><code>self:get_address()</code></a></h3>
 <p>Returns the address of <code>self</code>.</p>
 <h3 id="selfcreate_holdertypename"><a class="header" href="#selfcreate_holdertypename"><code>self:create_holder(typename)</code></a></h3>
@@ -3325,13 +3325,13 @@ end
 local holder = res:create_holder(&quot;via.motion.MotionFsm2ResourceHolder&quot;):add_ref()
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div><p>Easy-to-use wrapper over <code>System.Array</code>. Functions calls that return arrays or objects will automatically get converted to <code>SystemArray</code> types if eligible.</p>
-<p>Inherits from <code>REManagedObject</code>.</p>
+<p>Inherits from <a href="api/types/types/REManagedObject.html">REManagedObject</a>.</p>
 <h2 id="notes"><a class="header" href="#notes">Notes</a></h2>
 <p>Do not use <code>ipairs</code> on <code>SystemArray</code> types. Use <code>pairs</code> instead, unless you return the elements in a lua array via <code>get_elements()</code>. Using <code>ipairs</code> will skip the first element and go past the end of the array.</p>
 <h2 id="methods-20"><a class="header" href="#methods-20">Methods</a></h2>
 <h3 id="selfget_elements"><a class="header" href="#selfget_elements"><code>self:get_elements()</code></a></h3>
 <p>Returns the array's elements as a lua table. </p>
-<p>Keep in mind these objects will all be full <code>REManagedObject</code> types, not the ValueTypes they represent, if any, like <code>System.Int32</code></p>
+<p>Keep in mind these objects will all be full <a href="api/types/types/REManagedObject.html">REManagedObject</a> types, not the ValueTypes they represent, if any, like <code>System.Int32</code></p>
 <h3 id="selfget_elementindex"><a class="header" href="#selfget_elementindex"><code>self:get_element(index)</code></a></h3>
 <p>Returns the object at <code>index</code> in the array.</p>
 <h3 id="selfget_size-1"><a class="header" href="#selfget_size-1"><code>self:get_size()</code></a></h3>

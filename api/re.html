@@ -152,9 +152,9 @@
 <p>Called when REFramework wants to save its config.</p>
 <h3 id="reon_draw_uifunction"><a class="header" href="#reon_draw_uifunction"><code>re.on_draw_ui(function)</code></a></h3>
 <p>Called every frame when the &quot;Script Generated UI&quot; in the menu is open. </p>
-<p><code>imgui</code> functions can be called here, and will be placed in their own dropdown in the REFramework menu.</p>
+<p><a href="imgui.html">imgui</a> functions can be called here, and will be placed in their own dropdown in the REFramework menu.</p>
 <h3 id="reon_framefunction"><a class="header" href="#reon_framefunction"><code>re.on_frame(function)</code></a></h3>
-<p>Called every frame. <code>draw</code> functions can be used here. Don't use <code>imgui</code> functions unless using <code>begin_window</code> etc...</p>
+<p>Called every frame. <a href="draw.html">draw</a> functions can be used here. Don't use <a href="imgui.html">imgui</a> functions unless using <code>begin_window</code> etc...</p>
 <p>Try to minimize calling game methods when inside <code>on_frame</code> and <code>on_draw_ui</code>.</p>
 <h3 id="reon_pre_application_entryname-function"><a class="header" href="#reon_pre_application_entryname-function"><code>re.on_pre_application_entry(name, function)</code></a></h3>
 <h3 id="reon_application_entryname-function"><a class="header" href="#reon_application_entryname-function"><code>re.on_application_entry(name, function)</code></a></h3>
@@ -165,7 +165,7 @@
 <p>Function prototype: <code>function on_*_draw_element(element, context)</code></p>
 <p>Triggers <code>function</code> when a GUI element is being drawn.</p>
 <p>Requires that a <code>bool</code> is returned in <code>on_pre_gui_draw_element</code>. When <code>false</code> is returned, the GUI element is not drawn.</p>
-<p><code>element</code> is an <code>REComponent*</code>.</p>
+<p><code>element</code> is an <a href="types/REComponent.html">REComponent</a>*.</p>
 <p>Example:</p>
 <pre><code>re.on_pre_gui_draw_element(function(element, context)
     local game_object = element:call(&quot;get_GameObject&quot;)

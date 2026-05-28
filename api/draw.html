@@ -140,12 +140,12 @@
 
                 <div id="content" class="content">
                     <main>
-                        <p>Methods to be used on <code>re.on_frame</code> or <code>re.on_draw_ui</code>.</p>
+                        <p>Methods to be used on <a href="../re.html#reon_framefunction">re.on_frame</a> or <a href="../re.html#reon_draw_uifunction">re.on_draw_ui</a>.</p>
 <p>If you need more rendering functionality, check out the REFramework plugin <a href="https://github.com/cursey/reframework-d2d">reframework-d2d</a></p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="drawworld_to_screenworld_pos"><a class="header" href="#drawworld_to_screenworld_pos"><code>draw.world_to_screen(world_pos)</code></a></h3>
-<p>Returns an optional <code>Vector2f</code> corresponding to the 2D screen position. Returns <code>nil</code> if <code>world_pos</code> is not visible.
-<code>world_pos</code> accepts <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.</p>
+<p>Returns an optional <a href="types/VectorXf.html">Vector2f</a> corresponding to the 2D screen position. Returns <code>nil</code> if <code>world_pos</code> is not visible.
+<code>world_pos</code> accepts <a href="types/VectorXf.html">Vector2f</a>, <a href="types/VectorXf.html">Vector3f</a>, or <a href="types/VectorXf.html">Vector4f</a>.</p>
 <h3 id="drawworld_texttext-3d_pos-color"><a class="header" href="#drawworld_texttext-3d_pos-color"><code>draw.world_text(text, 3d_pos, color)</code></a></h3>
 <p><code>color</code> is optional, defaults to <code>0xFFFFFFFF</code> (white).</p>
 <h3 id="drawtexttext-x-y-color"><a class="header" href="#drawtexttext-x-y-color"><code>draw.text(text, x, y, color)</code></a></h3>
@@ -159,15 +159,15 @@
 <h3 id="drawoutline_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><a class="header" href="#drawoutline_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><code>draw.outline_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)</code></a></h3>
 <h3 id="drawfilled_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><a class="header" href="#drawfilled_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><code>draw.filled_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)</code></a></h3>
 <h3 id="drawsphereworld_pos-radius-color-outline"><a class="header" href="#drawsphereworld_pos-radius-color-outline"><code>draw.sphere(world_pos, radius, color, outline)</code></a></h3>
-<p><code>world_pos</code> accepts <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.
+<p><code>world_pos</code> accepts <a href="types/VectorXf.html">Vector2f</a>, <a href="types/VectorXf.html">Vector3f</a>, or <a href="types/VectorXf.html">Vector4f</a>.
 Draws a 3D sphere with a 2D approximation in world space.</p>
 <h3 id="drawcapsuleworld_start_pos-world_end_pos-radius-color-outline"><a class="header" href="#drawcapsuleworld_start_pos-world_end_pos-radius-color-outline"><code>draw.capsule(world_start_pos, world_end_pos, radius, color, outline)</code></a></h3>
-<p><code>world_start_pos</code> and <code>world_end_pos</code> accept <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.
+<p><code>world_start_pos</code> and <code>world_end_pos</code> accept <a href="types/VectorXf.html">Vector2f</a>, <a href="types/VectorXf.html">Vector3f</a>, or <a href="types/VectorXf.html">Vector4f</a>.
 Draws a 3D capsule with a 2D approximation in world space.</p>
 <h3 id="drawgizmounique_id-matrix-operation-mode"><a class="header" href="#drawgizmounique_id-matrix-operation-mode"><code>draw.gizmo(unique_id, matrix, operation, mode)</code></a></h3>
 <ul>
 <li><code>unique_id</code>, an int64 that must be unique for every gizmo. Usually an address of an object will work. The same ID will control multiple gizmos with the same ID.</li>
-<li><code>matrix</code>, the Matrix4x4f the gizmo is modifying.</li>
+<li><code>matrix</code>, the <a href="types/Matrix4x4f.html">Matrix4x4f</a> the gizmo is modifying.</li>
 <li><code>operation</code>, defaults to UNIVERSAL. Use <code>imgui.ImGuizmoOperation</code> enum.</li>
 <li><code>mode</code>, defaults to WORLD. WORLD or LOCAL. Use <code>imgui.ImGuizmoMode</code> enum.</li>
 </ul>

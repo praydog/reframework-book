@@ -140,8 +140,8 @@
 
                 <div id="content" class="content">
                     <main>
-                        <p>Bindings for ImGui. Can be used in the <code>re.on_draw_ui</code> callback.</p>
-<p>Some methods can be used in <code>re.on_frame</code> if <code>begin_window</code>/<code>end_window</code> is used.</p>
+                        <p>Bindings for ImGui. Can be used in the <a href="../re.html#reon_draw_uifunction">re.on_draw_ui</a> callback.</p>
+<p>Some methods can be used in <a href="../re.html#reon_framefunction">re.on_frame</a> if <a href="#imguibegin_windowname-open-flags">imgui.begin_window</a>/<a href="#imguiend_window">imgui.end_window</a> is used.</p>
 <p>Example:</p>
 <pre><code>local thing = 1
 local things = { &quot;hi&quot;, &quot;hello&quot;, &quot;howdy&quot;, &quot;hola&quot;, &quot;aloha&quot; }
@@ -233,7 +233,7 @@ end)
 <p><code>value</code> is the selection index within <code>values</code> (a table)</p>
 <p><code>values</code> can be a table with any type of keys, as long as the values are strings.</p>
 <h3 id="imguicolor_pickerlabel-color-flags"><a class="header" href="#imguicolor_pickerlabel-color-flags"><code>imgui.color_picker(label, color, flags)</code></a></h3>
-<p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ABGR which <code>imgui</code> and <code>draw</code> APIs expect.</p>
+<p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ABGR which <code>imgui</code> and <a href="draw.html">draw</a> APIs expect.</p>
 <h3 id="imguicolor_picker_argblabel-color-flags"><a class="header" href="#imguicolor_picker_argblabel-color-flags"><code>imgui.color_picker_argb(label, color, flags)</code></a></h3>
 <p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ARGB.</p>
 <h3 id="imguicolor_picker3label-color-vector3f-flags"><a class="header" href="#imguicolor_picker3label-color-vector3f-flags"><code>imgui.color_picker3(label, color (Vector3f), flags)</code></a></h3>
@@ -241,7 +241,7 @@ end)
 <h3 id="imguicolor_picker4label-color-vector4f-flags"><a class="header" href="#imguicolor_picker4label-color-vector4f-flags"><code>imgui.color_picker4(label, color (Vector4f), flags)</code></a></h3>
 <p>Returns a tuple of <code>changed</code>, <code>value</code></p>
 <h3 id="imguicolor_editlabel-color-flags"><a class="header" href="#imguicolor_editlabel-color-flags"><code>imgui.color_edit(label, color, flags)</code></a></h3>
-<p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ABGR which <code>imgui</code> and <code>draw</code> APIs expect.</p>
+<p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ABGR which <code>imgui</code> and <a href="draw.html">draw</a> APIs expect.</p>
 <h3 id="imguicolor_edit_argblabel-color-flags"><a class="header" href="#imguicolor_edit_argblabel-color-flags"><code>imgui.color_edit_argb(label, color, flags)</code></a></h3>
 <p>Returns a tuple of <code>changed</code>, <code>value</code>. <code>color</code> is an integer color in the form ARGB.</p>
 <h3 id="imguicolor_edit3label-color-vector3f-flags"><a class="header" href="#imguicolor_edit3label-color-vector3f-flags"><code>imgui.color_edit3(label, color (Vector3f), flags)</code></a></h3>
@@ -264,7 +264,7 @@ end)
 <h3 id="imguiload_fontfilepath-size-ranges"><a class="header" href="#imguiload_fontfilepath-size-ranges"><code>imgui.load_font(filepath, size, [ranges])</code></a></h3>
 <p>Loads a font file from the <code>reframework/fonts</code> subdirectory at the specified <code>size</code> with optional Unicode <code>ranges</code> (an array of start, end pairs ending with 0). Returns a handle for use with <code>imgui.push_font()</code>. If <code>filepath</code> is nil, it will load the default font at the specified size.</p>
 <h3 id="imguipush_fontfont-size"><a class="header" href="#imguipush_fontfont-size"><code>imgui.push_font(font, size)</code></a></h3>
-<p>Sets the font to be used for the next set of ImGui widgets/draw commands until <code>imgui.pop_font</code> is called. <code>size</code> is optional.</p>
+<p>Sets the font to be used for the next set of ImGui widgets/draw commands until <a href="#imguipop_font">imgui.pop_font</a> is called. <code>size</code> is optional.</p>
 <h3 id="imguipop_font"><a class="header" href="#imguipop_font"><code>imgui.pop_font()</code></a></h3>
 <p>Unsets the previously pushed font.</p>
 <h3 id="imguiget_default_font_size"><a class="header" href="#imguiget_default_font_size"><code>imgui.get_default_font_size()</code></a></h3>
@@ -287,10 +287,10 @@ end)
 <h3 id="imguipop_id"><a class="header" href="#imguipop_id"><code>imgui.pop_id()</code></a></h3>
 <h3 id="imguiget_id"><a class="header" href="#imguiget_id"><code>imgui.get_id()</code></a></h3>
 <h3 id="imguiget_mouse"><a class="header" href="#imguiget_mouse"><code>imgui.get_mouse()</code></a></h3>
-<p>Returns a <code>Vector2f</code> corresponding to the user's mouse position in window space.</p>
+<p>Returns a <a href="types/VectorXf.html">Vector2f</a> corresponding to the user's mouse position in window space.</p>
 <h3 id="imguiprogress_barprogress-size-overlay"><a class="header" href="#imguiprogress_barprogress-size-overlay"><code>imgui.progress_bar(progress, size, overlay)</code></a></h3>
 <p><code>progress</code> is a float between 0 and 1.</p>
-<p><code>size</code> is a <code>Vector2f</code> or a size 2 array.</p>
+<p><code>size</code> is a <a href="types/VectorXf.html">Vector2f</a> or a size 2 array.</p>
 <p><code>overlay</code> is a string on top of the progress bar.</p>
 <pre><code class="language-lua">local progress = 0.0
 
@@ -313,7 +313,7 @@ end)
 <h3 id="imguidraw_list_path_line_topos"><a class="header" href="#imguidraw_list_path_line_topos"><code>imgui.draw_list_path_line_to(pos)</code></a></h3>
 <p>Adds a line to the current window's draw list path given the specified <code>pos</code></p>
 <ul>
-<li><code>pos</code> is a <code>Vector2f</code> or a size 2 array.</li>
+<li><code>pos</code> is a <a href="types/VectorXf.html">Vector2f</a> or a size 2 array.</li>
 </ul>
 <h3 id="imguidraw_list_path_strokecolor-closed-thickness"><a class="header" href="#imguidraw_list_path_strokecolor-closed-thickness"><code>imgui.draw_list_path_stroke(color, closed, thickness)</code></a></h3>
 <p>Strokes the current window's draw list path with the specified <code>color</code>, <code>closed</code> state, and <code>thickness</code>.</p>
@@ -405,13 +405,13 @@ end)
 <h3 id="imguipop_style_varcount"><a class="header" href="#imguipop_style_varcount"><code>imgui.pop_style_var(count)</code></a></h3>
 <p>Pops count style variables off the style stack.</p>
 <h3 id="imguiget_cursor_pos"><a class="header" href="#imguiget_cursor_pos"><code>imgui.get_cursor_pos()</code></a></h3>
-<p>Returns the current cursor position as a <code>Vector2f</code>.</p>
+<p>Returns the current cursor position as a <a href="types/VectorXf.html">Vector2f</a>.</p>
 <h3 id="imguiset_cursor_pospos"><a class="header" href="#imguiset_cursor_pospos"><code>imgui.set_cursor_pos(pos)</code></a></h3>
 <p>Sets the current cursor position to <code>pos</code>.</p>
 <h3 id="imguiget_cursor_start_pos"><a class="header" href="#imguiget_cursor_start_pos"><code>imgui.get_cursor_start_pos()</code></a></h3>
-<p>Returns the initial cursor position as a <code>Vector2f</code>.</p>
+<p>Returns the initial cursor position as a <a href="types/VectorXf.html">Vector2f</a>.</p>
 <h3 id="imguiget_cursor_screen_pos"><a class="header" href="#imguiget_cursor_screen_pos"><code>imgui.get_cursor_screen_pos()</code></a></h3>
-<p>Returns the current cursor position in screen coordinates as a <code>Vector2f</code>.</p>
+<p>Returns the current cursor position in screen coordinates as a <a href="types/VectorXf.html">Vector2f</a>.</p>
 <h3 id="imguiset_cursor_screen_pospos"><a class="header" href="#imguiset_cursor_screen_pospos"><code>imgui.set_cursor_screen_pos(pos)</code></a></h3>
 <p>Sets the current cursor position in screen coordinates to <code>pos</code>.</p>
 <h3 id="imguiset_item_default_focus"><a class="header" href="#imguiset_item_default_focus"><code>imgui.set_item_default_focus()</code></a></h3>
@@ -444,7 +444,7 @@ end)
 <li><code>str_id</code> is a string.</li>
 <li><code>column</code> is an integer.</li>
 <li><code>flags</code> is an optional <code>ImGuiTableFlags</code> enum.</li>
-<li><code>outer_size</code> is a <code>Vector2f</code> or a size 2 array.</li>
+<li><code>outer_size</code> is a <a href="types/VectorXf.html">Vector2f</a> or a size 2 array.</li>
 <li><code>inner_width</code> is an optional float.</li>
 </ul>
 <h3 id="imguiend_table"><a class="header" href="#imguiend_table"><code>imgui.end_table()</code></a></h3>
@@ -482,11 +482,11 @@ end)
 <h3 id="imguitable_set_bg_colortarget-color-column"><a class="header" href="#imguitable_set_bg_colortarget-color-column"><code>imgui.table_set_bg_color(target, color, column)</code></a></h3>
 <p>Sets the background color of the specified <code>target</code> in the current table with the given <code>color</code> and <code>column</code> index.</p>
 <h3 id="imguiget_window_draw_list"><a class="header" href="#imguiget_window_draw_list"><code>imgui.get_window_draw_list()</code></a></h3>
-<p>Returns the current window's <code>ImDrawList</code>.</p>
+<p>Returns the current window's <a href="#imdrawlist">ImDrawList</a>.</p>
 <h3 id="imguiget_background_draw_list"><a class="header" href="#imguiget_background_draw_list"><code>imgui.get_background_draw_list()</code></a></h3>
-<p>Returns the background <code>ImDrawList</code> (drawn behind everything).</p>
+<p>Returns the background <a href="#imdrawlist">ImDrawList</a> (drawn behind everything).</p>
 <h3 id="imguiget_foreground_draw_list"><a class="header" href="#imguiget_foreground_draw_list"><code>imgui.get_foreground_draw_list()</code></a></h3>
-<p>Returns the foreground <code>ImDrawList</code> (drawn over everything).</p>
+<p>Returns the foreground <a href="#imdrawlist">ImDrawList</a> (drawn over everything).</p>
 <h3 id="imguiseparator"><a class="header" href="#imguiseparator"><code>imgui.separator()</code></a></h3>
 <p>Draws a horizontal separator line.</p>
 <h3 id="imguiset_clipboardtext"><a class="header" href="#imguiset_clipboardtext"><code>imgui.set_clipboard(text)</code></a></h3>
