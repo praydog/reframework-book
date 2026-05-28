@@ -1,4 +1,4 @@
-## `sdk.hook` method arguments
+## [sdk.hook](../sdk.md#sdkhookmethod_definition-pre_function-post_function-ignore_jmp) method arguments
 `ByRef` parameters are not correctly supported by REFramework. `ByRef` parameters are essentially `T**` instead of `T*` type pointers. They are usually used for out parameters.
 
 These will need to be manually dereferenced using a trick by instantiating a `System.UInt64` and reading the `mValue` field to dereference it.

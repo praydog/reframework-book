@@ -1,4 +1,4 @@
-Methods to be used on `re.on_frame` or `re.on_draw_ui`.
+Methods to be used on [re.on_frame](../re.md#reon_framefunction) or [re.on_draw_ui](../re.md#reon_draw_uifunction).
 
 If you need more rendering functionality, check out the REFramework plugin [reframework-d2d](https://github.com/cursey/reframework-d2d)
 

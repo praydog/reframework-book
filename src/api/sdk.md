@@ -41,7 +41,7 @@ Equivalent to calling `sdk.find_type_definition(typename):create_instance()`
 ### `sdk.create_instance_global(typename, simplify)`
 Returns an [REManagedObject](types/REManagedObject.md), marked as a global object to prevent Lua GC from releasing it.
 
-Identical to `sdk.create_instance` but the returned object will not be garbage collected by Lua.
+Identical to [sdk.create_instance](#sdkcreate_instancetypename-simplify) but the returned object will not be garbage collected by Lua.
 
 ### `sdk.create_managed_string(str)`
 Creates and returns a new `System.String` from `str`.

@@ -1,10 +1,10 @@
 REManagedObjects are the basic building blocks of most types in the engine (unless they're native types).
 
 They are returned from methods like:
-* `sdk.call_native_func`
-* `sdk.call_object_func`
-* `sdk.get_managed_singleton`
-* `REManagedObject:call`
+* [sdk.call_native_func](../sdk.md#sdkcall_native_funcobject-type_definition-method_name-args)
+* [sdk.call_object_func](../sdk.md#sdkcall_object_funcmanaged_object-method_name-args)
+* [sdk.get_managed_singleton](../sdk.md#sdkget_managed_singletonname)
+* [REManagedObject:call](#selfcallmethod_name-args)
 
 Example usage:
 ```lua
@@ -48,7 +48,7 @@ Compares two REManagedObjects for equality. Returns `true` if they point to the 
 
 ## Methods
 ### `self:call(method_name, args...)`
-Return value is dependent on the method's return type. Wrapper over `sdk.call_object_func`.
+Return value is dependent on the method's return type. Wrapper over [sdk.call_object_func](../sdk.md#sdkcall_object_funcmanaged_object-method_name-args).
 
 Full function prototype can be passed as `method_name` if there are multiple functions with the same name but different parameters.
 

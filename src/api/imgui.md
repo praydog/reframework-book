@@ -1,6 +1,6 @@
-Bindings for ImGui. Can be used in the `re.on_draw_ui` callback.
+Bindings for ImGui. Can be used in the [re.on_draw_ui](../re.md#reon_draw_uifunction) callback.
 
-Some methods can be used in `re.on_frame` if `begin_window`/`end_window` is used.
+Some methods can be used in [re.on_frame](../re.md#reon_framefunction) if [imgui.begin_window](#imguibegin_windowname-open-flags)/[imgui.end_window](#imguiend_window) is used.
 
 Example:
 ```
@@ -189,7 +189,7 @@ All of the above `tree` functions must have a corresponding `tree_pop`!
 Loads a font file from the `reframework/fonts` subdirectory at the specified `size` with optional Unicode `ranges` (an array of start, end pairs ending with 0). Returns a handle for use with `imgui.push_font()`. If `filepath` is nil, it will load the default font at the specified size.
 
 ### `imgui.push_font(font, size)`
-Sets the font to be used for the next set of ImGui widgets/draw commands until `imgui.pop_font` is called. `size` is optional.
+Sets the font to be used for the next set of ImGui widgets/draw commands until [imgui.pop_font](#iguipop_font) is called. `size` is optional.
 
 ### `imgui.pop_font()`
 Unsets the previously pushed font.

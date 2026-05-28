@@ -1,9 +1,9 @@
 This page refers to functions like:
-* `sdk.call_native_func`
-* `sdk.call_object_func`
-* `sdk.get_native_field`
-* `REManagedObject:call`
-* `REManagedObject:get_field`
+* [sdk.call_native_func](../sdk.md#sdkcall_native_funcobject-type_definition-method_name-args)
+* [sdk.call_object_func](../sdk.md#sdkcall_object_funcmanaged_object-method_name-args)
+* [sdk.get_native_field](../sdk.md#sdkget_native_fieldobject-type_definition-field_name)
+* [REManagedObject:call](../types/REManagedObject.md#selfcallmethod_name-args)
+* [REManagedObject:get_field](../types/REManagedObject.md#selfget_fieldname)
 
 These functions have auto conversions for some types:
 * `System.String`
