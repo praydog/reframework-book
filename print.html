@@ -1666,12 +1666,65 @@ re.on_draw_ui(function()
 end)
 </code></pre>
 <h2 id="enums"><a class="header" href="#enums">Enums</a></h2>
-<h3 id="imguitablesortspecs"><a class="header" href="#imguitablesortspecs"><code>imgui.TableSortSpecs</code></a></h3>
-<h3 id="imguitablecolumnsortspecs"><a class="header" href="#imguitablecolumnsortspecs"><code>imgui.TableColumnSortSpecs</code></a></h3>
 <h3 id="imguitableflags"><a class="header" href="#imguitableflags"><code>imgui.TableFlags</code></a></h3>
+<ul>
+<li><code>None</code>, <code>Resizable</code>, <code>Reorderable</code>, <code>Hideable</code>, <code>Sortable</code>, <code>NoSavedSettings</code>, <code>ContextMenuInBody</code></li>
+<li><code>RowBg</code></li>
+<li><code>BordersInnerH</code>, <code>BordersOuterH</code>, <code>BordersInnerV</code>, <code>BordersOuterV</code>, <code>BordersH</code>, <code>BordersV</code>, <code>BordersInner</code>, <code>BordersOuter</code>, <code>Borders</code></li>
+<li><code>NoBordersInBody</code>, <code>NoBordersInBodyUntilResize</code></li>
+<li><code>SizingFixedFit</code>, <code>SizingFixedSame</code>, <code>SizingStretchProp</code>, <code>SizingStretchSame</code></li>
+<li><code>NoHostExtendX</code>, <code>NoHostExtendY</code>, <code>NoKeepColumnsVisible</code>, <code>PreciseWidths</code>, <code>NoClip</code></li>
+<li><code>PadOuterX</code>, <code>NoPadOuterX</code>, <code>NoPadInnerX</code></li>
+<li><code>ScrollX</code>, <code>ScrollY</code></li>
+<li><code>SortMulti</code>, <code>SortTristate</code></li>
+</ul>
 <h3 id="imguicolumnflags"><a class="header" href="#imguicolumnflags"><code>imgui.ColumnFlags</code></a></h3>
+<ul>
+<li><code>None</code>, <code>DefaultHide</code>, <code>DefaultSort</code>, <code>WidthStretch</code>, <code>WidthFixed</code></li>
+<li><code>NoResize</code>, <code>NoReorder</code>, <code>NoHide</code>, <code>NoClip</code>, <code>NoSort</code>, <code>NoSortAscending</code>, <code>NoSortDescending</code></li>
+<li><code>NoHeaderWidth</code>, <code>PreferSortAscending</code>, <code>PreferSortDescending</code></li>
+<li><code>IndentEnable</code>, <code>IndentDisable</code></li>
+<li><code>IsEnabled</code>, <code>IsVisible</code>, <code>IsSorted</code>, <code>IsHovered</code></li>
+</ul>
 <h3 id="imguiimguikey"><a class="header" href="#imguiimguikey"><code>imgui.ImGuiKey</code></a></h3>
+<p><strong>Input keys:</strong></p>
+<ul>
+<li><code>Key_None</code>, <code>Key_Tab</code>, <code>Key_LeftArrow</code>, <code>Key_RightArrow</code>, <code>Key_UpArrow</code>, <code>Key_DownArrow</code></li>
+<li><code>Key_PageUp</code>, <code>Key_PageDown</code>, <code>Key_Home</code>, <code>Key_End</code>, <code>Key_Insert</code>, <code>Key_Delete</code>, <code>Key_Backspace</code></li>
+<li><code>Key_Space</code>, <code>Key_Enter</code>, <code>Key_Escape</code></li>
+<li><code>Key_0</code>–<code>Key_9</code>, <code>Key_A</code>–<code>Key_Z</code></li>
+<li><code>Key_F1</code>–<code>Key_F24</code></li>
+<li><code>Key_Apostrophe</code>, <code>Key_Comma</code>, <code>Key_Minus</code>, <code>Key_Period</code>, <code>Key_Slash</code>, <code>Key_Semicolon</code>, <code>Key_Equal</code></li>
+<li><code>Key_LeftBracket</code>, <code>Key_Backslash</code>, <code>Key_RightBracket</code>, <code>Key_GraveAccent</code></li>
+<li><code>Key_CapsLock</code>, <code>Key_ScrollLock</code>, <code>Key_NumLock</code>, <code>Key_PrintScreen</code>, <code>Key_Pause</code></li>
+<li><code>Key_Keypad0</code>–<code>Key_Keypad9</code>, <code>Key_KeypadDecimal</code>, <code>Key_KeypadDivide</code>, <code>Key_KeypadMultiply</code>, <code>Key_KeypadSubtract</code>, <code>Key_KeypadAdd</code>, <code>Key_KeypadEnter</code>, <code>Key_KeypadEqual</code></li>
+<li><code>Key_AppBack</code>, <code>Key_AppForward</code>, <code>Key_Oem102</code></li>
+<li><code>Key_MouseLeft</code>, <code>Key_MouseRight</code>, <code>Key_MouseMiddle</code>, <code>Key_MouseX1</code>, <code>Key_MouseX2</code>, <code>Key_MouseWheelX</code>, <code>Key_MouseWheelY</code></li>
+<li><code>Key_GamepadStart</code>, <code>Key_GamepadBack</code>, <code>Key_GamepadFaceLeft/Right/Up/Down</code>, <code>Key_GamepadDpadLeft/Right/Up/Down</code>, <code>Key_GamepadL1/R1</code>, <code>Key_GamepadL2/R2</code>, <code>Key_GamepadL3/R3</code></li>
+<li><code>Key_GamepadLStickLeft/Right/Up/Down</code>, <code>Key_GamepadRStickLeft/Right/Up/Down</code></li>
+<li>Modifier keys: <code>Key_LeftCtrl</code>, <code>Key_LeftShift</code>, <code>Key_LeftAlt</code>, <code>Key_LeftSuper</code>, <code>Key_RightCtrl</code>, <code>Key_RightShift</code>, <code>Key_RightAlt</code>, <code>Key_RightSuper</code>, <code>Key_Menu</code></li>
+</ul>
+<p><strong>Modifier aliases:</strong></p>
+<ul>
+<li><code>Mod_None</code>, <code>Mod_Ctrl</code>, <code>Mod_Shift</code>, <code>Mod_Alt</code>, <code>Mod_Super</code>, <code>Mod_Mask_</code></li>
+</ul>
 <h3 id="imguiimguistylevar"><a class="header" href="#imguiimguistylevar"><code>imgui.ImGuiStyleVar</code></a></h3>
+<ul>
+<li><code>Alpha</code>, <code>DisabledAlpha</code></li>
+<li><code>WindowPadding</code>, <code>WindowRounding</code>, <code>WindowBorderSize</code>, <code>WindowMinSize</code>, <code>WindowTitleAlign</code></li>
+<li><code>ChildRounding</code>, <code>ChildBorderSize</code></li>
+<li><code>PopupRounding</code>, <code>PopupBorderSize</code></li>
+<li><code>FramePadding</code>, <code>FrameRounding</code>, <code>FrameBorderSize</code></li>
+<li><code>ItemSpacing</code>, <code>ItemInnerSpacing</code>, <code>IndentSpacing</code></li>
+<li><code>CellPadding</code></li>
+<li><code>ScrollbarSize</code>, <code>ScrollbarRounding</code></li>
+<li><code>GrabMinSize</code>, <code>GrabRounding</code></li>
+<li><code>ImageBorderSize</code></li>
+<li><code>TabRounding</code>, <code>TabBorderSize</code>, <code>TabBarBorderSize</code>, <code>TabBarOverlineSize</code></li>
+<li><code>TableAngledHeadersAngle</code>, <code>TableAngledHeadersTextAlign</code></li>
+<li><code>ButtonTextAlign</code>, <code>SelectableTextAlign</code></li>
+<li><code>SeparatorTextBorderSize</code>, <code>SeparatorTextAlign</code>, <code>SeparatorTextPadding</code></li>
+</ul>
 <h3 id="imguiimguizmooperation"><a class="header" href="#imguiimguizmooperation"><code>imgui.ImGuizmoOperation</code></a></h3>
 <ul>
 <li><code>TRANSLATE</code>, <code>ROTATE</code>, <code>SCALE</code>, <code>SCALEU</code>, <code>UNIVERSAL</code></li>
@@ -1679,6 +1732,22 @@ end)
 <h3 id="imguiimguizmomode"><a class="header" href="#imguiimguizmomode"><code>imgui.ImGuizmoMode</code></a></h3>
 <ul>
 <li><code>WORLD</code>, <code>LOCAL</code></li>
+</ul>
+<h2 id="usertypes"><a class="header" href="#usertypes">Usertypes</a></h2>
+<h3 id="imguitablesortspecs"><a class="header" href="#imguitablesortspecs"><code>imgui.TableSortSpecs</code></a></h3>
+<p>Returned by table sort query APIs.</p>
+<p>Fields:</p>
+<ul>
+<li><code>specs_dirty</code> — Boolean, true if specs have changed.</li>
+<li><code>get_specs()</code> — Returns a list of <code>TableColumnSortSpecs</code>.</li>
+</ul>
+<h3 id="imguitablecolumnsortspecs"><a class="header" href="#imguitablecolumnsortspecs"><code>imgui.TableColumnSortSpecs</code></a></h3>
+<p>Fields:</p>
+<ul>
+<li><code>user_id</code> — Column user ID.</li>
+<li><code>column_index</code> — Column index.</li>
+<li><code>sort_order</code> — Sort order index.</li>
+<li><code>sort_direction</code> — Sort direction (0 = unsorted, 1 = ascending, 2 = descending).</li>
 </ul>
 <h2 id="methods-2"><a class="header" href="#methods-2">Methods</a></h2>
 <h3 id="imguibegin_windowname-open-flags"><a class="header" href="#imguibegin_windowname-open-flags"><code>imgui.begin_window(name, open, flags)</code></a></h3>
