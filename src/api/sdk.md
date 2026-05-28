@@ -121,7 +121,7 @@ Returns a list of [REManagedObject](types/REManagedObject.md) generated from `da
 
 `data` is the raw RSZ data contained for example in a `.scn` file, starting at the `RSZ` magic in the header.
 
-`data` must in `table` format as an array of bytes.
+`data` must be in `table` format as an array of bytes.
 
 Example usage:
 ```
@@ -173,9 +173,9 @@ Creates a hook for [method_definition](types/REMethodDefinition.md), interceptin
 
 Using `pre_function` and `post_function`, the behavior of these functions can be modified.
 
-NOTE: Some native methods may not be able to be hooked with this, e.g. if they are just a  wrapper over the native function. Some additional work will need to be done from our end to make those work.
+NOTE: Some native methods may not be able to be hooked with this, e.g. if they are just a wrapper over the native function. Some additional work will need to be done from our end to make those work.
 
-pre_function and post_function looks like so:
+pre_function and post_function look like so:
 ```lua
 local function pre_function(args)
     -- args are modifiable
@@ -222,7 +222,7 @@ sdk.hook(sdk.find_type_definition("via.Scene"):get_method("get_TimeScale"), on_p
 ```
 
 ### `sdk.hook_vtable(obj, method, pre, post)`
-Similar to [sdk.hook](#sdkhookmethod_definition-pre_function-post_function-ignore_jmp) but hooks on a **per-object** basis instead, instead of hooking the function globally for all objects.
+Similar to [sdk.hook](#sdkhookmethod_definition-pre_function-post_function-ignore_jmp), but hooks on a **per-object** basis instead of hooking the function globally for all objects.
 
 Only works if the target method is a **virtual method**.
 

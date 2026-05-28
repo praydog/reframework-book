@@ -42,7 +42,7 @@ A way to work around this, if it's possible in your script, is to stagger the fu
 You can also create a plugin that will run the heavy code natively, and then call it from Lua.
 
 ## Method calls & field access performance considerations
-Another very useful pair of functions is `object:call` and `object:get/set_field`. Whenever these functions are called, they perform a hashmap lookup. These can be slightly more efficent if you cache off the method and field definitions.
+Another very useful pair of functions is `object:call` and `object:get/set_field`. Whenever these functions are called, they perform a hashmap lookup. These can be slightly more efficient if you cache off the method and field definitions.
 
 Example implementation
 ```lua
