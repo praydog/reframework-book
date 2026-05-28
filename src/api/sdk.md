@@ -220,7 +220,7 @@ sdk.hook(sdk.find_type_definition("via.Scene"):get_method("get_TimeScale"), on_p
 ```
 
 ### `sdk.hook_vtable(obj, method, pre, post)`
-Similar to `sdk.hook` but hooks on a **per-object** basis instead, instead of hooking the function globally for all objects.
+Similar to [sdk.hook](#sdkhookmethod_definition-pre_function-post_function-ignore_jmp) but hooks on a **per-object** basis instead, instead of hooking the function globally for all objects.
 
 Only works if the target method is a **virtual method**.
 

@@ -14,7 +14,7 @@ Returns the hash of the ID of the current thread.
 
 ## `thread.get_hook_storage()`
 
-Returns the ephemeral hook storage meant to be used within `sdk.hook`.
+Returns the ephemeral hook storage meant to be used within [sdk.hook](sdk.md#sdkhookmethod_definition-pre_function-post_function-ignore_jmp).
 
 This is preferred over storing variables you need in a global variable in the `pre` hook when you need the data in the `post` hook.
 

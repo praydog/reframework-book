@@ -15,7 +15,7 @@ Returns the type name. Does not contain namespace.
 Returns the namespace this type is contained in.
 
 ### `self:get_method(name)`
-Returns an [REMethodDefinition](types/REMethodDefinition.md). To be used in things like `sdk.hook`.
+Returns an [REMethodDefinition](types/REMethodDefinition.md). To be used in things like [sdk.hook](../sdk.md#sdkhookmethod_definition-pre_function-post_function-ignore_jmp).
 
 The full function prototype can be supplied to get an overloaded function.
 

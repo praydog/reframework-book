@@ -31,7 +31,7 @@ If you **really** want to hook these functions, you will need to verify that the
 ![dont do it](https://user-images.githubusercontent.com/2909949/178127840-af14513c-30f5-4f88-8268-2ec963b4b24e.png)
 
 ## Hooking performance considerations
-Using `sdk.hook` is very useful. However, this comes with a few things to take note of.
+Using [sdk.hook](../sdk.md#sdkhookmethod_definition-pre_function-post_function-ignore_jmp) is very useful. However, this comes with a few things to take note of.
 
 When you are hooking something like an `update` function that runs every frame, for every entity in the game, this can cause performance problems if you are calling a lot of functions within the hook.
 
