@@ -1,3 +1,5 @@
+# json
+
 Functions for converting Lua values to/from JSON. Useful for saving configuration setting tables (ideally in a [config save callback](re.md#reon_config_savefunction)), importing data that users are intended to edit externally, and storing large data structures outside your Lua code.
 
 The `indent` parameter is an integer specifying the number of spaces to indent with when dumping tables. 0 disables indentation, and -1 also disables line breaks.

@@ -1,3 +1,5 @@
+# fs
+
 This is the filesystem API. REFramework restricts scripts from unrestricted access to a user's system. All file APIs focus on safe subdirectories.
 
 In newer builds of REFramework, the `io` API is supported with safety wrapping. `io.popen` is explicitly disabled (returns `nil`).

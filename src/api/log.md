@@ -1,3 +1,5 @@
+# log
+
 Tools for logging to REFramework's log.
 
 ## Methods

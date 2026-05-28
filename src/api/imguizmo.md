@@ -1,4 +1,5 @@
-## imguizmo
+# imguizmo
+
 APIs for Imguizmo. For drawing widgets, see the [draw](draw.md) API.
 
 ### `imguizmo.is_over()`

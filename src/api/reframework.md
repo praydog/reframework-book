@@ -1,5 +1,8 @@
+# reframework
+
+Contains some utility functions and callback creators.
+
 ### `reframework:save_config()`
-Triggers REFramework to save its configuration.
 
 ## Methods
 ### `reframework:is_drawing_ui()`

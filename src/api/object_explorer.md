@@ -1,3 +1,5 @@
+# object_explorer
+
 Gives access to some of the Object Explorer's UI display. Can be called from any Lua context.
 
 ## Methods
