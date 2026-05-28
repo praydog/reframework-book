@@ -60,7 +60,7 @@ Key points:
 
 - **`[PluginEntryPoint]`** marks the method REFramework calls when the plugin DLL is loaded.
 - **`[PluginExitPoint]`** is called on unload (hot-reload or shutdown). Clean up static state so a re-load starts fresh.
-- Static fields hold cross-hook state. `pendingUnit` bridges a pre-hook and its matching post-hook (see [Section 7](#7-prehook--posthook-pattern-onsetup)).
+- Static fields hold cross-hook state. `pendingUnit` bridges a pre-hook and its matching post-hook (see [Section 7](#7-prepost-hook-pattern-onsetup)).
 
 ---
 
