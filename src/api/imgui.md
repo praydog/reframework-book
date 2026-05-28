@@ -19,20 +19,6 @@ end)
 
 ## Enums
 
-### `imgui.TableSortSpecs`
-
-Fields:
-- `specs_dirty` — Boolean, true if specs have changed.
-- `get_specs()` — Returns a list of `TableColumnSortSpecs`.
-
-### `imgui.TableColumnSortSpecs`
-
-Fields:
-- `user_id` — Column user ID.
-- `column_index` — Column index.
-- `sort_order` — Sort order index.
-- `sort_direction` — Sort direction (0 = unsorted, 1 = ascending, 2 = descending).
-
 ### `imgui.TableFlags`
 
 - `None`, `Resizable`, `Reorderable`, `Hideable`, `Sortable`, `NoSavedSettings`, `ContextMenuInBody`
@@ -90,6 +76,30 @@ Fields:
 - `TableAngledHeadersAngle`, `TableAngledHeadersTextAlign`
 - `ButtonTextAlign`, `SelectableTextAlign`
 - `SeparatorTextBorderSize`, `SeparatorTextAlign`, `SeparatorTextPadding`
+
+### `imgui.ImGuizmoOperation`
+- `TRANSLATE`, `ROTATE`, `SCALE`, `SCALEU`, `UNIVERSAL`
+
+### `imgui.ImGuizmoMode`
+- `WORLD`, `LOCAL`
+
+## Usertypes
+
+### `imgui.TableSortSpecs`
+
+Returned by table sort query APIs.
+
+Fields:
+- `specs_dirty` — Boolean, true if specs have changed.
+- `get_specs()` — Returns a list of `TableColumnSortSpecs`.
+
+### `imgui.TableColumnSortSpecs`
+
+Fields:
+- `user_id` — Column user ID.
+- `column_index` — Column index.
+- `sort_order` — Sort order index.
+- `sort_direction` — Sort direction (0 = unsorted, 1 = ascending, 2 = descending).
 
 ## Methods
 ### `imgui.begin_window(name, open, flags)`
