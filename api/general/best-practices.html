@@ -170,7 +170,7 @@ end
 <p>A way to work around this, if it's possible in your script, is to stagger the function calls across multiple ticks. Also cache the methods and fields. <a href="https://github.com/GreenComfyTea/MHR-Overlay/pull/19">A real world example can be found here</a>.</p>
 <p>You can also create a plugin that will run the heavy code natively, and then call it from Lua.</p>
 <h2 id="method-calls--field-access-performance-considerations"><a class="header" href="#method-calls--field-access-performance-considerations">Method calls &amp; field access performance considerations</a></h2>
-<p>Another very useful pair of functions is <code>object:call</code> and <code>object:get/set_field</code>. Whenever these functions are called, they perform a hashmap lookup. These can be slightly more efficent if you cache off the method and field definitions.</p>
+<p>Another very useful pair of functions is <code>object:call</code> and <code>object:get/set_field</code>. Whenever these functions are called, they perform a hashmap lookup. These can be slightly more efficient if you cache off the method and field definitions.</p>
 <p>Example implementation</p>
 <pre><code class="language-lua">local method1 = sdk.find_type_definition(&quot;Foo&quot;):get_method(&quot;Bar&quot;)
 local field1 = sdk.find_type_definition(&quot;Foo&quot;):get_field(&quot;Baz&quot;)

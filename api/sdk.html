@@ -221,7 +221,7 @@
 <h3 id="sdkdeserializedata"><a class="header" href="#sdkdeserializedata"><code>sdk.deserialize(data)</code></a></h3>
 <p>Returns a list of <a href="types/REManagedObject.html">REManagedObject</a> generated from <code>data</code>. </p>
 <p><code>data</code> is the raw RSZ data contained for example in a <code>.scn</code> file, starting at the <code>RSZ</code> magic in the header.</p>
-<p><code>data</code> must in <code>table</code> format as an array of bytes.</p>
+<p><code>data</code> must be in <code>table</code> format as an array of bytes.</p>
 <p>Example usage:</p>
 <pre><code>local rsz_data = json.load_file(&quot;Foobar.json&quot;)
 local objects = sdk.deserialize(rsz_data)
@@ -258,8 +258,8 @@ end
 <p>Creates a hook for <a href="types/REMethodDefinition.html">method_definition</a>, intercepting all incoming calls the game makes to it.</p>
 <p><code>ignore_jmp</code> - Skips trying to follow the first jmp in the function. Defaults to <code>false</code>.</p>
 <p>Using <code>pre_function</code> and <code>post_function</code>, the behavior of these functions can be modified.</p>
-<p>NOTE: Some native methods may not be able to be hooked with this, e.g. if they are just a  wrapper over the native function. Some additional work will need to be done from our end to make those work.</p>
-<p>pre_function and post_function looks like so:</p>
+<p>NOTE: Some native methods may not be able to be hooked with this, e.g. if they are just a wrapper over the native function. Some additional work will need to be done from our end to make those work.</p>
+<p>pre_function and post_function look like so:</p>
 <pre><code class="language-lua">local function pre_function(args)
     -- args are modifiable
     -- args[1] = thread_context
@@ -302,7 +302,7 @@ end
 sdk.hook(sdk.find_type_definition(&quot;via.Scene&quot;):get_method(&quot;get_TimeScale&quot;), on_pre_get_timescale, on_post_get_timescale)
 </code></pre>
 <h3 id="sdkhook_vtableobj-method-pre-post"><a class="header" href="#sdkhook_vtableobj-method-pre-post"><code>sdk.hook_vtable(obj, method, pre, post)</code></a></h3>
-<p>Similar to <a href="#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a> but hooks on a <strong>per-object</strong> basis instead, instead of hooking the function globally for all objects.</p>
+<p>Similar to <a href="#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a>, but hooks on a <strong>per-object</strong> basis instead of hooking the function globally for all objects.</p>
 <p>Only works if the target method is a <strong>virtual method</strong>.</p>
 <h3 id="sdkis_managed_objectvalue"><a class="header" href="#sdkis_managed_objectvalue"><code>sdk.is_managed_object(value)</code></a></h3>
 <p>Returns true if <code>value</code> is a valid <a href="types/REManagedObject.html">REManagedObject</a>.</p>
