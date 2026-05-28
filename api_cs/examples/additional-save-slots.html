@@ -191,7 +191,7 @@ public class AdditionalSavesPlugin {
 <ul>
 <li><strong><code>[PluginEntryPoint]</code></strong> marks the method REFramework calls when the plugin DLL is loaded.</li>
 <li><strong><code>[PluginExitPoint]</code></strong> is called on unload (hot-reload or shutdown). Clean up static state so a re-load starts fresh.</li>
-<li>Static fields hold cross-hook state. <code>pendingUnit</code> bridges a pre-hook and its matching post-hook (see <a href="#7-prehook--posthook-pattern-onsetup">Section 7</a>).</li>
+<li>Static fields hold cross-hook state. <code>pendingUnit</code> bridges a pre-hook and its matching post-hook (see <a href="#7-prepost-hook-pattern-onsetup">Section 7</a>).</li>
 </ul>
 <hr />
 <h2 id="3-polling-with-callbacks"><a class="header" href="#3-polling-with-callbacks">3. Polling With Callbacks</a></h2>

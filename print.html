@@ -1556,7 +1556,7 @@ module1.foo()
 </ul>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="apis"><a class="header" href="#apis">APIs</a></h1>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="draw"><a class="header" href="#draw">draw</a></h1>
-<p>Methods to be used on <a href="api/../re.html#reon_framefunction">re.on_frame</a> or <a href="api/../re.html#reon_draw_uifunction">re.on_draw_ui</a>.</p>
+<p>Methods to be used on <a href="api/re.html#reon_framefunction">re.on_frame</a> or <a href="api/re.html#reon_draw_uifunction">re.on_draw_ui</a>.</p>
 <p>If you need more rendering functionality, check out the REFramework plugin <a href="https://github.com/cursey/reframework-d2d">reframework-d2d</a></p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="drawworld_to_screenworld_pos"><a class="header" href="#drawworld_to_screenworld_pos"><code>draw.world_to_screen(world_pos)</code></a></h3>
@@ -1653,8 +1653,8 @@ end
 <h3 id="fswritefilename-data"><a class="header" href="#fswritefilename-data"><code>fs.write(filename, data)</code></a></h3>
 <p>Writes <code>data</code> to <code>filename</code>. <code>data</code> is a string.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="imgui"><a class="header" href="#imgui">imgui</a></h1>
-<p>Bindings for ImGui. Can be used in the <a href="api/../re.html#reon_draw_uifunction">re.on_draw_ui</a> callback.</p>
-<p>Some methods can be used in <a href="api/../re.html#reon_framefunction">re.on_frame</a> if <a href="api/imgui.html#imguibegin_windowname-open-flags">imgui.begin_window</a>/<a href="api/imgui.html#imguiend_window">imgui.end_window</a> is used.</p>
+<p>Bindings for ImGui. Can be used in the <a href="api/re.html#reon_draw_uifunction">re.on_draw_ui</a> callback.</p>
+<p>Some methods can be used in <a href="api/re.html#reon_framefunction">re.on_frame</a> if <a href="api/imgui.html#imguibegin_windowname-open-flags">imgui.begin_window</a>/<a href="api/imgui.html#imguiend_window">imgui.end_window</a> is used.</p>
 <p>Example:</p>
 <pre><code>local thing = 1
 local things = { &quot;hi&quot;, &quot;hello&quot;, &quot;howdy&quot;, &quot;hola&quot;, &quot;aloha&quot; }
@@ -2123,7 +2123,7 @@ end)
 <li><code>self:path_rect(min, max, rounding, flags)</code> — Adds a rectangle to the current path.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="imnodes"><a class="header" href="#imnodes">imnodes</a></h1>
-<p>Bindings for <a href="https://github.com/Nelarius/imnodes">ImNodes</a>. Can be used in the <a href="api/../re.html#reon_framefunction">re.on_frame</a> callback.</p>
+<p>Bindings for <a href="https://github.com/Nelarius/imnodes">ImNodes</a>. Can be used in the <a href="api/re.html#reon_framefunction">re.on_frame</a> callback.</p>
 <p>Real world examples can be found in the <a href="https://github.com/praydog/RE-BHVT-Editor">BHVT Editor</a></p>
 <video width="640" height="480" controls>
 <source src="https://user-images.githubusercontent.com/2909949/178182705-7f4e31bb-9be4-4a9f-8a9e-951a9668da32.mp4" type="video/mp4">
@@ -4988,7 +4988,7 @@ public class AdditionalSavesPlugin {
 <ul>
 <li><strong><code>[PluginEntryPoint]</code></strong> marks the method REFramework calls when the plugin DLL is loaded.</li>
 <li><strong><code>[PluginExitPoint]</code></strong> is called on unload (hot-reload or shutdown). Clean up static state so a re-load starts fresh.</li>
-<li>Static fields hold cross-hook state. <code>pendingUnit</code> bridges a pre-hook and its matching post-hook (see <a href="api_cs/examples/additional-save-slots.html#7-prehook--posthook-pattern-onsetup">Section 7</a>).</li>
+<li>Static fields hold cross-hook state. <code>pendingUnit</code> bridges a pre-hook and its matching post-hook (see <a href="api_cs/examples/additional-save-slots.html#7-prepost-hook-pattern-onsetup">Section 7</a>).</li>
 </ul>
 <hr />
 <h2 id="3-polling-with-callbacks"><a class="header" href="#3-polling-with-callbacks">3. Polling With Callbacks</a></h2>
@@ -5244,7 +5244,7 @@ public class AdditionalSavesPlugin {
 <ul>
 <li><strong><code>[PluginEntryPoint]</code></strong> marks the method REFramework calls when the plugin DLL is loaded.</li>
 <li><strong><code>[PluginExitPoint]</code></strong> is called on unload (hot-reload or shutdown). Clean up static state so a re-load starts fresh.</li>
-<li>Static fields hold cross-hook state. <code>pendingUnit</code> bridges a pre-hook and its matching post-hook (see <a href="api_cs/examples/additional-save-slots.html#7-prehook--posthook-pattern-onsetup">Section 7</a>).</li>
+<li>Static fields hold cross-hook state. <code>pendingUnit</code> bridges a pre-hook and its matching post-hook (see <a href="api_cs/examples/additional-save-slots.html#7-prepost-hook-pattern-onsetup">Section 7</a>).</li>
 </ul>
 <hr />
 <h2 id="3-polling-with-callbacks-1"><a class="header" href="#3-polling-with-callbacks-1">3. Polling With Callbacks</a></h2>
