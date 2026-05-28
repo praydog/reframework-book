@@ -21,21 +21,75 @@ end)
 
 ### `imgui.TableSortSpecs`
 
+Fields:
+- `specs_dirty` — Boolean, true if specs have changed.
+- `get_specs()` — Returns a list of `TableColumnSortSpecs`.
+
 ### `imgui.TableColumnSortSpecs`
+
+Fields:
+- `user_id` — Column user ID.
+- `column_index` — Column index.
+- `sort_order` — Sort order index.
+- `sort_direction` — Sort direction (0 = unsorted, 1 = ascending, 2 = descending).
 
 ### `imgui.TableFlags`
 
+- `None`, `Resizable`, `Reorderable`, `Hideable`, `Sortable`, `NoSavedSettings`, `ContextMenuInBody`
+- `RowBg`
+- `BordersInnerH`, `BordersOuterH`, `BordersInnerV`, `BordersOuterV`, `BordersH`, `BordersV`, `BordersInner`, `BordersOuter`, `Borders`
+- `NoBordersInBody`, `NoBordersInBodyUntilResize`
+- `SizingFixedFit`, `SizingFixedSame`, `SizingStretchProp`, `SizingStretchSame`
+- `NoHostExtendX`, `NoHostExtendY`, `NoKeepColumnsVisible`, `PreciseWidths`, `NoClip`
+- `PadOuterX`, `NoPadOuterX`, `NoPadInnerX`
+- `ScrollX`, `ScrollY`
+- `SortMulti`, `SortTristate`
+
 ### `imgui.ColumnFlags`
+
+- `None`, `DefaultHide`, `DefaultSort`, `WidthStretch`, `WidthFixed`
+- `NoResize`, `NoReorder`, `NoHide`, `NoClip`, `NoSort`, `NoSortAscending`, `NoSortDescending`
+- `NoHeaderWidth`, `PreferSortAscending`, `PreferSortDescending`
+- `IndentEnable`, `IndentDisable`
+- `IsEnabled`, `IsVisible`, `IsSorted`, `IsHovered`
 
 ### `imgui.ImGuiKey`
 
+**Input keys:**
+- `Key_None`, `Key_Tab`, `Key_LeftArrow`, `Key_RightArrow`, `Key_UpArrow`, `Key_DownArrow`
+- `Key_PageUp`, `Key_PageDown`, `Key_Home`, `Key_End`, `Key_Insert`, `Key_Delete`, `Key_Backspace`
+- `Key_Space`, `Key_Enter`, `Key_Escape`
+- `Key_0`–`Key_9`, `Key_A`–`Key_Z`
+- `Key_F1`–`Key_F24`
+- `Key_Apostrophe`, `Key_Comma`, `Key_Minus`, `Key_Period`, `Key_Slash`, `Key_Semicolon`, `Key_Equal`
+- `Key_LeftBracket`, `Key_Backslash`, `Key_RightBracket`, `Key_GraveAccent`
+- `Key_CapsLock`, `Key_ScrollLock`, `Key_NumLock`, `Key_PrintScreen`, `Key_Pause`
+- `Key_Keypad0`–`Key_Keypad9`, `Key_KeypadDecimal`, `Key_KeypadDivide`, `Key_KeypadMultiply`, `Key_KeypadSubtract`, `Key_KeypadAdd`, `Key_KeypadEnter`, `Key_KeypadEqual`
+- `Key_AppBack`, `Key_AppForward`, `Key_Oem102`
+- `Key_MouseLeft`, `Key_MouseRight`, `Key_MouseMiddle`, `Key_MouseX1`, `Key_MouseX2`, `Key_MouseWheelX`, `Key_MouseWheelY`
+- `Key_GamepadStart`, `Key_GamepadBack`, `Key_GamepadFaceLeft/Right/Up/Down`, `Key_GamepadDpadLeft/Right/Up/Down`, `Key_GamepadL1/R1`, `Key_GamepadL2/R2`, `Key_GamepadL3/R3`
+- `Key_GamepadLStickLeft/Right/Up/Down`, `Key_GamepadRStickLeft/Right/Up/Down`
+- Modifier keys: `Key_LeftCtrl`, `Key_LeftShift`, `Key_LeftAlt`, `Key_LeftSuper`, `Key_RightCtrl`, `Key_RightShift`, `Key_RightAlt`, `Key_RightSuper`, `Key_Menu`
+
+**Modifier aliases:**
+- `Mod_None`, `Mod_Ctrl`, `Mod_Shift`, `Mod_Alt`, `Mod_Super`, `Mod_Mask_`
+
 ### `imgui.ImGuiStyleVar`
 
-### `imgui.ImGuizmoOperation`
-- `TRANSLATE`, `ROTATE`, `SCALE`, `SCALEU`, `UNIVERSAL`
-
-### `imgui.ImGuizmoMode`
-- `WORLD`, `LOCAL`
+- `Alpha`, `DisabledAlpha`
+- `WindowPadding`, `WindowRounding`, `WindowBorderSize`, `WindowMinSize`, `WindowTitleAlign`
+- `ChildRounding`, `ChildBorderSize`
+- `PopupRounding`, `PopupBorderSize`
+- `FramePadding`, `FrameRounding`, `FrameBorderSize`
+- `ItemSpacing`, `ItemInnerSpacing`, `IndentSpacing`
+- `CellPadding`
+- `ScrollbarSize`, `ScrollbarRounding`
+- `GrabMinSize`, `GrabRounding`
+- `ImageBorderSize`
+- `TabRounding`, `TabBorderSize`, `TabBarBorderSize`, `TabBarOverlineSize`
+- `TableAngledHeadersAngle`, `TableAngledHeadersTextAlign`
+- `ButtonTextAlign`, `SelectableTextAlign`
+- `SeparatorTextBorderSize`, `SeparatorTextAlign`, `SeparatorTextPadding`
 
 ## Methods
 ### `imgui.begin_window(name, open, flags)`
