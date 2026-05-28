@@ -160,16 +160,26 @@
 <h3 id="w-number"><a class="header" href="#w-number"><code>w: number</code></a></h3>
 <p>The W component of the <code>VectorXf</code>. Only <code>Vector4f</code> has this field.</p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
+<h3 id="common-to-all-types"><a class="header" href="#common-to-all-types">Common to all types</a></h3>
 <h3 id="selfdotother"><a class="header" href="#selfdotother"><code>self:dot(other)</code></a></h3>
 <p>Returns the dot product between <code>self</code> and <code>other</code>.</p>
-<h3 id="selfcrossother"><a class="header" href="#selfcrossother"><code>self:cross(other)</code></a></h3>
-<p>Returns the cross product between <code>self</code> and <code>other</code>.</p>
 <h3 id="selflength"><a class="header" href="#selflength"><code>self:length()</code></a></h3>
 <p>Returns the length of <code>self</code>.</p>
 <h3 id="selfnormalize"><a class="header" href="#selfnormalize"><code>self:normalize()</code></a></h3>
 <p>Normalizes <code>self</code>. Nothing is returned.</p>
 <h3 id="selfnormalized"><a class="header" href="#selfnormalized"><code>self:normalized()</code></a></h3>
 <p>Returns the normalization of <code>self</code>.</p>
+<h3 id="selfclone"><a class="header" href="#selfclone"><code>self:clone()</code></a></h3>
+<p>Returns a copy of <code>self</code>.</p>
+<h3 id="vector2f-only"><a class="header" href="#vector2f-only"><code>Vector2f</code> only</a></h3>
+<h3 id="selfto_vec3"><a class="header" href="#selfto_vec3"><code>self:to_vec3()</code></a></h3>
+<p>Converts <code>self</code> to a <code>Vector3f</code> (z=0).</p>
+<h3 id="selfto_vec4"><a class="header" href="#selfto_vec4"><code>self:to_vec4()</code></a></h3>
+<p>Converts <code>self</code> to a <code>Vector4f</code> (z=0, w=0).</p>
+<h3 id="vector3f-only"><a class="header" href="#vector3f-only"><code>Vector3f</code> only</a></h3>
+<p>All Vector2f methods, plus:</p>
+<h3 id="selfcrossother"><a class="header" href="#selfcrossother"><code>self:cross(other)</code></a></h3>
+<p>Returns the cross product between <code>self</code> and <code>other</code>.</p>
 <h3 id="selfreflectnormal"><a class="header" href="#selfreflectnormal"><code>self:reflect(normal)</code></a></h3>
 <p>Returns the reflection of <code>self</code> over <code>normal</code>.</p>
 <h3 id="selfrefractnormal-eta"><a class="header" href="#selfrefractnormal-eta"><code>self:refract(normal, eta)</code></a></h3>
@@ -177,16 +187,15 @@
 <h3 id="selflerpother-t"><a class="header" href="#selflerpother-t"><code>self:lerp(other, t)</code></a></h3>
 <p>Returns the linear interpolation between <code>self</code> and <code>other</code> with the given <code>t</code>.</p>
 <h3 id="selfto_vec2"><a class="header" href="#selfto_vec2"><code>self:to_vec2()</code></a></h3>
-<p>Converts <code>self</code> to a <code>Vector2f</code>. Not available if <code>self</code> is already a <code>Vector2f</code>.</p>
-<h3 id="selfto_vec3"><a class="header" href="#selfto_vec3"><code>self:to_vec3()</code></a></h3>
-<p>Converts <code>self</code> to a <code>Vector3f</code>. Not available if <code>self</code> is already a <code>Vector3f</code>.</p>
-<h3 id="selfto_vec4"><a class="header" href="#selfto_vec4"><code>self:to_vec4()</code></a></h3>
-<p>Converts <code>self</code> to a <code>Vector4f</code>. Not available if <code>self</code> is already a <code>Vector4f</code>.</p>
+<p>Converts <code>self</code> to a <code>Vector2f</code>.</p>
+<h3 id="selfto_vec4-1"><a class="header" href="#selfto_vec4-1"><code>self:to_vec4()</code></a></h3>
+<p>Converts <code>self</code> to a <code>Vector4f</code> (w=0).</p>
 <h3 id="selfto_mat"><a class="header" href="#selfto_mat"><code>self:to_mat()</code></a></h3>
 <p>Converts <code>self</code> to a <code>Matrix4x4f</code>. Treats <code>self</code> as the forward vector.</p>
 <h3 id="selfto_quat"><a class="header" href="#selfto_quat"><code>self:to_quat()</code></a></h3>
 <p>Converts <code>self</code> to a <code>Quaternion</code>. Treats <code>self</code> as the forward vector.</p>
-<p>Equivalent to <code>self:to_mat():to_quat()</code>.</p>
+<h3 id="vector4f-only"><a class="header" href="#vector4f-only"><code>Vector4f</code> only</a></h3>
+<p>All Vector3f methods, plus <code>w</code> field.</p>
 <h2 id="meta-methods"><a class="header" href="#meta-methods">Meta-methods</a></h2>
 <h3 id="vectorxf--vectorxf"><a class="header" href="#vectorxf--vectorxf"><code>VectorXf + VectorXf</code></a></h3>
 <p><code>VectorXf</code> addition.</p>

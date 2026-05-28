@@ -1373,6 +1373,13 @@ end)
 <source src="https://user-images.githubusercontent.com/2909949/178810141-1195f33e-1b60-4c34-9900-9d7e21960329.mp4" type="video/mp4">
 </video>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="general-3"><a class="header" href="#general-3">General</a></h1>
+<p>This section covers general topics for REFramework Lua scripting.</p>
+<p>See also:</p>
+<ul>
+<li><a href="api/general/Notes-on-Return-Types.html">Notes on Return Types</a> — How method return values are auto-converted.</li>
+<li><a href="api/general/Notes-on-Method-Arguments.html">Notes on Method Arguments</a> — Handling ByRef parameters in hooks.</li>
+<li><a href="api/general/best-practices.html">Best Practices</a> — Shared state, hooking gotchas, and performance tips.</li>
+</ul>
 <div style="break-before: page; page-break-before: always;"></div><p>This page refers to functions like:</p>
 <ul>
 <li><code>sdk.call_native_func</code></li>
@@ -1401,6 +1408,21 @@ end)
 <li><code>via.mat4</code>
 <ul>
 <li>Gets converted to Matrix4x4f</li>
+</ul>
+</li>
+<li><code>via.quat</code>
+<ul>
+<li>Gets converted to Quaternion</li>
+</ul>
+</li>
+<li><code>System.SByte</code>, <code>System.Byte</code>, <code>System.Int16</code>, <code>System.UInt16</code>, <code>System.Int32</code>, <code>System.UInt32</code>, <code>System.Int64</code>, <code>System.UInt64</code>
+<ul>
+<li>Gets converted to native Lua number</li>
+</ul>
+</li>
+<li><code>System.Double</code>
+<ul>
+<li>Gets converted to native Lua number (float)</li>
 </ul>
 </li>
 </ul>
@@ -1506,20 +1528,26 @@ module1.foo()
 <p>If you need more rendering functionality, check out the REFramework plugin <a href="https://github.com/cursey/reframework-d2d">reframework-d2d</a></p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="drawworld_to_screenworld_pos"><a class="header" href="#drawworld_to_screenworld_pos"><code>draw.world_to_screen(world_pos)</code></a></h3>
-<p>Returns an optional <code>Vector2f</code> corresponding to the 2D screen position. Returns <code>nil</code> if <code>world_pos</code> is not visible.</p>
+<p>Returns an optional <code>Vector2f</code> corresponding to the 2D screen position. Returns <code>nil</code> if <code>world_pos</code> is not visible.
+<code>world_pos</code> accepts <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.</p>
 <h3 id="drawworld_texttext-3d_pos-color"><a class="header" href="#drawworld_texttext-3d_pos-color"><code>draw.world_text(text, 3d_pos, color)</code></a></h3>
+<p><code>color</code> is optional, defaults to <code>0xFFFFFFFF</code> (white).</p>
 <h3 id="drawtexttext-x-y-color"><a class="header" href="#drawtexttext-x-y-color"><code>draw.text(text, x, y, color)</code></a></h3>
 <h3 id="drawfilled_rectx-y-w-h-color"><a class="header" href="#drawfilled_rectx-y-w-h-color"><code>draw.filled_rect(x, y, w, h, color)</code></a></h3>
 <h3 id="drawoutline_rectx-y-w-h-color"><a class="header" href="#drawoutline_rectx-y-w-h-color"><code>draw.outline_rect(x, y, w, h, color)</code></a></h3>
 <h3 id="drawlinex1-y1-x2-y2-color"><a class="header" href="#drawlinex1-y1-x2-y2-color"><code>draw.line(x1, y1, x2, y2, color)</code></a></h3>
 <h3 id="drawoutline_circlex-y-radius-color-num_segments"><a class="header" href="#drawoutline_circlex-y-radius-color-num_segments"><code>draw.outline_circle(x, y, radius, color, num_segments)</code></a></h3>
+<p><code>num_segments</code> is optional, defaults to 32.</p>
 <h3 id="drawfilled_circlex-y-radius-color-num_segments"><a class="header" href="#drawfilled_circlex-y-radius-color-num_segments"><code>draw.filled_circle(x, y, radius, color, num_segments)</code></a></h3>
+<p><code>num_segments</code> is optional, defaults to 32.</p>
 <h3 id="drawoutline_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><a class="header" href="#drawoutline_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><code>draw.outline_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)</code></a></h3>
 <h3 id="drawfilled_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><a class="header" href="#drawfilled_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><code>draw.filled_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)</code></a></h3>
 <h3 id="drawsphereworld_pos-radius-color-outline"><a class="header" href="#drawsphereworld_pos-radius-color-outline"><code>draw.sphere(world_pos, radius, color, outline)</code></a></h3>
-<p>Draws a 3D sphere with a 2D approximation in world space.</p>
+<p><code>world_pos</code> accepts <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.
+Draws a 3D sphere with a 2D approximation in world space.</p>
 <h3 id="drawcapsuleworld_start_pos-world_end_pos-radius-color-outline"><a class="header" href="#drawcapsuleworld_start_pos-world_end_pos-radius-color-outline"><code>draw.capsule(world_start_pos, world_end_pos, radius, color, outline)</code></a></h3>
-<p>Draws a 3D capsule with a 2D approximation in world space.</p>
+<p><code>world_start_pos</code> and <code>world_end_pos</code> accept <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.
+Draws a 3D capsule with a 2D approximation in world space.</p>
 <h3 id="drawgizmounique_id-matrix-operation-mode"><a class="header" href="#drawgizmounique_id-matrix-operation-mode"><code>draw.gizmo(unique_id, matrix, operation, mode)</code></a></h3>
 <ul>
 <li><code>unique_id</code>, an int64 that must be unique for every gizmo. Usually an address of an object will work. The same ID will control multiple gizmos with the same ID.</li>
@@ -1544,12 +1572,69 @@ module1.foo()
 </video>
 <h3 id="drawcubematrix"><a class="header" href="#drawcubematrix"><code>draw.cube(matrix)</code></a></h3>
 <h3 id="drawgridmatrix-size"><a class="header" href="#drawgridmatrix-size"><code>draw.grid(matrix, size)</code></a></h3>
-<div style="break-before: page; page-break-before: always;"></div><p>This is the filesystem API. <del>REFramework purposefully restricts scripts from the usual Lua <code>io</code> API so that scripts do not have unrestricted access to a users system.</del> Instead, this API focuses specifically on the <code>reframework/data</code> subdirectory.</p>
-<p>In newer builds of REFramework, the <code>io</code> API is fully supported, but it can only access the <code>reframework/data</code> directory and the stdout/in/err streams. <code>io.popen</code> is also removed.</p>
-<p>The <code>io</code> APIs have access to the <code>natives</code> directory via the <code>$natives</code> token passed at the start of the filepath string for any of the functions.</p>
+<div style="break-before: page; page-break-before: always;"></div><p>This is the filesystem API. REFramework restricts scripts from unrestricted access to a user's system. All file APIs focus on safe subdirectories.</p>
+<p>In newer builds of REFramework, the <code>io</code> API is supported with safety wrapping. <code>io.popen</code> is explicitly disabled (returns <code>nil</code>).</p>
+<h2 id="path-safety-rules"><a class="header" href="#path-safety-rules">Path Safety Rules</a></h2>
+<p>All file APIs (<code>fs.read</code>, <code>fs.write</code>, <code>fs.glob</code>, <code>io.open</code>, <code>io.lines</code>, <code>io.input</code>, <code>io.output</code>, <code>require</code>, <code>package.loadlib</code>) enforce the following rules:</p>
+<ul>
+<li>All paths are <strong>relative</strong>; absolute paths are rejected.</li>
+<li>Parent directory traversal (<code>..</code>) is rejected.</li>
+<li>Writing <code>.dll</code> or <code>.exe</code> files is blocked.</li>
+<li>By default, paths resolve under <code>reframework/data/</code>.</li>
+</ul>
+<h3 id="path-tokens"><a class="header" href="#path-tokens">Path Tokens</a></h3>
+<p>Use these prefixes to select the base directory:</p>
+<table><thead><tr><th>Token</th><th>Resolves to</th></tr></thead><tbody>
+<tr><td>(none)</td><td><code>reframework/data/</code> in the persistent directory</td></tr>
+<tr><td><code>$natives/</code></td><td><code>natives/</code> directory relative to the REFramework DLL</td></tr>
+<tr><td><code>$autorun/</code></td><td><code>reframework/autorun/</code> in the persistent directory</td></tr>
+</tbody></table>
+<h2 id="io-library-safety-wrapping"><a class="header" href="#io-library-safety-wrapping">io Library Safety Wrapping</a></h2>
+<p>The standard Lua <code>io</code> library is available but wrapped with path safety:</p>
+<ul>
+<li><code>io.open</code>, <code>io.lines</code>, <code>io.input</code>, <code>io.output</code> — All wrapped with the same path safety rules as <code>fs</code> functions. <code>nil</code> as filepath passes through to stdin/stdout/stderr.</li>
+<li><code>io.popen</code> — Explicitly disabled (returns <code>nil</code>).</li>
+<li><code>io.type</code>, <code>io.flush</code>, <code>io.close</code> — Left as standard Lua.</li>
+</ul>
+<h2 id="require-and-packageloadlib"><a class="header" href="#require-and-packageloadlib">require and package.loadlib</a></h2>
+<ul>
+<li><code>require</code> is wrapped with the same path safety rules. <code>package.path</code>, <code>package.cpath</code>, and <code>package.searchers</code> are reset to pristine values before each <code>require</code> call.</li>
+<li><code>package.loadlib</code> is restricted to safe paths and only allows <code>.dll</code> extensions.</li>
+</ul>
+<h2 id="lua-standard-libraries"><a class="header" href="#lua-standard-libraries">Lua Standard Libraries</a></h2>
+<p>The following Lua standard libraries are available:</p>
+<table><thead><tr><th>Library</th><th>Status</th></tr></thead><tbody>
+<tr><td><code>base</code></td><td>Available</td></tr>
+<tr><td><code>package</code></td><td>Available</td></tr>
+<tr><td><code>string</code></td><td>Available</td></tr>
+<tr><td><code>math</code></td><td>Available</td></tr>
+<tr><td><code>table</code></td><td>Available</td></tr>
+<tr><td><code>bit32</code></td><td>Available</td></tr>
+<tr><td><code>utf8</code></td><td>Available</td></tr>
+<tr><td><code>os</code></td><td>Partially disabled</td></tr>
+<tr><td><code>coroutine</code></td><td>Available</td></tr>
+<tr><td><code>debug</code></td><td>Partially disabled</td></tr>
+<tr><td><code>io</code></td><td>Safety-wrapped</td></tr>
+</tbody></table>
+<h3 id="disabled-os-functions"><a class="header" href="#disabled-os-functions">Disabled <code>os</code> functions</a></h3>
+<p>The following <code>os</code> functions are set to <code>nil</code>:</p>
+<ul>
+<li><code>os.remove</code></li>
+<li><code>os.rename</code></li>
+<li><code>os.execute</code></li>
+<li><code>os.exit</code></li>
+<li><code>os.setlocale</code></li>
+<li><code>os.getenv</code></li>
+</ul>
+<h3 id="disabled-debug-functions"><a class="header" href="#disabled-debug-functions">Disabled <code>debug</code> functions</a></h3>
+<p>The following <code>debug</code> functions are set to <code>nil</code>:</p>
+<ul>
+<li><code>debug.getregistry</code></li>
+</ul>
 <h2 id="methods-1"><a class="header" href="#methods-1">Methods</a></h2>
-<h3 id="fsglobfilter"><a class="header" href="#fsglobfilter"><code>fs.glob(filter)</code></a></h3>
+<h3 id="fsglobfilter-modifier"><a class="header" href="#fsglobfilter-modifier"><code>fs.glob(filter, modifier)</code></a></h3>
 <p>Returns a table of file paths that match the <code>filter</code>. <code>filter</code> should be a regex string for the files you wish to match.</p>
+<p><code>modifier</code> is optional. Supports <code>$natives</code> and <code>$autorun</code> to select the base directory.</p>
 <h4 id="example-1"><a class="header" href="#example-1">Example</a></h4>
 <pre><code class="language-lua">-- Get my mods JSON files.
 local json_files = fs.glob([[my-cool-mod\\.*json]])
@@ -1585,6 +1670,14 @@ end)
 <h3 id="imguicolumnflags"><a class="header" href="#imguicolumnflags"><code>imgui.ColumnFlags</code></a></h3>
 <h3 id="imguiimguikey"><a class="header" href="#imguiimguikey"><code>imgui.ImGuiKey</code></a></h3>
 <h3 id="imguiimguistylevar"><a class="header" href="#imguiimguistylevar"><code>imgui.ImGuiStyleVar</code></a></h3>
+<h3 id="imguiimguizmooperation"><a class="header" href="#imguiimguizmooperation"><code>imgui.ImGuizmoOperation</code></a></h3>
+<ul>
+<li><code>TRANSLATE</code>, <code>ROTATE</code>, <code>SCALE</code>, <code>SCALEU</code>, <code>UNIVERSAL</code></li>
+</ul>
+<h3 id="imguiimguizmomode"><a class="header" href="#imguiimguizmomode"><code>imgui.ImGuizmoMode</code></a></h3>
+<ul>
+<li><code>WORLD</code>, <code>LOCAL</code></li>
+</ul>
 <h2 id="methods-2"><a class="header" href="#methods-2">Methods</a></h2>
 <h3 id="imguibegin_windowname-open-flags"><a class="header" href="#imguibegin_windowname-open-flags"><code>imgui.begin_window(name, open, flags)</code></a></h3>
 <p>Creates a new window with the title of <code>name</code>.</p>
@@ -1678,8 +1771,8 @@ end)
 <h3 id="imguicollapsing_headername"><a class="header" href="#imguicollapsing_headername"><code>imgui.collapsing_header(name)</code></a></h3>
 <h3 id="imguiload_fontfilepath-size-ranges"><a class="header" href="#imguiload_fontfilepath-size-ranges"><code>imgui.load_font(filepath, size, [ranges])</code></a></h3>
 <p>Loads a font file from the <code>reframework/fonts</code> subdirectory at the specified <code>size</code> with optional Unicode <code>ranges</code> (an array of start, end pairs ending with 0). Returns a handle for use with <code>imgui.push_font()</code>. If <code>filepath</code> is nil, it will load the default font at the specified size.</p>
-<h3 id="imguipush_fontfont"><a class="header" href="#imguipush_fontfont"><code>imgui.push_font(font)</code></a></h3>
-<p>Sets the font to be used for the next set of ImGui widgets/draw commands until <code>imgui.pop_font</code> is called.</p>
+<h3 id="imguipush_fontfont-size"><a class="header" href="#imguipush_fontfont-size"><code>imgui.push_font(font, size)</code></a></h3>
+<p>Sets the font to be used for the next set of ImGui widgets/draw commands until <code>imgui.pop_font</code> is called. <code>size</code> is optional.</p>
 <h3 id="imguipop_font"><a class="header" href="#imguipop_font"><code>imgui.pop_font()</code></a></h3>
 <p>Unsets the previously pushed font.</p>
 <h3 id="imguiget_default_font_size"><a class="header" href="#imguiget_default_font_size"><code>imgui.get_default_font_size()</code></a></h3>
@@ -1721,8 +1814,8 @@ re.on_draw_ui(function()
 end)
 </code></pre>
 <h3 id="imguiitem_sizepos-size"><a class="header" href="#imguiitem_sizepos-size"><code>imgui.item_size(pos, size)</code></a></h3>
-<h3 id="imguiitem_addpos-size"><a class="header" href="#imguiitem_addpos-size"><code>imgui.item_add(pos, size)</code></a></h3>
-<p>Adds an item with the specified position and size to the current window.</p>
+<h3 id="imguiitem_addlabel-pos-size"><a class="header" href="#imguiitem_addlabel-pos-size"><code>imgui.item_add(label, pos, size)</code></a></h3>
+<p>Adds an item with the specified label, position, and size to the current window.</p>
 <h3 id="imguidraw_list_path_clear"><a class="header" href="#imguidraw_list_path_clear"><code>imgui.draw_list_path_clear()</code></a></h3>
 <p>Clears the current window's draw list path.</p>
 <h3 id="imguidraw_list_path_line_topos"><a class="header" href="#imguidraw_list_path_line_topos"><code>imgui.draw_list_path_line_to(pos)</code></a></h3>
@@ -1896,11 +1989,84 @@ end)
 <p>Returns the flags of the specified <code>column</code> in the current table.</p>
 <h3 id="imguitable_set_bg_colortarget-color-column"><a class="header" href="#imguitable_set_bg_colortarget-color-column"><code>imgui.table_set_bg_color(target, color, column)</code></a></h3>
 <p>Sets the background color of the specified <code>target</code> in the current table with the given <code>color</code> and <code>column</code> index.</p>
+<h3 id="imguiget_window_draw_list"><a class="header" href="#imguiget_window_draw_list"><code>imgui.get_window_draw_list()</code></a></h3>
+<p>Returns the current window's <code>ImDrawList</code>.</p>
+<h3 id="imguiget_background_draw_list"><a class="header" href="#imguiget_background_draw_list"><code>imgui.get_background_draw_list()</code></a></h3>
+<p>Returns the background <code>ImDrawList</code> (drawn behind everything).</p>
+<h3 id="imguiget_foreground_draw_list"><a class="header" href="#imguiget_foreground_draw_list"><code>imgui.get_foreground_draw_list()</code></a></h3>
+<p>Returns the foreground <code>ImDrawList</code> (drawn over everything).</p>
+<h3 id="imguiseparator"><a class="header" href="#imguiseparator"><code>imgui.separator()</code></a></h3>
+<p>Draws a horizontal separator line.</p>
+<h3 id="imguiset_clipboardtext"><a class="header" href="#imguiset_clipboardtext"><code>imgui.set_clipboard(text)</code></a></h3>
+<p>Copies <code>text</code> to the system clipboard.</p>
+<h3 id="imguiget_clipboard"><a class="header" href="#imguiget_clipboard"><code>imgui.get_clipboard()</code></a></h3>
+<p>Returns the current clipboard text.</p>
+<h3 id="imguipush_font_sizesize"><a class="header" href="#imguipush_font_sizesize"><code>imgui.push_font_size(size)</code></a></h3>
+<p>Pushes a font size change without changing the font face. Use <code>imgui.pop_font_size()</code> to restore.</p>
+<h3 id="imguipop_font_size"><a class="header" href="#imguipop_font_size"><code>imgui.pop_font_size()</code></a></h3>
+<p>Restores the previous font after <code>push_font_size</code>.</p>
+<h2 id="imdrawlist"><a class="header" href="#imdrawlist">ImDrawList</a></h2>
+<p>Returned from <code>imgui.get_window_draw_list()</code>, <code>imgui.get_background_draw_list()</code>, or <code>imgui.get_foreground_draw_list()</code>.</p>
+<h3 id="shape-drawing"><a class="header" href="#shape-drawing">Shape Drawing</a></h3>
+<ul>
+<li><code>self:add_line(p1, p2, color, thickness)</code> — Draws a line.</li>
+<li><code>self:add_rect(min, max, color, rounding, flags, thickness)</code> — Draws a rectangle outline.</li>
+<li><code>self:add_rect_filled(min, max, color, rounding, flags)</code> — Draws a filled rectangle.</li>
+<li><code>self:add_rect_filled_multi_color(min, max, col_upr_left, col_upr_right, col_bot_right, col_bot_left)</code> — Draws a filled rectangle with different corner colors.</li>
+<li><code>self:add_quad(p1, p2, p3, p4, color, thickness)</code> — Draws a quad outline.</li>
+<li><code>self:add_quad_filled(p1, p2, p3, p4, color)</code> — Draws a filled quad.</li>
+<li><code>self:add_triangle(p1, p2, p3, color, thickness)</code> — Draws a triangle outline.</li>
+<li><code>self:add_triangle_filled(p1, p2, p3, color)</code> — Draws a filled triangle.</li>
+<li><code>self:add_circle(center, radius, color, num_segments, thickness)</code> — Draws a circle outline.</li>
+<li><code>self:add_circle_filled(center, radius, color, num_segments)</code> — Draws a filled circle.</li>
+<li><code>self:add_ngon(center, radius, color, num_segments, thickness)</code> — Draws an N-sided polygon outline.</li>
+<li><code>self:add_ngon_filled(center, radius, color, num_segments)</code> — Draws a filled N-sided polygon.</li>
+<li><code>self:add_ellipse(center, radius, color, rot, num_segments, thickness)</code> — Draws an ellipse outline.</li>
+<li><code>self:add_ellipse_filled(center, radius, color, rot, num_segments)</code> — Draws a filled ellipse.</li>
+<li><code>self:add_text(pos, color, text)</code> — Draws text at the specified position.</li>
+<li><code>self:add_bezier_cubic(p1, p2, p3, p4, color, thickness)</code> — Draws a cubic Bezier curve.</li>
+<li><code>self:add_bezier_quadratic(p1, p2, p3, color, thickness)</code> — Draws a quadratic Bezier curve.</li>
+</ul>
+<h3 id="clip-rect"><a class="header" href="#clip-rect">Clip Rect</a></h3>
+<ul>
+<li><code>self:push_clip_rect(min, max, intersect_with_current)</code> — Pushes a clip rectangle.</li>
+<li><code>self:push_clip_rect_fullscreen()</code> — Pushes a fullscreen clip rectangle.</li>
+<li><code>self:pop_clip_rect()</code> — Pops the last clip rectangle.</li>
+</ul>
+<h3 id="path-drawing"><a class="header" href="#path-drawing">Path Drawing</a></h3>
+<ul>
+<li><code>self:path_clear()</code> — Clears the current path.</li>
+<li><code>self:path_line_to(pos)</code> — Adds a line to the current path.</li>
+<li><code>self:path_line_to_merge_duplicate(pos)</code> — Adds a line, merging if duplicate.</li>
+<li><code>self:path_fill_convex(color)</code> — Fills the current path as convex.</li>
+<li><code>self:path_fill_concave(color)</code> — Fills the current path as concave.</li>
+<li><code>self:path_stroke(color, flags, thickness)</code> — Strokes the current path.</li>
+<li><code>self:path_arc_to(center, radius, a_min, a_max, num_segments)</code> — Adds an arc to the current path.</li>
+<li><code>self:path_arc_to_fast(center, radius, a_min_of_12, a_max_of_12)</code> — Adds a fast arc to the current path.</li>
+<li><code>self:path_elliptical_arc_to(center, radius, a_min, a_max, num_segments)</code> — Adds an elliptical arc.</li>
+<li><code>self:path_bezier_cubic_curve_to(p2, p3, p4, num_segments)</code> — Adds a cubic Bezier curve to the path.</li>
+<li><code>self:path_bezier_quadratic_curve_to(p2, p3, num_segments)</code> — Adds a quadratic Bezier curve to the path.</li>
+<li><code>self:path_rect(min, max, rounding, flags)</code> — Adds a rectangle to the current path.</li>
+</ul>
 <div style="break-before: page; page-break-before: always;"></div><p>Bindings for <a href="https://github.com/Nelarius/imnodes">ImNodes</a>. Can be used in the <code>re.on_frame</code> callback.</p>
 <p>Real world examples can be found in the <a href="https://github.com/praydog/RE-BHVT-Editor">BHVT Editor</a></p>
 <video width="640" height="480" controls>
 <source src="https://user-images.githubusercontent.com/2909949/178182705-7f4e31bb-9be4-4a9f-8a9e-951a9668da32.mp4" type="video/mp4">
 </video>
+<hr />
+<h2 id="enums-1"><a class="header" href="#enums-1">Enums</a></h2>
+<h3 id="imnodesimnodespinshape"><a class="header" href="#imnodesimnodespinshape"><code>imnodes.ImNodesPinShape</code></a></h3>
+<ul>
+<li><code>DEFAULT</code>, <code>RADIUS</code>, <code>NONE</code></li>
+</ul>
+<h3 id="imnodesimnodesminimaplocation"><a class="header" href="#imnodesimnodesminimaplocation"><code>imnodes.ImNodesMiniMapLocation</code></a></h3>
+<ul>
+<li><code>NONE</code>, <code>BOTTOM_LEFT</code>, <code>BOTTOM_RIGHT</code>, <code>TOP_LEFT</code>, <code>TOP_RIGHT</code></li>
+</ul>
+<h3 id="imnodesimnodescol"><a class="header" href="#imnodesimnodescol"><code>imnodes.ImNodesCol</code></a></h3>
+<p>Style color identifiers (GRAPHCOLORCOUNT total).</p>
+<h3 id="imnodesimnodesstylevar"><a class="header" href="#imnodesimnodesstylevar"><code>imnodes.ImNodesStyleVar</code></a></h3>
+<p>Style variable identifiers (STYLEVARCOUNT total).</p>
 <hr />
 <h3 id="imnodesis_editor_hovered"><a class="header" href="#imnodesis_editor_hovered"><code>imnodes.is_editor_hovered</code></a></h3>
 <h3 id="imnodesis_node_hovered"><a class="header" href="#imnodesis_node_hovered"><code>imnodes.is_node_hovered</code></a></h3>
@@ -1912,14 +2078,18 @@ end)
 <h3 id="imnodesend_node"><a class="header" href="#imnodesend_node"><code>imnodes.end_node</code></a></h3>
 <h3 id="imnodesbegin_node_titlebar"><a class="header" href="#imnodesbegin_node_titlebar"><code>imnodes.begin_node_titlebar</code></a></h3>
 <h3 id="imnodesend_node_titlebar"><a class="header" href="#imnodesend_node_titlebar"><code>imnodes.end_node_titlebar</code></a></h3>
-<h3 id="imnodesbegin_input_attribute"><a class="header" href="#imnodesbegin_input_attribute"><code>imnodes.begin_input_attribute</code></a></h3>
+<h3 id="imnodesbegin_input_attributeattr-shape"><a class="header" href="#imnodesbegin_input_attributeattr-shape"><code>imnodes.begin_input_attribute(attr, shape)</code></a></h3>
+<p><code>shape</code> is optional, defaults to <code>DEFAULT</code>. Use <code>imnodes.ImNodesPinShape</code> enum.</p>
 <h3 id="imnodesend_input_attribute"><a class="header" href="#imnodesend_input_attribute"><code>imnodes.end_input_attribute</code></a></h3>
-<h3 id="imnodesbegin_output_attribute"><a class="header" href="#imnodesbegin_output_attribute"><code>imnodes.begin_output_attribute</code></a></h3>
+<h3 id="imnodesbegin_output_attributeattr-shape"><a class="header" href="#imnodesbegin_output_attributeattr-shape"><code>imnodes.begin_output_attribute(attr, shape)</code></a></h3>
+<p><code>shape</code> is optional, defaults to <code>DEFAULT</code>. Use <code>imnodes.ImNodesPinShape</code> enum.</p>
 <h3 id="imnodesend_output_attribute"><a class="header" href="#imnodesend_output_attribute"><code>imnodes.end_output_attribute</code></a></h3>
 <h3 id="imnodesbegin_static_attribute"><a class="header" href="#imnodesbegin_static_attribute"><code>imnodes.begin_static_attribute</code></a></h3>
 <h3 id="imnodesend_static_attribute"><a class="header" href="#imnodesend_static_attribute"><code>imnodes.end_static_attribute</code></a></h3>
-<h3 id="imnodesminimap"><a class="header" href="#imnodesminimap"><code>imnodes.minimap</code></a></h3>
-<h3 id="imnodeslink"><a class="header" href="#imnodeslink"><code>imnodes.link</code></a></h3>
+<h3 id="imnodesminimapsize_fraction-location"><a class="header" href="#imnodesminimapsize_fraction-location"><code>imnodes.minimap(size_fraction, location)</code></a></h3>
+<p><code>size_fraction</code> is the size of the minimap as a fraction of the editor. <code>location</code> is optional, use <code>imnodes.ImNodesMiniMapLocation</code> enum.</p>
+<h3 id="imnodeslinkid-start_attr_id-end_attr_id"><a class="header" href="#imnodeslinkid-start_attr_id-end_attr_id"><code>imnodes.link(id, start_attr_id, end_attr_id)</code></a></h3>
+<p>Creates a link between two attributes with the specified <code>id</code>.</p>
 <h3 id="imnodesget_node_dimensions"><a class="header" href="#imnodesget_node_dimensions"><code>imnodes.get_node_dimensions</code></a></h3>
 <h3 id="imnodespush_color_style"><a class="header" href="#imnodespush_color_style"><code>imnodes.push_color_style</code></a></h3>
 <h3 id="imnodespop_color_style"><a class="header" href="#imnodespop_color_style"><code>imnodes.pop_color_style</code></a></h3>
@@ -1944,7 +2114,8 @@ end)
 <h3 id="imnodesis_attribute_active"><a class="header" href="#imnodesis_attribute_active"><code>imnodes.is_attribute_active</code></a></h3>
 <h3 id="imnodessnap_node_to_grid"><a class="header" href="#imnodessnap_node_to_grid"><code>imnodes.snap_node_to_grid</code></a></h3>
 <h3 id="imnodeseditor_move_to_node"><a class="header" href="#imnodeseditor_move_to_node"><code>imnodes.editor_move_to_node</code></a></h3>
-<h3 id="imnodeseditor_reset_panning"><a class="header" href="#imnodeseditor_reset_panning"><code>imnodes.editor_reset_panning</code></a></h3>
+<h3 id="imnodeseditor_reset_panningx-y"><a class="header" href="#imnodeseditor_reset_panningx-y"><code>imnodes.editor_reset_panning(x, y)</code></a></h3>
+<p>Resets the editor panning to the specified <code>x</code> and <code>y</code> coordinates.</p>
 <h3 id="imnodeseditor_get_panning"><a class="header" href="#imnodeseditor_get_panning"><code>imnodes.editor_get_panning</code></a></h3>
 <h3 id="imnodesis_link_started"><a class="header" href="#imnodesis_link_started"><code>imnodes.is_link_started</code></a></h3>
 <h3 id="imnodesis_link_dropped"><a class="header" href="#imnodesis_link_dropped"><code>imnodes.is_link_dropped</code></a></h3>
@@ -1990,6 +2161,8 @@ local function f() end
 <h3 id="logdebugtext"><a class="header" href="#logdebugtext"><code>log.debug(text)</code></a></h3>
 <p>Requires DebugView or a debugger to see this. Can also be viewed in the debug console spawned with &quot;Spawn Debug Console&quot; under ScriptRunner.</p>
 <h3 id="logerrortext"><a class="header" href="#logerrortext"><code>log.error(text)</code></a></h3>
+<h3 id="logset_levellevel"><a class="header" href="#logset_levellevel"><code>log.set_level(level)</code></a></h3>
+<p>Sets the minimum log level. <code>level</code> is a string: <code>&quot;info&quot;</code>, <code>&quot;warn&quot;</code>, <code>&quot;error&quot;</code>, or <code>&quot;debug&quot;</code>. Messages below this level will not be logged.</p>
 <div style="break-before: page; page-break-before: always;"></div><p>Contains some utility functions and callback creators.</p>
 <h2 id="methods-5"><a class="header" href="#methods-5">Methods</a></h2>
 <h3 id="remsgtext"><a class="header" href="#remsgtext"><code>re.msg(text)</code></a></h3>
@@ -2412,7 +2585,9 @@ FinalizeDialog
 FinalizeMixer
 FinalizeGameCore
 </code></pre>
-<div style="break-before: page; page-break-before: always;"></div><h2 id="methods-6"><a class="header" href="#methods-6">Methods</a></h2>
+<div style="break-before: page; page-break-before: always;"></div><h3 id="reframeworksave_config"><a class="header" href="#reframeworksave_config"><code>reframework:save_config()</code></a></h3>
+<p>Triggers REFramework to save its configuration.</p>
+<h2 id="methods-6"><a class="header" href="#methods-6">Methods</a></h2>
 <h3 id="reframeworkis_drawing_ui"><a class="header" href="#reframeworkis_drawing_ui"><code>reframework:is_drawing_ui()</code></a></h3>
 <p>Returns <code>true</code> if the REFramework menu is open.</p>
 <h3 id="reframeworkget_game_name"><a class="header" href="#reframeworkget_game_name"><code>reframework:get_game_name()</code></a></h3>
@@ -2420,6 +2595,18 @@ FinalizeGameCore
 <p>e.g. &quot;dmc5&quot; or &quot;re2&quot;</p>
 <h3 id="reframeworkis_key_downkey"><a class="header" href="#reframeworkis_key_downkey"><code>reframework:is_key_down(key)</code></a></h3>
 <p><code>key</code> is a Windows virtual key code.</p>
+<h3 id="reframeworkget_version_string"><a class="header" href="#reframeworkget_version_string"><code>reframework:get_version_string()</code></a></h3>
+<p>Returns the version as <code>&quot;major.minor.patch&quot;</code> string (e.g., <code>&quot;1.15.0&quot;</code>).</p>
+<h3 id="reframeworkget_version_major"><a class="header" href="#reframeworkget_version_major"><code>reframework:get_version_major()</code></a></h3>
+<p>Returns the major version as int.</p>
+<h3 id="reframeworkget_version_minor"><a class="header" href="#reframeworkget_version_minor"><code>reframework:get_version_minor()</code></a></h3>
+<p>Returns the minor version as int.</p>
+<h3 id="reframeworkget_version_patch"><a class="header" href="#reframeworkget_version_patch"><code>reframework:get_version_patch()</code></a></h3>
+<p>Returns the patch version as int.</p>
+<h3 id="reframeworkget_keyboard_state"><a class="header" href="#reframeworkget_keyboard_state"><code>reframework:get_keyboard_state()</code></a></h3>
+<p>Returns the keyboard state array (256 entries, one per virtual key code). Each entry is non-zero if the key is pressed.</p>
+<h3 id="reframeworkget_first_key_down"><a class="header" href="#reframeworkget_first_key_down"><code>reframework:get_first_key_down()</code></a></h3>
+<p>Returns the first virtual key code (0-255) that is currently down, or <code>nil</code> if no key is pressed. Scans keyboard state in ascending order.</p>
 <h3 id="reframeworkget_commit_count"><a class="header" href="#reframeworkget_commit_count"><code>reframework:get_commit_count()</code></a></h3>
 <p>Returns the total number of commits on the current branch of the REFramework build.</p>
 <h3 id="reframeworkget_branch"><a class="header" href="#reframeworkget_branch"><code>reframework:get_branch()</code></a></h3>
@@ -2462,6 +2649,9 @@ FinalizeGameCore
 <p>Returns an <a href="api/types/REManagedObject.html">REManagedObject</a>.</p>
 <p>Equivalent to calling <code>sdk.find_type_definition(typename):create_instance()</code></p>
 <p><code>simplify</code> - defaults to <code>false</code>. Set this to <code>true</code> if this function is returning <code>nil</code>.</p>
+<h3 id="sdkcreate_instance_globaltypename-simplify"><a class="header" href="#sdkcreate_instance_globaltypename-simplify"><code>sdk.create_instance_global(typename, simplify)</code></a></h3>
+<p>Returns an <a href="api/types/REManagedObject.html">REManagedObject</a>, marked as a global object to prevent Lua GC from releasing it.</p>
+<p>Identical to <code>sdk.create_instance</code> but the returned object will not be garbage collected by Lua.</p>
 <h3 id="sdkcreate_managed_stringstr"><a class="header" href="#sdkcreate_managed_stringstr"><code>sdk.create_managed_string(str)</code></a></h3>
 <p>Creates and returns a new <code>System.String</code> from <code>str</code>.</p>
 <h3 id="sdkcreate_managed_arraytype-length"><a class="header" href="#sdkcreate_managed_arraytype-length"><code>sdk.create_managed_array(type, length)</code></a></h3>
@@ -2509,6 +2699,8 @@ FinalizeGameCore
 <p>If the typename does not correctly correspond to the resource file or is not a resource type, <code>nil</code> will be returned.</p>
 <h3 id="sdkcreate_userdatatypename-userdata_path"><a class="header" href="#sdkcreate_userdatatypename-userdata_path"><code>sdk.create_userdata(typename, userdata_path)</code></a></h3>
 <p>Returns an <a href="api/types/REManagedObject.html">REManagedObject</a> which is a <code>via.UserData</code>. <code>typename</code> can be <code>&quot;via.UserData&quot;</code> unless you know the full typename.</p>
+<h3 id="sdkcreate_userdata_globaltype_name-name"><a class="header" href="#sdkcreate_userdata_globaltype_name-name"><code>sdk.create_userdata_global(type_name, name)</code></a></h3>
+<p>Returns an <a href="api/types/REManagedObject.html">REManagedObject</a> which is a <code>via.UserData</code>, marked as a global object to prevent Lua GC from releasing it. <code>typename</code> can be <code>&quot;via.UserData&quot;</code> unless you know the full typename.</p>
 <h3 id="sdkdeserializedata"><a class="header" href="#sdkdeserializedata"><code>sdk.deserialize(data)</code></a></h3>
 <p>Returns a list of <a href="api/types/REManagedObject.html">REManagedObject</a> generated from <code>data</code>. </p>
 <p><code>data</code> is the raw RSZ data contained for example in a <code>.scn</code> file, starting at the <code>RSZ</code> magic in the header.</p>
@@ -2654,13 +2846,16 @@ sdk.hook(sdk.find_type_definition(&quot;via.Scene&quot;):get_method(&quot;get_Ti
 <p><code>t</code> can be a:</p>
 <ul>
 <li><a href="api/types/RETypeDefinition.html">RETypeDefinition</a></li>
-<li>string</li>
+<li>string
+If <code>obj</code> is already a ValueType, it is returned unchanged.</li>
 </ul>
 <h3 id="sdkfloat_to_ptrnumber"><a class="header" href="#sdkfloat_to_ptrnumber"><code>sdk.float_to_ptr(number)</code></a></h3>
 <p>Converts <code>number</code> to a <code>void*</code>.</p>
 <h3 id="sdkcopy_to_clipboardtext"><a class="header" href="#sdkcopy_to_clipboardtext"><code>sdk.copy_to_clipboard(text)</code></a></h3>
-<p>Copies <code>text</code> to the clipboard.</p>
-<h2 id="enums-1"><a class="header" href="#enums-1">Enums</a></h2>
+<p>Copies <code>text</code> to the clipboard. Returns <code>true</code> on success, <code>false</code> if clipboard operations fail.</p>
+<h3 id="sdkto_resourceptr"><a class="header" href="#sdkto_resourceptr"><code>sdk.to_resource(ptr)</code></a></h3>
+<p>Casts a <code>void*</code> to an <a href="api/types/REResource.html">REResource</a>.</p>
+<h2 id="enums-2"><a class="header" href="#enums-2">Enums</a></h2>
 <h3 id="sdkprehookresult"><a class="header" href="#sdkprehookresult"><code>sdk.PreHookResult</code></a></h3>
 <ul>
 <li><code>sdk.PreHookResult.CALL_ORIGINAL</code></li>
@@ -2732,11 +2927,11 @@ sdk.hook(sdk.find_type_definition(&quot;via.Scene&quot;):get_method(&quot;get_Ti
 <p>Applies the headset's transform to the given rotation and position. Both parameters are in and out parameters.</p>
 <h3 id="vrmodapply_haptic_vibrationseconds_from_now-duration-frequency-amplitude-source"><a class="header" href="#vrmodapply_haptic_vibrationseconds_from_now-duration-frequency-amplitude-source"><code>vrmod:apply_haptic_vibration(seconds_from_now, duration, frequency, amplitude, source)</code></a></h3>
 <h3 id="vrmodget_last_render_matrix"><a class="header" href="#vrmodget_last_render_matrix"><code>vrmod:get_last_render_matrix()</code></a></h3>
-<div style="break-before: page; page-break-before: always;"></div><p>Gives access to some of the Object Explorer's UI display. Must be called within <code>re.on_draw_ui</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div><p>Gives access to some of the Object Explorer's UI display. Can be called from any Lua context.</p>
 <h2 id="methods-9"><a class="header" href="#methods-9">Methods</a></h2>
 <h3 id="object_explorerhandle_addressaddr"><a class="header" href="#object_explorerhandle_addressaddr"><code>object_explorer:handle_address(addr)</code></a></h3>
-<p>Same as typing in the address in the Object Explorer. </p>
-<p><code>addr</code> must point to an REManagedObject for the display to work. </p>
+<p>Same as typing in the address in the Object Explorer.</p>
+<p><code>addr</code> can be a <code>uintptr_t</code>, <code>REManagedObject*</code>, or <code>void*</code>. Raw numeric addresses work.</p>
 <p>Verification is not necessary, Object Explorer automatically handles it.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="thread"><a class="header" href="#thread">thread</a></h1>
 <p>The <code>thread</code> API is for storing thread-specific data and querying information about the current thread.</p>
@@ -2787,16 +2982,26 @@ sdk.hook(
 <h3 id="w-number"><a class="header" href="#w-number"><code>w: number</code></a></h3>
 <p>The W component of the <code>VectorXf</code>. Only <code>Vector4f</code> has this field.</p>
 <h2 id="methods-10"><a class="header" href="#methods-10">Methods</a></h2>
+<h3 id="common-to-all-types"><a class="header" href="#common-to-all-types">Common to all types</a></h3>
 <h3 id="selfdotother"><a class="header" href="#selfdotother"><code>self:dot(other)</code></a></h3>
 <p>Returns the dot product between <code>self</code> and <code>other</code>.</p>
-<h3 id="selfcrossother"><a class="header" href="#selfcrossother"><code>self:cross(other)</code></a></h3>
-<p>Returns the cross product between <code>self</code> and <code>other</code>.</p>
 <h3 id="selflength"><a class="header" href="#selflength"><code>self:length()</code></a></h3>
 <p>Returns the length of <code>self</code>.</p>
 <h3 id="selfnormalize"><a class="header" href="#selfnormalize"><code>self:normalize()</code></a></h3>
 <p>Normalizes <code>self</code>. Nothing is returned.</p>
 <h3 id="selfnormalized"><a class="header" href="#selfnormalized"><code>self:normalized()</code></a></h3>
 <p>Returns the normalization of <code>self</code>.</p>
+<h3 id="selfclone"><a class="header" href="#selfclone"><code>self:clone()</code></a></h3>
+<p>Returns a copy of <code>self</code>.</p>
+<h3 id="vector2f-only"><a class="header" href="#vector2f-only"><code>Vector2f</code> only</a></h3>
+<h3 id="selfto_vec3"><a class="header" href="#selfto_vec3"><code>self:to_vec3()</code></a></h3>
+<p>Converts <code>self</code> to a <code>Vector3f</code> (z=0).</p>
+<h3 id="selfto_vec4"><a class="header" href="#selfto_vec4"><code>self:to_vec4()</code></a></h3>
+<p>Converts <code>self</code> to a <code>Vector4f</code> (z=0, w=0).</p>
+<h3 id="vector3f-only"><a class="header" href="#vector3f-only"><code>Vector3f</code> only</a></h3>
+<p>All Vector2f methods, plus:</p>
+<h3 id="selfcrossother"><a class="header" href="#selfcrossother"><code>self:cross(other)</code></a></h3>
+<p>Returns the cross product between <code>self</code> and <code>other</code>.</p>
 <h3 id="selfreflectnormal"><a class="header" href="#selfreflectnormal"><code>self:reflect(normal)</code></a></h3>
 <p>Returns the reflection of <code>self</code> over <code>normal</code>.</p>
 <h3 id="selfrefractnormal-eta"><a class="header" href="#selfrefractnormal-eta"><code>self:refract(normal, eta)</code></a></h3>
@@ -2804,16 +3009,15 @@ sdk.hook(
 <h3 id="selflerpother-t"><a class="header" href="#selflerpother-t"><code>self:lerp(other, t)</code></a></h3>
 <p>Returns the linear interpolation between <code>self</code> and <code>other</code> with the given <code>t</code>.</p>
 <h3 id="selfto_vec2"><a class="header" href="#selfto_vec2"><code>self:to_vec2()</code></a></h3>
-<p>Converts <code>self</code> to a <code>Vector2f</code>. Not available if <code>self</code> is already a <code>Vector2f</code>.</p>
-<h3 id="selfto_vec3"><a class="header" href="#selfto_vec3"><code>self:to_vec3()</code></a></h3>
-<p>Converts <code>self</code> to a <code>Vector3f</code>. Not available if <code>self</code> is already a <code>Vector3f</code>.</p>
-<h3 id="selfto_vec4"><a class="header" href="#selfto_vec4"><code>self:to_vec4()</code></a></h3>
-<p>Converts <code>self</code> to a <code>Vector4f</code>. Not available if <code>self</code> is already a <code>Vector4f</code>.</p>
+<p>Converts <code>self</code> to a <code>Vector2f</code>.</p>
+<h3 id="selfto_vec4-1"><a class="header" href="#selfto_vec4-1"><code>self:to_vec4()</code></a></h3>
+<p>Converts <code>self</code> to a <code>Vector4f</code> (w=0).</p>
 <h3 id="selfto_mat"><a class="header" href="#selfto_mat"><code>self:to_mat()</code></a></h3>
 <p>Converts <code>self</code> to a <code>Matrix4x4f</code>. Treats <code>self</code> as the forward vector.</p>
 <h3 id="selfto_quat"><a class="header" href="#selfto_quat"><code>self:to_quat()</code></a></h3>
 <p>Converts <code>self</code> to a <code>Quaternion</code>. Treats <code>self</code> as the forward vector.</p>
-<p>Equivalent to <code>self:to_mat():to_quat()</code>.</p>
+<h3 id="vector4f-only"><a class="header" href="#vector4f-only"><code>Vector4f</code> only</a></h3>
+<p>All Vector3f methods, plus <code>w</code> field.</p>
 <h2 id="meta-methods"><a class="header" href="#meta-methods">Meta-methods</a></h2>
 <h3 id="vectorxf--vectorxf"><a class="header" href="#vectorxf--vectorxf"><code>VectorXf + VectorXf</code></a></h3>
 <p><code>VectorXf</code> addition.</p>
@@ -2823,8 +3027,12 @@ sdk.hook(
 <p><code>VectorXf</code> <code>scalar</code> multiplication.</p>
 <div style="break-before: page; page-break-before: always;"></div><h2 id="constructors"><a class="header" href="#constructors">Constructors</a></h2>
 <h3 id="matrix4x4fnew"><a class="header" href="#matrix4x4fnew"><code>Matrix4x4f.new()</code></a></h3>
-<h3 id="matrix4x4fnewx1-y1-z1-w1-x2-y2-z2-w2-x3-y3-z3-w3-x4-y4-z4-w4"><a class="header" href="#matrix4x4fnewx1-y1-z1-w1-x2-y2-z2-w2-x3-y3-z3-w3-x4-y4-z4-w4"><code>Matrix4x4f.new(x1, y1, z1, w1, x2, y2, z2, w2 x3, y3, z3, w3, x4, y4, z4, w4)</code></a></h3>
-<h3 id="static-methods"><a class="header" href="#static-methods">Static methods</a></h3>
+<p>Creates a zero matrix.</p>
+<h3 id="matrix4x4fnewcol1-col2-col3-col4"><a class="header" href="#matrix4x4fnewcol1-col2-col3-col4"><code>Matrix4x4f.new(col1, col2, col3, col4)</code></a></h3>
+<p>Creates a matrix from 4 <code>Vector4f</code> columns.</p>
+<h3 id="matrix4x4fnewx1-y1-z1-w1-x2-y2-z2-w2-x3-y3-z3-w3-x4-y4-z4-w4"><a class="header" href="#matrix4x4fnewx1-y1-z1-w1-x2-y2-z2-w2-x3-y3-z3-w3-x4-y4-z4-w4"><code>Matrix4x4f.new(x1, y1, z1, w1, x2, y2, z2, w2, x3, y3, z3, w3, x4, y4, z4, w4)</code></a></h3>
+<p>Creates a matrix from 16 individual float components.</p>
+<h2 id="static-methods"><a class="header" href="#static-methods">Static methods</a></h2>
 <h3 id="matrix4x4fidentity"><a class="header" href="#matrix4x4fidentity"><code>Matrix4x4f.identity()</code></a></h3>
 <p>Returns the identity matrix.</p>
 <h2 id="methods-11"><a class="header" href="#methods-11">Methods</a></h2>
@@ -2838,16 +3046,24 @@ sdk.hook(
 <p>Returns the linear interpolation between <code>self</code> and <code>other</code> with the given <code>t</code>.</p>
 <h3 id="selfmatrix_rotation"><a class="header" href="#selfmatrix_rotation"><code>self:matrix_rotation()</code></a></h3>
 <p>Extracts the rotation matrix from <code>self</code>.</p>
+<h3 id="selfclone-1"><a class="header" href="#selfclone-1"><code>self:clone()</code></a></h3>
+<p>Returns a copy of <code>self</code>.</p>
 <h2 id="meta-methods-1"><a class="header" href="#meta-methods-1">Meta-methods</a></h2>
 <h3 id="matrix4x4f--matrix4x4f"><a class="header" href="#matrix4x4f--matrix4x4f"><code>Matrix4x4f * Matrix4x4f</code></a></h3>
 <p><code>Matrix4x4f</code> multiplication.</p>
 <h3 id="matrix4x4f--vector4f"><a class="header" href="#matrix4x4f--vector4f"><code>Matrix4x4f * Vector4f</code></a></h3>
-<p><code>Matrix4x4f</code> <code>Vector4f</code> multiplication</p>
-<h3 id="matrix4x4f"><a class="header" href="#matrix4x4f"><code>Matrix4x4f[]</code></a></h3>
-<p><code>Matrix4x4f</code> element indexing. Valid range is <code>[0, 3)</code>.</p>
-<p>Returns a <code>Vector4f</code>.</p>
-<div style="break-before: page; page-break-before: always;"></div><h2 id="constructor"><a class="header" href="#constructor">Constructor</a></h2>
+<p><code>Matrix4x4f</code> <code>Vector4f</code> multiplication.</p>
+<h3 id="matrix4x4fi"><a class="header" href="#matrix4x4fi"><code>Matrix4x4f[i]</code></a></h3>
+<p><code>Matrix4x4f</code> element indexing (read). Valid range is <code>[0, 4)</code>. Returns a <code>Vector4f</code>.</p>
+<h3 id="matrix4x4fi--vector4f"><a class="header" href="#matrix4x4fi--vector4f"><code>Matrix4x4f[i] = Vector4f</code></a></h3>
+<p><code>Matrix4x4f</code> element assignment (write). Sets row <code>i</code> to the given <code>Vector4f</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div><h2 id="constructors-1"><a class="header" href="#constructors-1">Constructors</a></h2>
+<h3 id="quaternionnew"><a class="header" href="#quaternionnew"><code>Quaternion.new()</code></a></h3>
+<p>Creates a zero quaternion.</p>
 <h3 id="quaternionneww-x-y-z"><a class="header" href="#quaternionneww-x-y-z"><code>Quaternion.new(w, x, y, z)</code></a></h3>
+<p>Creates a quaternion from individual components.</p>
+<h3 id="quaternionnewvector3f"><a class="header" href="#quaternionnewvector3f"><code>Quaternion.new(Vector3f)</code></a></h3>
+<p>Creates a quaternion from Euler angles.</p>
 <h2 id="static-methods-1"><a class="header" href="#static-methods-1">Static Methods</a></h2>
 <h3 id="quaternionidentity"><a class="header" href="#quaternionidentity"><code>Quaternion.identity()</code></a></h3>
 <p>Returns the identity quaternion.</p>
@@ -2881,6 +3097,8 @@ sdk.hook(
 <p>Returns the length of <code>self</code>.</p>
 <h3 id="selfconjugate"><a class="header" href="#selfconjugate"><code>self:conjugate()</code></a></h3>
 <p>Returns a <code>Quaternion</code> that is the conjugate of <code>self</code>.</p>
+<h3 id="selfclone-2"><a class="header" href="#selfclone-2"><code>self:clone()</code></a></h3>
+<p>Returns a copy of <code>self</code>.</p>
 <h2 id="meta-methods-2"><a class="header" href="#meta-methods-2">Meta-methods</a></h2>
 <h3 id="quaternion--quaternion"><a class="header" href="#quaternion--quaternion"><code>Quaternion * Quaternion</code></a></h3>
 <p><code>Quaternion</code> multiplication.</p>
@@ -2888,8 +3106,10 @@ sdk.hook(
 <p><code>Quaternion</code> <code>Vector3f</code> multiplication.</p>
 <h3 id="quaternion--vector4f"><a class="header" href="#quaternion--vector4f"><code>Quaternion * Vector4f</code></a></h3>
 <p><code>Quaternion</code> <code>Vector4f</code> multiplication.</p>
-<h3 id="quaternion"><a class="header" href="#quaternion"><code>Quaternion[]</code></a></h3>
-<p><code>Quaternion</code> element indexing. Valid range is <code>[0, 4)</code>.</p>
+<h3 id="quaternioni"><a class="header" href="#quaternioni"><code>Quaternion[i]</code></a></h3>
+<p><code>Quaternion</code> element indexing (read). Valid range is <code>[0, 4)</code>.</p>
+<h3 id="quaternioni--float"><a class="header" href="#quaternioni--float"><code>Quaternion[i] = float</code></a></h3>
+<p><code>Quaternion</code> element assignment (write). Sets component <code>i</code> to the given float.</p>
 <div style="break-before: page; page-break-before: always;"></div><p><code>REComponents</code> are fundamental building blocks for all <code>GameObjects</code>. They can be removed and added at runtime to <code>GameObjects</code>.</p>
 <p>Inherits from <code>REManagedObject</code>.</p>
 <h2 id="methods-13"><a class="header" href="#methods-13">Methods</a></h2>
@@ -2946,6 +3166,9 @@ end
 <p>Checks if the object has a <code>get_Item</code> method and calls it with <code>i</code>.</p>
 <h3 id="selfi--foo"><a class="header" href="#selfi--foo"><code>self[i] = foo</code></a></h3>
 <p>Checks if the object has a <code>set_Item</code> method and calls it with <code>i</code> and <code>foo</code> as the respective parameters.</p>
+<h2 id="meta-methods-3"><a class="header" href="#meta-methods-3">Meta-methods</a></h2>
+<h3 id="remanagedobject--remanagedobject"><a class="header" href="#remanagedobject--remanagedobject"><code>REManagedObject == REManagedObject</code></a></h3>
+<p>Compares two REManagedObjects for equality. Returns <code>true</code> if they point to the same object.</p>
 <h2 id="methods-15"><a class="header" href="#methods-15">Methods</a></h2>
 <h3 id="selfcallmethod_name-args"><a class="header" href="#selfcallmethod_name-args"><code>self:call(method_name, args...)</code></a></h3>
 <p>Return value is dependent on the method's return type. Wrapper over <code>sdk.call_object_func</code>.</p>
@@ -2959,6 +3182,8 @@ end
 <h3 id="selfset_fieldname-value"><a class="header" href="#selfset_fieldname-value"><code>self:set_field(name, value)</code></a></h3>
 <h3 id="selfget_address"><a class="header" href="#selfget_address"><code>self:get_address()</code></a></h3>
 <h3 id="selfget_reference_count"><a class="header" href="#selfget_reference_count"><code>self:get_reference_count()</code></a></h3>
+<h3 id="selfget_object_size"><a class="header" href="#selfget_object_size"><code>self:get_object_size()</code></a></h3>
+<p>Returns the size of the object in bytes.</p>
 <h3 id="selfdeserialize_nativedata-objects"><a class="header" href="#selfdeserialize_nativedata-objects"><code>self:deserialize_native(data, objects)</code></a></h3>
 <p>Experimental API to deserialize <code>data</code> into <code>self</code>.</p>
 <p><code>data</code> is RSZ data, in <code>table</code> format as an array of bytes.</p>
@@ -3052,6 +3277,21 @@ end
 <h3 id="selfis_generic_type_definition"><a class="header" href="#selfis_generic_type_definition"><code>self:is_generic_type_definition()</code></a></h3>
 <h3 id="selfcreate_instance"><a class="header" href="#selfcreate_instance"><code>self:create_instance()</code></a></h3>
 <p>Returns an <code>REManagedObject</code>.</p>
+<h3 id="selfcreate_instance_gc_safe"><a class="header" href="#selfcreate_instance_gc_safe"><code>self:create_instance_gc_safe()</code></a></h3>
+<p>Like <code>create_instance</code> but also registers the object as a global in Lua for GC safety. The object will not be garbage collected by Lua.</p>
+<h3 id="selfget_types_inheriting_from_this"><a class="header" href="#selfget_types_inheriting_from_this"><code>self:get_types_inheriting_from_this()</code></a></h3>
+<p>Returns a list of all <code>RETypeDefinition</code> objects that inherit from this type.</p>
+<h3 id="selfget_fqn_hash"><a class="header" href="#selfget_fqn_hash"><code>self:get_fqn_hash()</code></a></h3>
+<p>Returns the FNV-1a hash of the fully qualified name.</p>
+<h3 id="selfget_crc_hash"><a class="header" href="#selfget_crc_hash"><code>self:get_crc_hash()</code></a></h3>
+<p>Returns the CRC hash of the type.</p>
+<h3 id="selfis_enum"><a class="header" href="#selfis_enum"><code>self:is_enum()</code></a></h3>
+<p>Returns whether the type is an enum.</p>
+<h3 id="selfis_array"><a class="header" href="#selfis_array"><code>self:is_array()</code></a></h3>
+<p>Returns whether the type is an array.</p>
+<h2 id="meta-methods-4"><a class="header" href="#meta-methods-4">Meta-methods</a></h2>
+<h3 id="retypedefinition--retypedefinition"><a class="header" href="#retypedefinition--retypedefinition"><code>RETypeDefinition == RETypeDefinition</code></a></h3>
+<p>Compares two RETypeDefinitions for equality. Returns <code>true</code> if they represent the same type.</p>
 <div style="break-before: page; page-break-before: always;"></div><p><code>RETransform</code> is the basic building block of all GameObjects, they always contain one. </p>
 <p>Inherits from <code>REComponent</code>.</p>
 <h2 id="methods-18"><a class="header" href="#methods-18">Methods</a></h2>
@@ -3066,6 +3306,12 @@ end
 <p>Gets the world position (<code>Vector4f</code>) of the transform.</p>
 <h3 id="selfget_rotation"><a class="header" href="#selfget_rotation"><code>self:get_rotation()</code></a></h3>
 <p>Gets the world rotation (<code>Quaternion</code>) of the transform.</p>
+<h3 id="selfcalculate_tpose_pos_worldjoint-depth"><a class="header" href="#selfcalculate_tpose_pos_worldjoint-depth"><code>self:calculate_tpose_pos_world(joint, depth)</code></a></h3>
+<p>Returns the world-space T-pose position for a joint at a given depth from the root. Returns <code>Vector4f</code>. <code>depth</code> defaults to 1.</p>
+<h3 id="selfapply_joints_tposejoints_table-additional_parents"><a class="header" href="#selfapply_joints_tposejoints_table-additional_parents"><code>self:apply_joints_tpose(joints_table, additional_parents)</code></a></h3>
+<p>Applies T-pose to a list of joints. Takes a Lua table of REJoint objects and an optional parent depth offset.</p>
+<h3 id="selfhook_updatefn"><a class="header" href="#selfhook_updatefn"><code>self:hook_update(fn)</code></a></h3>
+<p>Registers a Lua function to be called every frame for this specific transform. Useful for per-frame transform manipulation without a global update hook.</p>
 <div style="break-before: page; page-break-before: always;"></div><h2 id="methods-19"><a class="header" href="#methods-19">Methods</a></h2>
 <h3 id="selfadd_ref-1"><a class="header" href="#selfadd_ref-1"><code>self:add_ref()</code></a></h3>
 <p>Adds a reference to <code>self</code>. <code>REResource</code> types are not automatically reference counted like <code>REManagedObject</code>.</p>
@@ -3090,7 +3336,7 @@ local holder = res:create_holder(&quot;via.motion.MotionFsm2ResourceHolder&quot;
 <p>Returns the object at <code>index</code> in the array.</p>
 <h3 id="selfget_size-1"><a class="header" href="#selfget_size-1"><code>self:get_size()</code></a></h3>
 <p>Returns the size of the array.</p>
-<h2 id="meta-methods-3"><a class="header" href="#meta-methods-3">Meta-methods</a></h2>
+<h2 id="meta-methods-5"><a class="header" href="#meta-methods-5">Meta-methods</a></h2>
 <h3 id="systemarray"><a class="header" href="#systemarray"><code>SystemArray[]</code></a></h3>
 <p>Wrapper for <code>self:get_element(index)</code></p>
 <div style="break-before: page; page-break-before: always;"></div><p>Container for unknown ValueTypes.</p>

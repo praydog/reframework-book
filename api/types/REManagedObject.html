@@ -174,6 +174,9 @@ end
 <p>Checks if the object has a <code>get_Item</code> method and calls it with <code>i</code>.</p>
 <h3 id="selfi--foo"><a class="header" href="#selfi--foo"><code>self[i] = foo</code></a></h3>
 <p>Checks if the object has a <code>set_Item</code> method and calls it with <code>i</code> and <code>foo</code> as the respective parameters.</p>
+<h2 id="meta-methods"><a class="header" href="#meta-methods">Meta-methods</a></h2>
+<h3 id="remanagedobject--remanagedobject"><a class="header" href="#remanagedobject--remanagedobject"><code>REManagedObject == REManagedObject</code></a></h3>
+<p>Compares two REManagedObjects for equality. Returns <code>true</code> if they point to the same object.</p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="selfcallmethod_name-args"><a class="header" href="#selfcallmethod_name-args"><code>self:call(method_name, args...)</code></a></h3>
 <p>Return value is dependent on the method's return type. Wrapper over <code>sdk.call_object_func</code>.</p>
@@ -187,6 +190,8 @@ end
 <h3 id="selfset_fieldname-value"><a class="header" href="#selfset_fieldname-value"><code>self:set_field(name, value)</code></a></h3>
 <h3 id="selfget_address"><a class="header" href="#selfget_address"><code>self:get_address()</code></a></h3>
 <h3 id="selfget_reference_count"><a class="header" href="#selfget_reference_count"><code>self:get_reference_count()</code></a></h3>
+<h3 id="selfget_object_size"><a class="header" href="#selfget_object_size"><code>self:get_object_size()</code></a></h3>
+<p>Returns the size of the object in bytes.</p>
 <h3 id="selfdeserialize_nativedata-objects"><a class="header" href="#selfdeserialize_nativedata-objects"><code>self:deserialize_native(data, objects)</code></a></h3>
 <p>Experimental API to deserialize <code>data</code> into <code>self</code>.</p>
 <p><code>data</code> is RSZ data, in <code>table</code> format as an array of bytes.</p>

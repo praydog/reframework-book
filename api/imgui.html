@@ -162,6 +162,14 @@ end)
 <h3 id="imguicolumnflags"><a class="header" href="#imguicolumnflags"><code>imgui.ColumnFlags</code></a></h3>
 <h3 id="imguiimguikey"><a class="header" href="#imguiimguikey"><code>imgui.ImGuiKey</code></a></h3>
 <h3 id="imguiimguistylevar"><a class="header" href="#imguiimguistylevar"><code>imgui.ImGuiStyleVar</code></a></h3>
+<h3 id="imguiimguizmooperation"><a class="header" href="#imguiimguizmooperation"><code>imgui.ImGuizmoOperation</code></a></h3>
+<ul>
+<li><code>TRANSLATE</code>, <code>ROTATE</code>, <code>SCALE</code>, <code>SCALEU</code>, <code>UNIVERSAL</code></li>
+</ul>
+<h3 id="imguiimguizmomode"><a class="header" href="#imguiimguizmomode"><code>imgui.ImGuizmoMode</code></a></h3>
+<ul>
+<li><code>WORLD</code>, <code>LOCAL</code></li>
+</ul>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="imguibegin_windowname-open-flags"><a class="header" href="#imguibegin_windowname-open-flags"><code>imgui.begin_window(name, open, flags)</code></a></h3>
 <p>Creates a new window with the title of <code>name</code>.</p>
@@ -255,8 +263,8 @@ end)
 <h3 id="imguicollapsing_headername"><a class="header" href="#imguicollapsing_headername"><code>imgui.collapsing_header(name)</code></a></h3>
 <h3 id="imguiload_fontfilepath-size-ranges"><a class="header" href="#imguiload_fontfilepath-size-ranges"><code>imgui.load_font(filepath, size, [ranges])</code></a></h3>
 <p>Loads a font file from the <code>reframework/fonts</code> subdirectory at the specified <code>size</code> with optional Unicode <code>ranges</code> (an array of start, end pairs ending with 0). Returns a handle for use with <code>imgui.push_font()</code>. If <code>filepath</code> is nil, it will load the default font at the specified size.</p>
-<h3 id="imguipush_fontfont"><a class="header" href="#imguipush_fontfont"><code>imgui.push_font(font)</code></a></h3>
-<p>Sets the font to be used for the next set of ImGui widgets/draw commands until <code>imgui.pop_font</code> is called.</p>
+<h3 id="imguipush_fontfont-size"><a class="header" href="#imguipush_fontfont-size"><code>imgui.push_font(font, size)</code></a></h3>
+<p>Sets the font to be used for the next set of ImGui widgets/draw commands until <code>imgui.pop_font</code> is called. <code>size</code> is optional.</p>
 <h3 id="imguipop_font"><a class="header" href="#imguipop_font"><code>imgui.pop_font()</code></a></h3>
 <p>Unsets the previously pushed font.</p>
 <h3 id="imguiget_default_font_size"><a class="header" href="#imguiget_default_font_size"><code>imgui.get_default_font_size()</code></a></h3>
@@ -298,8 +306,8 @@ re.on_draw_ui(function()
 end)
 </code></pre>
 <h3 id="imguiitem_sizepos-size"><a class="header" href="#imguiitem_sizepos-size"><code>imgui.item_size(pos, size)</code></a></h3>
-<h3 id="imguiitem_addpos-size"><a class="header" href="#imguiitem_addpos-size"><code>imgui.item_add(pos, size)</code></a></h3>
-<p>Adds an item with the specified position and size to the current window.</p>
+<h3 id="imguiitem_addlabel-pos-size"><a class="header" href="#imguiitem_addlabel-pos-size"><code>imgui.item_add(label, pos, size)</code></a></h3>
+<p>Adds an item with the specified label, position, and size to the current window.</p>
 <h3 id="imguidraw_list_path_clear"><a class="header" href="#imguidraw_list_path_clear"><code>imgui.draw_list_path_clear()</code></a></h3>
 <p>Clears the current window's draw list path.</p>
 <h3 id="imguidraw_list_path_line_topos"><a class="header" href="#imguidraw_list_path_line_topos"><code>imgui.draw_list_path_line_to(pos)</code></a></h3>
@@ -473,6 +481,65 @@ end)
 <p>Returns the flags of the specified <code>column</code> in the current table.</p>
 <h3 id="imguitable_set_bg_colortarget-color-column"><a class="header" href="#imguitable_set_bg_colortarget-color-column"><code>imgui.table_set_bg_color(target, color, column)</code></a></h3>
 <p>Sets the background color of the specified <code>target</code> in the current table with the given <code>color</code> and <code>column</code> index.</p>
+<h3 id="imguiget_window_draw_list"><a class="header" href="#imguiget_window_draw_list"><code>imgui.get_window_draw_list()</code></a></h3>
+<p>Returns the current window's <code>ImDrawList</code>.</p>
+<h3 id="imguiget_background_draw_list"><a class="header" href="#imguiget_background_draw_list"><code>imgui.get_background_draw_list()</code></a></h3>
+<p>Returns the background <code>ImDrawList</code> (drawn behind everything).</p>
+<h3 id="imguiget_foreground_draw_list"><a class="header" href="#imguiget_foreground_draw_list"><code>imgui.get_foreground_draw_list()</code></a></h3>
+<p>Returns the foreground <code>ImDrawList</code> (drawn over everything).</p>
+<h3 id="imguiseparator"><a class="header" href="#imguiseparator"><code>imgui.separator()</code></a></h3>
+<p>Draws a horizontal separator line.</p>
+<h3 id="imguiset_clipboardtext"><a class="header" href="#imguiset_clipboardtext"><code>imgui.set_clipboard(text)</code></a></h3>
+<p>Copies <code>text</code> to the system clipboard.</p>
+<h3 id="imguiget_clipboard"><a class="header" href="#imguiget_clipboard"><code>imgui.get_clipboard()</code></a></h3>
+<p>Returns the current clipboard text.</p>
+<h3 id="imguipush_font_sizesize"><a class="header" href="#imguipush_font_sizesize"><code>imgui.push_font_size(size)</code></a></h3>
+<p>Pushes a font size change without changing the font face. Use <code>imgui.pop_font_size()</code> to restore.</p>
+<h3 id="imguipop_font_size"><a class="header" href="#imguipop_font_size"><code>imgui.pop_font_size()</code></a></h3>
+<p>Restores the previous font after <code>push_font_size</code>.</p>
+<h2 id="imdrawlist"><a class="header" href="#imdrawlist">ImDrawList</a></h2>
+<p>Returned from <code>imgui.get_window_draw_list()</code>, <code>imgui.get_background_draw_list()</code>, or <code>imgui.get_foreground_draw_list()</code>.</p>
+<h3 id="shape-drawing"><a class="header" href="#shape-drawing">Shape Drawing</a></h3>
+<ul>
+<li><code>self:add_line(p1, p2, color, thickness)</code> — Draws a line.</li>
+<li><code>self:add_rect(min, max, color, rounding, flags, thickness)</code> — Draws a rectangle outline.</li>
+<li><code>self:add_rect_filled(min, max, color, rounding, flags)</code> — Draws a filled rectangle.</li>
+<li><code>self:add_rect_filled_multi_color(min, max, col_upr_left, col_upr_right, col_bot_right, col_bot_left)</code> — Draws a filled rectangle with different corner colors.</li>
+<li><code>self:add_quad(p1, p2, p3, p4, color, thickness)</code> — Draws a quad outline.</li>
+<li><code>self:add_quad_filled(p1, p2, p3, p4, color)</code> — Draws a filled quad.</li>
+<li><code>self:add_triangle(p1, p2, p3, color, thickness)</code> — Draws a triangle outline.</li>
+<li><code>self:add_triangle_filled(p1, p2, p3, color)</code> — Draws a filled triangle.</li>
+<li><code>self:add_circle(center, radius, color, num_segments, thickness)</code> — Draws a circle outline.</li>
+<li><code>self:add_circle_filled(center, radius, color, num_segments)</code> — Draws a filled circle.</li>
+<li><code>self:add_ngon(center, radius, color, num_segments, thickness)</code> — Draws an N-sided polygon outline.</li>
+<li><code>self:add_ngon_filled(center, radius, color, num_segments)</code> — Draws a filled N-sided polygon.</li>
+<li><code>self:add_ellipse(center, radius, color, rot, num_segments, thickness)</code> — Draws an ellipse outline.</li>
+<li><code>self:add_ellipse_filled(center, radius, color, rot, num_segments)</code> — Draws a filled ellipse.</li>
+<li><code>self:add_text(pos, color, text)</code> — Draws text at the specified position.</li>
+<li><code>self:add_bezier_cubic(p1, p2, p3, p4, color, thickness)</code> — Draws a cubic Bezier curve.</li>
+<li><code>self:add_bezier_quadratic(p1, p2, p3, color, thickness)</code> — Draws a quadratic Bezier curve.</li>
+</ul>
+<h3 id="clip-rect"><a class="header" href="#clip-rect">Clip Rect</a></h3>
+<ul>
+<li><code>self:push_clip_rect(min, max, intersect_with_current)</code> — Pushes a clip rectangle.</li>
+<li><code>self:push_clip_rect_fullscreen()</code> — Pushes a fullscreen clip rectangle.</li>
+<li><code>self:pop_clip_rect()</code> — Pops the last clip rectangle.</li>
+</ul>
+<h3 id="path-drawing"><a class="header" href="#path-drawing">Path Drawing</a></h3>
+<ul>
+<li><code>self:path_clear()</code> — Clears the current path.</li>
+<li><code>self:path_line_to(pos)</code> — Adds a line to the current path.</li>
+<li><code>self:path_line_to_merge_duplicate(pos)</code> — Adds a line, merging if duplicate.</li>
+<li><code>self:path_fill_convex(color)</code> — Fills the current path as convex.</li>
+<li><code>self:path_fill_concave(color)</code> — Fills the current path as concave.</li>
+<li><code>self:path_stroke(color, flags, thickness)</code> — Strokes the current path.</li>
+<li><code>self:path_arc_to(center, radius, a_min, a_max, num_segments)</code> — Adds an arc to the current path.</li>
+<li><code>self:path_arc_to_fast(center, radius, a_min_of_12, a_max_of_12)</code> — Adds a fast arc to the current path.</li>
+<li><code>self:path_elliptical_arc_to(center, radius, a_min, a_max, num_segments)</code> — Adds an elliptical arc.</li>
+<li><code>self:path_bezier_cubic_curve_to(p2, p3, p4, num_segments)</code> — Adds a cubic Bezier curve to the path.</li>
+<li><code>self:path_bezier_quadratic_curve_to(p2, p3, num_segments)</code> — Adds a quadratic Bezier curve to the path.</li>
+<li><code>self:path_rect(min, max, rounding, flags)</code> — Adds a rectangle to the current path.</li>
+</ul>
 
                     </main>
 

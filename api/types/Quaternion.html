@@ -140,8 +140,13 @@
 
                 <div id="content" class="content">
                     <main>
-                        <h2 id="constructor"><a class="header" href="#constructor">Constructor</a></h2>
+                        <h2 id="constructors"><a class="header" href="#constructors">Constructors</a></h2>
+<h3 id="quaternionnew"><a class="header" href="#quaternionnew"><code>Quaternion.new()</code></a></h3>
+<p>Creates a zero quaternion.</p>
 <h3 id="quaternionneww-x-y-z"><a class="header" href="#quaternionneww-x-y-z"><code>Quaternion.new(w, x, y, z)</code></a></h3>
+<p>Creates a quaternion from individual components.</p>
+<h3 id="quaternionnewvector3f"><a class="header" href="#quaternionnewvector3f"><code>Quaternion.new(Vector3f)</code></a></h3>
+<p>Creates a quaternion from Euler angles.</p>
 <h2 id="static-methods"><a class="header" href="#static-methods">Static Methods</a></h2>
 <h3 id="quaternionidentity"><a class="header" href="#quaternionidentity"><code>Quaternion.identity()</code></a></h3>
 <p>Returns the identity quaternion.</p>
@@ -175,6 +180,8 @@
 <p>Returns the length of <code>self</code>.</p>
 <h3 id="selfconjugate"><a class="header" href="#selfconjugate"><code>self:conjugate()</code></a></h3>
 <p>Returns a <code>Quaternion</code> that is the conjugate of <code>self</code>.</p>
+<h3 id="selfclone"><a class="header" href="#selfclone"><code>self:clone()</code></a></h3>
+<p>Returns a copy of <code>self</code>.</p>
 <h2 id="meta-methods"><a class="header" href="#meta-methods">Meta-methods</a></h2>
 <h3 id="quaternion--quaternion"><a class="header" href="#quaternion--quaternion"><code>Quaternion * Quaternion</code></a></h3>
 <p><code>Quaternion</code> multiplication.</p>
@@ -182,8 +189,10 @@
 <p><code>Quaternion</code> <code>Vector3f</code> multiplication.</p>
 <h3 id="quaternion--vector4f"><a class="header" href="#quaternion--vector4f"><code>Quaternion * Vector4f</code></a></h3>
 <p><code>Quaternion</code> <code>Vector4f</code> multiplication.</p>
-<h3 id="quaternion"><a class="header" href="#quaternion"><code>Quaternion[]</code></a></h3>
-<p><code>Quaternion</code> element indexing. Valid range is <code>[0, 4)</code>.</p>
+<h3 id="quaternioni"><a class="header" href="#quaternioni"><code>Quaternion[i]</code></a></h3>
+<p><code>Quaternion</code> element indexing (read). Valid range is <code>[0, 4)</code>.</p>
+<h3 id="quaternioni--float"><a class="header" href="#quaternioni--float"><code>Quaternion[i] = float</code></a></h3>
+<p><code>Quaternion</code> element assignment (write). Sets component <code>i</code> to the given float.</p>
 
                     </main>
 

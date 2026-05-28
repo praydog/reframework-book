@@ -140,7 +140,9 @@
 
                 <div id="content" class="content">
                     <main>
-                        <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
+                        <h3 id="reframeworksave_config"><a class="header" href="#reframeworksave_config"><code>reframework:save_config()</code></a></h3>
+<p>Triggers REFramework to save its configuration.</p>
+<h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="reframeworkis_drawing_ui"><a class="header" href="#reframeworkis_drawing_ui"><code>reframework:is_drawing_ui()</code></a></h3>
 <p>Returns <code>true</code> if the REFramework menu is open.</p>
 <h3 id="reframeworkget_game_name"><a class="header" href="#reframeworkget_game_name"><code>reframework:get_game_name()</code></a></h3>
@@ -148,6 +150,18 @@
 <p>e.g. &quot;dmc5&quot; or &quot;re2&quot;</p>
 <h3 id="reframeworkis_key_downkey"><a class="header" href="#reframeworkis_key_downkey"><code>reframework:is_key_down(key)</code></a></h3>
 <p><code>key</code> is a Windows virtual key code.</p>
+<h3 id="reframeworkget_version_string"><a class="header" href="#reframeworkget_version_string"><code>reframework:get_version_string()</code></a></h3>
+<p>Returns the version as <code>&quot;major.minor.patch&quot;</code> string (e.g., <code>&quot;1.15.0&quot;</code>).</p>
+<h3 id="reframeworkget_version_major"><a class="header" href="#reframeworkget_version_major"><code>reframework:get_version_major()</code></a></h3>
+<p>Returns the major version as int.</p>
+<h3 id="reframeworkget_version_minor"><a class="header" href="#reframeworkget_version_minor"><code>reframework:get_version_minor()</code></a></h3>
+<p>Returns the minor version as int.</p>
+<h3 id="reframeworkget_version_patch"><a class="header" href="#reframeworkget_version_patch"><code>reframework:get_version_patch()</code></a></h3>
+<p>Returns the patch version as int.</p>
+<h3 id="reframeworkget_keyboard_state"><a class="header" href="#reframeworkget_keyboard_state"><code>reframework:get_keyboard_state()</code></a></h3>
+<p>Returns the keyboard state array (256 entries, one per virtual key code). Each entry is non-zero if the key is pressed.</p>
+<h3 id="reframeworkget_first_key_down"><a class="header" href="#reframeworkget_first_key_down"><code>reframework:get_first_key_down()</code></a></h3>
+<p>Returns the first virtual key code (0-255) that is currently down, or <code>nil</code> if no key is pressed. Scans keyboard state in ascending order.</p>
 <h3 id="reframeworkget_commit_count"><a class="header" href="#reframeworkget_commit_count"><code>reframework:get_commit_count()</code></a></h3>
 <p>Returns the total number of commits on the current branch of the REFramework build.</p>
 <h3 id="reframeworkget_branch"><a class="header" href="#reframeworkget_branch"><code>reframework:get_branch()</code></a></h3>

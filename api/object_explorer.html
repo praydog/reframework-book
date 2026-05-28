@@ -140,11 +140,11 @@
 
                 <div id="content" class="content">
                     <main>
-                        <p>Gives access to some of the Object Explorer's UI display. Must be called within <code>re.on_draw_ui</code>.</p>
+                        <p>Gives access to some of the Object Explorer's UI display. Can be called from any Lua context.</p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="object_explorerhandle_addressaddr"><a class="header" href="#object_explorerhandle_addressaddr"><code>object_explorer:handle_address(addr)</code></a></h3>
-<p>Same as typing in the address in the Object Explorer. </p>
-<p><code>addr</code> must point to an REManagedObject for the display to work. </p>
+<p>Same as typing in the address in the Object Explorer.</p>
+<p><code>addr</code> can be a <code>uintptr_t</code>, <code>REManagedObject*</code>, or <code>void*</code>. Raw numeric addresses work.</p>
 <p>Verification is not necessary, Object Explorer automatically handles it.</p>
 
                     </main>

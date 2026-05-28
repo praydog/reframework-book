@@ -146,6 +146,20 @@
 <source src="https://user-images.githubusercontent.com/2909949/178182705-7f4e31bb-9be4-4a9f-8a9e-951a9668da32.mp4" type="video/mp4">
 </video>
 <hr />
+<h2 id="enums"><a class="header" href="#enums">Enums</a></h2>
+<h3 id="imnodesimnodespinshape"><a class="header" href="#imnodesimnodespinshape"><code>imnodes.ImNodesPinShape</code></a></h3>
+<ul>
+<li><code>DEFAULT</code>, <code>RADIUS</code>, <code>NONE</code></li>
+</ul>
+<h3 id="imnodesimnodesminimaplocation"><a class="header" href="#imnodesimnodesminimaplocation"><code>imnodes.ImNodesMiniMapLocation</code></a></h3>
+<ul>
+<li><code>NONE</code>, <code>BOTTOM_LEFT</code>, <code>BOTTOM_RIGHT</code>, <code>TOP_LEFT</code>, <code>TOP_RIGHT</code></li>
+</ul>
+<h3 id="imnodesimnodescol"><a class="header" href="#imnodesimnodescol"><code>imnodes.ImNodesCol</code></a></h3>
+<p>Style color identifiers (GRAPHCOLORCOUNT total).</p>
+<h3 id="imnodesimnodesstylevar"><a class="header" href="#imnodesimnodesstylevar"><code>imnodes.ImNodesStyleVar</code></a></h3>
+<p>Style variable identifiers (STYLEVARCOUNT total).</p>
+<hr />
 <h3 id="imnodesis_editor_hovered"><a class="header" href="#imnodesis_editor_hovered"><code>imnodes.is_editor_hovered</code></a></h3>
 <h3 id="imnodesis_node_hovered"><a class="header" href="#imnodesis_node_hovered"><code>imnodes.is_node_hovered</code></a></h3>
 <h3 id="imnodesis_link_hovered"><a class="header" href="#imnodesis_link_hovered"><code>imnodes.is_link_hovered</code></a></h3>
@@ -156,14 +170,18 @@
 <h3 id="imnodesend_node"><a class="header" href="#imnodesend_node"><code>imnodes.end_node</code></a></h3>
 <h3 id="imnodesbegin_node_titlebar"><a class="header" href="#imnodesbegin_node_titlebar"><code>imnodes.begin_node_titlebar</code></a></h3>
 <h3 id="imnodesend_node_titlebar"><a class="header" href="#imnodesend_node_titlebar"><code>imnodes.end_node_titlebar</code></a></h3>
-<h3 id="imnodesbegin_input_attribute"><a class="header" href="#imnodesbegin_input_attribute"><code>imnodes.begin_input_attribute</code></a></h3>
+<h3 id="imnodesbegin_input_attributeattr-shape"><a class="header" href="#imnodesbegin_input_attributeattr-shape"><code>imnodes.begin_input_attribute(attr, shape)</code></a></h3>
+<p><code>shape</code> is optional, defaults to <code>DEFAULT</code>. Use <code>imnodes.ImNodesPinShape</code> enum.</p>
 <h3 id="imnodesend_input_attribute"><a class="header" href="#imnodesend_input_attribute"><code>imnodes.end_input_attribute</code></a></h3>
-<h3 id="imnodesbegin_output_attribute"><a class="header" href="#imnodesbegin_output_attribute"><code>imnodes.begin_output_attribute</code></a></h3>
+<h3 id="imnodesbegin_output_attributeattr-shape"><a class="header" href="#imnodesbegin_output_attributeattr-shape"><code>imnodes.begin_output_attribute(attr, shape)</code></a></h3>
+<p><code>shape</code> is optional, defaults to <code>DEFAULT</code>. Use <code>imnodes.ImNodesPinShape</code> enum.</p>
 <h3 id="imnodesend_output_attribute"><a class="header" href="#imnodesend_output_attribute"><code>imnodes.end_output_attribute</code></a></h3>
 <h3 id="imnodesbegin_static_attribute"><a class="header" href="#imnodesbegin_static_attribute"><code>imnodes.begin_static_attribute</code></a></h3>
 <h3 id="imnodesend_static_attribute"><a class="header" href="#imnodesend_static_attribute"><code>imnodes.end_static_attribute</code></a></h3>
-<h3 id="imnodesminimap"><a class="header" href="#imnodesminimap"><code>imnodes.minimap</code></a></h3>
-<h3 id="imnodeslink"><a class="header" href="#imnodeslink"><code>imnodes.link</code></a></h3>
+<h3 id="imnodesminimapsize_fraction-location"><a class="header" href="#imnodesminimapsize_fraction-location"><code>imnodes.minimap(size_fraction, location)</code></a></h3>
+<p><code>size_fraction</code> is the size of the minimap as a fraction of the editor. <code>location</code> is optional, use <code>imnodes.ImNodesMiniMapLocation</code> enum.</p>
+<h3 id="imnodeslinkid-start_attr_id-end_attr_id"><a class="header" href="#imnodeslinkid-start_attr_id-end_attr_id"><code>imnodes.link(id, start_attr_id, end_attr_id)</code></a></h3>
+<p>Creates a link between two attributes with the specified <code>id</code>.</p>
 <h3 id="imnodesget_node_dimensions"><a class="header" href="#imnodesget_node_dimensions"><code>imnodes.get_node_dimensions</code></a></h3>
 <h3 id="imnodespush_color_style"><a class="header" href="#imnodespush_color_style"><code>imnodes.push_color_style</code></a></h3>
 <h3 id="imnodespop_color_style"><a class="header" href="#imnodespop_color_style"><code>imnodes.pop_color_style</code></a></h3>
@@ -188,7 +206,8 @@
 <h3 id="imnodesis_attribute_active"><a class="header" href="#imnodesis_attribute_active"><code>imnodes.is_attribute_active</code></a></h3>
 <h3 id="imnodessnap_node_to_grid"><a class="header" href="#imnodessnap_node_to_grid"><code>imnodes.snap_node_to_grid</code></a></h3>
 <h3 id="imnodeseditor_move_to_node"><a class="header" href="#imnodeseditor_move_to_node"><code>imnodes.editor_move_to_node</code></a></h3>
-<h3 id="imnodeseditor_reset_panning"><a class="header" href="#imnodeseditor_reset_panning"><code>imnodes.editor_reset_panning</code></a></h3>
+<h3 id="imnodeseditor_reset_panningx-y"><a class="header" href="#imnodeseditor_reset_panningx-y"><code>imnodes.editor_reset_panning(x, y)</code></a></h3>
+<p>Resets the editor panning to the specified <code>x</code> and <code>y</code> coordinates.</p>
 <h3 id="imnodeseditor_get_panning"><a class="header" href="#imnodeseditor_get_panning"><code>imnodes.editor_get_panning</code></a></h3>
 <h3 id="imnodesis_link_started"><a class="header" href="#imnodesis_link_started"><code>imnodes.is_link_started</code></a></h3>
 <h3 id="imnodesis_link_dropped"><a class="header" href="#imnodesis_link_dropped"><code>imnodes.is_link_dropped</code></a></h3>

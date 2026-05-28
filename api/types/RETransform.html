@@ -154,6 +154,12 @@
 <p>Gets the world position (<code>Vector4f</code>) of the transform.</p>
 <h3 id="selfget_rotation"><a class="header" href="#selfget_rotation"><code>self:get_rotation()</code></a></h3>
 <p>Gets the world rotation (<code>Quaternion</code>) of the transform.</p>
+<h3 id="selfcalculate_tpose_pos_worldjoint-depth"><a class="header" href="#selfcalculate_tpose_pos_worldjoint-depth"><code>self:calculate_tpose_pos_world(joint, depth)</code></a></h3>
+<p>Returns the world-space T-pose position for a joint at a given depth from the root. Returns <code>Vector4f</code>. <code>depth</code> defaults to 1.</p>
+<h3 id="selfapply_joints_tposejoints_table-additional_parents"><a class="header" href="#selfapply_joints_tposejoints_table-additional_parents"><code>self:apply_joints_tpose(joints_table, additional_parents)</code></a></h3>
+<p>Applies T-pose to a list of joints. Takes a Lua table of REJoint objects and an optional parent depth offset.</p>
+<h3 id="selfhook_updatefn"><a class="header" href="#selfhook_updatefn"><code>self:hook_update(fn)</code></a></h3>
+<p>Registers a Lua function to be called every frame for this specific transform. Useful for per-frame transform manipulation without a global update hook.</p>
 
                     </main>
 

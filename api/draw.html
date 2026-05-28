@@ -144,20 +144,26 @@
 <p>If you need more rendering functionality, check out the REFramework plugin <a href="https://github.com/cursey/reframework-d2d">reframework-d2d</a></p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="drawworld_to_screenworld_pos"><a class="header" href="#drawworld_to_screenworld_pos"><code>draw.world_to_screen(world_pos)</code></a></h3>
-<p>Returns an optional <code>Vector2f</code> corresponding to the 2D screen position. Returns <code>nil</code> if <code>world_pos</code> is not visible.</p>
+<p>Returns an optional <code>Vector2f</code> corresponding to the 2D screen position. Returns <code>nil</code> if <code>world_pos</code> is not visible.
+<code>world_pos</code> accepts <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.</p>
 <h3 id="drawworld_texttext-3d_pos-color"><a class="header" href="#drawworld_texttext-3d_pos-color"><code>draw.world_text(text, 3d_pos, color)</code></a></h3>
+<p><code>color</code> is optional, defaults to <code>0xFFFFFFFF</code> (white).</p>
 <h3 id="drawtexttext-x-y-color"><a class="header" href="#drawtexttext-x-y-color"><code>draw.text(text, x, y, color)</code></a></h3>
 <h3 id="drawfilled_rectx-y-w-h-color"><a class="header" href="#drawfilled_rectx-y-w-h-color"><code>draw.filled_rect(x, y, w, h, color)</code></a></h3>
 <h3 id="drawoutline_rectx-y-w-h-color"><a class="header" href="#drawoutline_rectx-y-w-h-color"><code>draw.outline_rect(x, y, w, h, color)</code></a></h3>
 <h3 id="drawlinex1-y1-x2-y2-color"><a class="header" href="#drawlinex1-y1-x2-y2-color"><code>draw.line(x1, y1, x2, y2, color)</code></a></h3>
 <h3 id="drawoutline_circlex-y-radius-color-num_segments"><a class="header" href="#drawoutline_circlex-y-radius-color-num_segments"><code>draw.outline_circle(x, y, radius, color, num_segments)</code></a></h3>
+<p><code>num_segments</code> is optional, defaults to 32.</p>
 <h3 id="drawfilled_circlex-y-radius-color-num_segments"><a class="header" href="#drawfilled_circlex-y-radius-color-num_segments"><code>draw.filled_circle(x, y, radius, color, num_segments)</code></a></h3>
+<p><code>num_segments</code> is optional, defaults to 32.</p>
 <h3 id="drawoutline_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><a class="header" href="#drawoutline_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><code>draw.outline_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)</code></a></h3>
 <h3 id="drawfilled_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><a class="header" href="#drawfilled_quadx1-y1-x2-y2-x3-y3-x4-y4-color"><code>draw.filled_quad(x1, y1, x2, y2, x3, y3, x4, y4, color)</code></a></h3>
 <h3 id="drawsphereworld_pos-radius-color-outline"><a class="header" href="#drawsphereworld_pos-radius-color-outline"><code>draw.sphere(world_pos, radius, color, outline)</code></a></h3>
-<p>Draws a 3D sphere with a 2D approximation in world space.</p>
+<p><code>world_pos</code> accepts <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.
+Draws a 3D sphere with a 2D approximation in world space.</p>
 <h3 id="drawcapsuleworld_start_pos-world_end_pos-radius-color-outline"><a class="header" href="#drawcapsuleworld_start_pos-world_end_pos-radius-color-outline"><code>draw.capsule(world_start_pos, world_end_pos, radius, color, outline)</code></a></h3>
-<p>Draws a 3D capsule with a 2D approximation in world space.</p>
+<p><code>world_start_pos</code> and <code>world_end_pos</code> accept <code>Vector2f</code>, <code>Vector3f</code>, or <code>Vector4f</code>.
+Draws a 3D capsule with a 2D approximation in world space.</p>
 <h3 id="drawgizmounique_id-matrix-operation-mode"><a class="header" href="#drawgizmounique_id-matrix-operation-mode"><code>draw.gizmo(unique_id, matrix, operation, mode)</code></a></h3>
 <ul>
 <li><code>unique_id</code>, an int64 that must be unique for every gizmo. Usually an address of an object will work. The same ID will control multiple gizmos with the same ID.</li>

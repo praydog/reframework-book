@@ -165,6 +165,9 @@
 <p>Returns an <a href="types/REManagedObject.html">REManagedObject</a>.</p>
 <p>Equivalent to calling <code>sdk.find_type_definition(typename):create_instance()</code></p>
 <p><code>simplify</code> - defaults to <code>false</code>. Set this to <code>true</code> if this function is returning <code>nil</code>.</p>
+<h3 id="sdkcreate_instance_globaltypename-simplify"><a class="header" href="#sdkcreate_instance_globaltypename-simplify"><code>sdk.create_instance_global(typename, simplify)</code></a></h3>
+<p>Returns an <a href="types/REManagedObject.html">REManagedObject</a>, marked as a global object to prevent Lua GC from releasing it.</p>
+<p>Identical to <code>sdk.create_instance</code> but the returned object will not be garbage collected by Lua.</p>
 <h3 id="sdkcreate_managed_stringstr"><a class="header" href="#sdkcreate_managed_stringstr"><code>sdk.create_managed_string(str)</code></a></h3>
 <p>Creates and returns a new <code>System.String</code> from <code>str</code>.</p>
 <h3 id="sdkcreate_managed_arraytype-length"><a class="header" href="#sdkcreate_managed_arraytype-length"><code>sdk.create_managed_array(type, length)</code></a></h3>
@@ -212,6 +215,8 @@
 <p>If the typename does not correctly correspond to the resource file or is not a resource type, <code>nil</code> will be returned.</p>
 <h3 id="sdkcreate_userdatatypename-userdata_path"><a class="header" href="#sdkcreate_userdatatypename-userdata_path"><code>sdk.create_userdata(typename, userdata_path)</code></a></h3>
 <p>Returns an <a href="types/REManagedObject.html">REManagedObject</a> which is a <code>via.UserData</code>. <code>typename</code> can be <code>&quot;via.UserData&quot;</code> unless you know the full typename.</p>
+<h3 id="sdkcreate_userdata_globaltype_name-name"><a class="header" href="#sdkcreate_userdata_globaltype_name-name"><code>sdk.create_userdata_global(type_name, name)</code></a></h3>
+<p>Returns an <a href="types/REManagedObject.html">REManagedObject</a> which is a <code>via.UserData</code>, marked as a global object to prevent Lua GC from releasing it. <code>typename</code> can be <code>&quot;via.UserData&quot;</code> unless you know the full typename.</p>
 <h3 id="sdkdeserializedata"><a class="header" href="#sdkdeserializedata"><code>sdk.deserialize(data)</code></a></h3>
 <p>Returns a list of <a href="types/REManagedObject.html">REManagedObject</a> generated from <code>data</code>. </p>
 <p><code>data</code> is the raw RSZ data contained for example in a <code>.scn</code> file, starting at the <code>RSZ</code> magic in the header.</p>
@@ -357,12 +362,15 @@ sdk.hook(sdk.find_type_definition(&quot;via.Scene&quot;):get_method(&quot;get_Ti
 <p><code>t</code> can be a:</p>
 <ul>
 <li><a href="types/RETypeDefinition.html">RETypeDefinition</a></li>
-<li>string</li>
+<li>string
+If <code>obj</code> is already a ValueType, it is returned unchanged.</li>
 </ul>
 <h3 id="sdkfloat_to_ptrnumber"><a class="header" href="#sdkfloat_to_ptrnumber"><code>sdk.float_to_ptr(number)</code></a></h3>
 <p>Converts <code>number</code> to a <code>void*</code>.</p>
 <h3 id="sdkcopy_to_clipboardtext"><a class="header" href="#sdkcopy_to_clipboardtext"><code>sdk.copy_to_clipboard(text)</code></a></h3>
-<p>Copies <code>text</code> to the clipboard.</p>
+<p>Copies <code>text</code> to the clipboard. Returns <code>true</code> on success, <code>false</code> if clipboard operations fail.</p>
+<h3 id="sdkto_resourceptr"><a class="header" href="#sdkto_resourceptr"><code>sdk.to_resource(ptr)</code></a></h3>
+<p>Casts a <code>void*</code> to an <a href="types/REResource.html">REResource</a>.</p>
 <h2 id="enums"><a class="header" href="#enums">Enums</a></h2>
 <h3 id="sdkprehookresult"><a class="header" href="#sdkprehookresult"><code>sdk.PreHookResult</code></a></h3>
 <ul>

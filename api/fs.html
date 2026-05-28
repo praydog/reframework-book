@@ -140,12 +140,69 @@
 
                 <div id="content" class="content">
                     <main>
-                        <p>This is the filesystem API. <del>REFramework purposefully restricts scripts from the usual Lua <code>io</code> API so that scripts do not have unrestricted access to a users system.</del> Instead, this API focuses specifically on the <code>reframework/data</code> subdirectory.</p>
-<p>In newer builds of REFramework, the <code>io</code> API is fully supported, but it can only access the <code>reframework/data</code> directory and the stdout/in/err streams. <code>io.popen</code> is also removed.</p>
-<p>The <code>io</code> APIs have access to the <code>natives</code> directory via the <code>$natives</code> token passed at the start of the filepath string for any of the functions.</p>
+                        <p>This is the filesystem API. REFramework restricts scripts from unrestricted access to a user's system. All file APIs focus on safe subdirectories.</p>
+<p>In newer builds of REFramework, the <code>io</code> API is supported with safety wrapping. <code>io.popen</code> is explicitly disabled (returns <code>nil</code>).</p>
+<h2 id="path-safety-rules"><a class="header" href="#path-safety-rules">Path Safety Rules</a></h2>
+<p>All file APIs (<code>fs.read</code>, <code>fs.write</code>, <code>fs.glob</code>, <code>io.open</code>, <code>io.lines</code>, <code>io.input</code>, <code>io.output</code>, <code>require</code>, <code>package.loadlib</code>) enforce the following rules:</p>
+<ul>
+<li>All paths are <strong>relative</strong>; absolute paths are rejected.</li>
+<li>Parent directory traversal (<code>..</code>) is rejected.</li>
+<li>Writing <code>.dll</code> or <code>.exe</code> files is blocked.</li>
+<li>By default, paths resolve under <code>reframework/data/</code>.</li>
+</ul>
+<h3 id="path-tokens"><a class="header" href="#path-tokens">Path Tokens</a></h3>
+<p>Use these prefixes to select the base directory:</p>
+<table><thead><tr><th>Token</th><th>Resolves to</th></tr></thead><tbody>
+<tr><td>(none)</td><td><code>reframework/data/</code> in the persistent directory</td></tr>
+<tr><td><code>$natives/</code></td><td><code>natives/</code> directory relative to the REFramework DLL</td></tr>
+<tr><td><code>$autorun/</code></td><td><code>reframework/autorun/</code> in the persistent directory</td></tr>
+</tbody></table>
+<h2 id="io-library-safety-wrapping"><a class="header" href="#io-library-safety-wrapping">io Library Safety Wrapping</a></h2>
+<p>The standard Lua <code>io</code> library is available but wrapped with path safety:</p>
+<ul>
+<li><code>io.open</code>, <code>io.lines</code>, <code>io.input</code>, <code>io.output</code> — All wrapped with the same path safety rules as <code>fs</code> functions. <code>nil</code> as filepath passes through to stdin/stdout/stderr.</li>
+<li><code>io.popen</code> — Explicitly disabled (returns <code>nil</code>).</li>
+<li><code>io.type</code>, <code>io.flush</code>, <code>io.close</code> — Left as standard Lua.</li>
+</ul>
+<h2 id="require-and-packageloadlib"><a class="header" href="#require-and-packageloadlib">require and package.loadlib</a></h2>
+<ul>
+<li><code>require</code> is wrapped with the same path safety rules. <code>package.path</code>, <code>package.cpath</code>, and <code>package.searchers</code> are reset to pristine values before each <code>require</code> call.</li>
+<li><code>package.loadlib</code> is restricted to safe paths and only allows <code>.dll</code> extensions.</li>
+</ul>
+<h2 id="lua-standard-libraries"><a class="header" href="#lua-standard-libraries">Lua Standard Libraries</a></h2>
+<p>The following Lua standard libraries are available:</p>
+<table><thead><tr><th>Library</th><th>Status</th></tr></thead><tbody>
+<tr><td><code>base</code></td><td>Available</td></tr>
+<tr><td><code>package</code></td><td>Available</td></tr>
+<tr><td><code>string</code></td><td>Available</td></tr>
+<tr><td><code>math</code></td><td>Available</td></tr>
+<tr><td><code>table</code></td><td>Available</td></tr>
+<tr><td><code>bit32</code></td><td>Available</td></tr>
+<tr><td><code>utf8</code></td><td>Available</td></tr>
+<tr><td><code>os</code></td><td>Partially disabled</td></tr>
+<tr><td><code>coroutine</code></td><td>Available</td></tr>
+<tr><td><code>debug</code></td><td>Partially disabled</td></tr>
+<tr><td><code>io</code></td><td>Safety-wrapped</td></tr>
+</tbody></table>
+<h3 id="disabled-os-functions"><a class="header" href="#disabled-os-functions">Disabled <code>os</code> functions</a></h3>
+<p>The following <code>os</code> functions are set to <code>nil</code>:</p>
+<ul>
+<li><code>os.remove</code></li>
+<li><code>os.rename</code></li>
+<li><code>os.execute</code></li>
+<li><code>os.exit</code></li>
+<li><code>os.setlocale</code></li>
+<li><code>os.getenv</code></li>
+</ul>
+<h3 id="disabled-debug-functions"><a class="header" href="#disabled-debug-functions">Disabled <code>debug</code> functions</a></h3>
+<p>The following <code>debug</code> functions are set to <code>nil</code>:</p>
+<ul>
+<li><code>debug.getregistry</code></li>
+</ul>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
-<h3 id="fsglobfilter"><a class="header" href="#fsglobfilter"><code>fs.glob(filter)</code></a></h3>
+<h3 id="fsglobfilter-modifier"><a class="header" href="#fsglobfilter-modifier"><code>fs.glob(filter, modifier)</code></a></h3>
 <p>Returns a table of file paths that match the <code>filter</code>. <code>filter</code> should be a regex string for the files you wish to match.</p>
+<p><code>modifier</code> is optional. Supports <code>$natives</code> and <code>$autorun</code> to select the base directory.</p>
 <h4 id="example"><a class="header" href="#example">Example</a></h4>
 <pre><code class="language-lua">-- Get my mods JSON files.
 local json_files = fs.glob([[my-cool-mod\\.*json]])

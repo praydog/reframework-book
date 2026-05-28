@@ -142,8 +142,12 @@
                     <main>
                         <h2 id="constructors"><a class="header" href="#constructors">Constructors</a></h2>
 <h3 id="matrix4x4fnew"><a class="header" href="#matrix4x4fnew"><code>Matrix4x4f.new()</code></a></h3>
-<h3 id="matrix4x4fnewx1-y1-z1-w1-x2-y2-z2-w2-x3-y3-z3-w3-x4-y4-z4-w4"><a class="header" href="#matrix4x4fnewx1-y1-z1-w1-x2-y2-z2-w2-x3-y3-z3-w3-x4-y4-z4-w4"><code>Matrix4x4f.new(x1, y1, z1, w1, x2, y2, z2, w2 x3, y3, z3, w3, x4, y4, z4, w4)</code></a></h3>
-<h3 id="static-methods"><a class="header" href="#static-methods">Static methods</a></h3>
+<p>Creates a zero matrix.</p>
+<h3 id="matrix4x4fnewcol1-col2-col3-col4"><a class="header" href="#matrix4x4fnewcol1-col2-col3-col4"><code>Matrix4x4f.new(col1, col2, col3, col4)</code></a></h3>
+<p>Creates a matrix from 4 <code>Vector4f</code> columns.</p>
+<h3 id="matrix4x4fnewx1-y1-z1-w1-x2-y2-z2-w2-x3-y3-z3-w3-x4-y4-z4-w4"><a class="header" href="#matrix4x4fnewx1-y1-z1-w1-x2-y2-z2-w2-x3-y3-z3-w3-x4-y4-z4-w4"><code>Matrix4x4f.new(x1, y1, z1, w1, x2, y2, z2, w2, x3, y3, z3, w3, x4, y4, z4, w4)</code></a></h3>
+<p>Creates a matrix from 16 individual float components.</p>
+<h2 id="static-methods"><a class="header" href="#static-methods">Static methods</a></h2>
 <h3 id="matrix4x4fidentity"><a class="header" href="#matrix4x4fidentity"><code>Matrix4x4f.identity()</code></a></h3>
 <p>Returns the identity matrix.</p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
@@ -157,14 +161,17 @@
 <p>Returns the linear interpolation between <code>self</code> and <code>other</code> with the given <code>t</code>.</p>
 <h3 id="selfmatrix_rotation"><a class="header" href="#selfmatrix_rotation"><code>self:matrix_rotation()</code></a></h3>
 <p>Extracts the rotation matrix from <code>self</code>.</p>
+<h3 id="selfclone"><a class="header" href="#selfclone"><code>self:clone()</code></a></h3>
+<p>Returns a copy of <code>self</code>.</p>
 <h2 id="meta-methods"><a class="header" href="#meta-methods">Meta-methods</a></h2>
 <h3 id="matrix4x4f--matrix4x4f"><a class="header" href="#matrix4x4f--matrix4x4f"><code>Matrix4x4f * Matrix4x4f</code></a></h3>
 <p><code>Matrix4x4f</code> multiplication.</p>
 <h3 id="matrix4x4f--vector4f"><a class="header" href="#matrix4x4f--vector4f"><code>Matrix4x4f * Vector4f</code></a></h3>
-<p><code>Matrix4x4f</code> <code>Vector4f</code> multiplication</p>
-<h3 id="matrix4x4f"><a class="header" href="#matrix4x4f"><code>Matrix4x4f[]</code></a></h3>
-<p><code>Matrix4x4f</code> element indexing. Valid range is <code>[0, 3)</code>.</p>
-<p>Returns a <code>Vector4f</code>.</p>
+<p><code>Matrix4x4f</code> <code>Vector4f</code> multiplication.</p>
+<h3 id="matrix4x4fi"><a class="header" href="#matrix4x4fi"><code>Matrix4x4f[i]</code></a></h3>
+<p><code>Matrix4x4f</code> element indexing (read). Valid range is <code>[0, 4)</code>. Returns a <code>Vector4f</code>.</p>
+<h3 id="matrix4x4fi--vector4f"><a class="header" href="#matrix4x4fi--vector4f"><code>Matrix4x4f[i] = Vector4f</code></a></h3>
+<p><code>Matrix4x4f</code> element assignment (write). Sets row <code>i</code> to the given <code>Vector4f</code>.</p>
 
                     </main>
 
