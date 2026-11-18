@@ -18,7 +18,7 @@ Returns the ephemeral hook storage meant to be used within [sdk.hook](sdk.md#sdk
 
 This is preferred over storing variables you need in a global variable in the `pre` hook when you need the data in the `post` hook.
 
-The hook storage is popped/destroyed at the end of the `post` hook. Safe to be used within a recursive context.
+The hook storage is popped/destroyed at the end of the `post` hook. Safe to be used within a recursive context. The table is then cleared and reused for later hooks, so don't keep a reference to it past the `post` hook; copy the values you need.
 
 This API is preferred because there are no longer any guarantees that the entire hook will be locked during pre/post hooks, due to deadlocking issues seen.
 

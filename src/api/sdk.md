@@ -207,6 +207,20 @@ local function post_function(retval)
 end
 ```
 
+#### Methods that return a struct
+
+Methods that return a value type other than a primitive or an enum (`via.vec3`, `via.Quaternion`, `via.mat4`, `via.Size`, and so on) receive the buffer for that return value as their first native argument. `args` follows the native order for them, so everything moves up one slot:
+
+* `args[1]` = the return buffer
+* `args[2]` = thread_context
+* `args[3]` = "this" (instance methods), then the parameters; for a static method the parameters start at `args[3]`
+
+Struct parameters (larger than 8 bytes) arrive as pointers to the value; read them with e.g. `sdk.to_valuetype(args[3], "via.vec3")`. In the post function, `retval` is the return buffer.
+
+#### Lifetime of `args`
+
+The `args` table is only valid inside the pre function. When the pre function returns, the table is cleared and reused for later hooks, so a reference kept after that (in a global, an upvalue or [thread.get_hook_storage()](thread.md#threadget_hook_storage)) will be empty or hold another call's values. Copy the values you need instead of keeping the table. The hook storage table itself is reused the same way once the post function returns.
+
 Example hook:
 ```lua
 local function on_pre_get_timescale(args)
