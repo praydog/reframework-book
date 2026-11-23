@@ -39,7 +39,7 @@ The `args` span contains the raw call arguments as `ulong` values:
 
 | Index | Contents |
 |-------|----------|
-| `args[0]` | Thread context pointer (rarely needed — used for internal runtime calls) |
+| `args[0]` | Thread context pointer (rarely needed — used for internal runtime calls). The return buffer for methods that return a struct, see below |
 | `args[1]` | `this` pointer for **instance methods** |
 | `args[2]`, `args[3]`, ... | Method parameters, in declaration order |
 
@@ -47,9 +47,11 @@ For **static methods** there is no `this` pointer — parameters start at `args[
 
 | Index | Contents |
 |-------|----------|
-| `args[0]` | Thread context |
+| `args[0]` | Thread context (the return buffer for methods that return a struct, see below) |
 | `args[1]` | First parameter |
 | `args[2]` | Second parameter, etc. |
+
+**Methods that return a struct.** A method that returns a value type other than a primitive or an enum (`via.vec3`, `via.Quaternion`, `via.mat4`, `System.DateTime`, ...) receives the buffer for its return value as the first native argument. `args` follows the native order, so everything moves up one slot: `args[0]` is the return buffer, `args[1]` the thread context, `args[2]` `this` (instance methods), then the parameters; for a static method the parameters start at `args[2]`. In the post-hook, `retval` is the address of that buffer, not the value.
 
 ### Converting arguments
 
@@ -66,7 +68,7 @@ static PreHookResult OnWriteSave(Span<ulong> args) {
 }
 ```
 
-Value-type parameters (`int`, `float`, `bool`, enums) are stored directly in the `ulong` — cast them to the appropriate type.
+Integer, `bool` and enum parameters are stored directly in the `ulong`: cast them. `float` and `double` parameters are stored as their bits: use `BitConverter.Int32BitsToSingle((int)args[n])` or `BitConverter.Int64BitsToDouble((long)args[n])`. Structs larger than 8 bytes arrive as a pointer to the value.
 
 ### Return value
 
@@ -109,7 +111,9 @@ The meaning of `retval` depends on the method's return type:
 | Return type | What `retval` contains |
 |-------------|----------------------|
 | Reference type (object, string, array) | Object address — convert with `ManagedObject.ToManagedObject(retval)` |
-| Value type (`int`, `float`, `bool`, enum) | The raw value — cast directly |
+| Integer, `bool`, enum | The raw value — cast directly |
+| `float`, `double` | The value's bits — `BitConverter.Int32BitsToSingle((int)retval)` or `BitConverter.Int64BitsToDouble((long)retval)` |
+| Struct (a value type other than a primitive or an enum) | Address of the return buffer, see [Argument layout](#argument-layout) |
 | `void` | Undefined — do not read |
 
 Reading a reference-type return:

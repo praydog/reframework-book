@@ -122,7 +122,9 @@ The object is destroyed when the count reaches 0, with the same two-frame delay 
 
 ### Automatic reference counting
 
-When a new Lua reference is created to an [REManagedObject](REManagedObject.md), REFramework automatically increments its reference count internally with `self:add_ref()`. This will keep the object alive until you are no longer referencing the object in Lua.
+When a new Lua reference is created to an [REManagedObject](REManagedObject.md) whose reference count is above 0, REFramework automatically increments its reference count internally with `self:add_ref()`. This will keep the object alive until you are no longer referencing the object in Lua.
+
+An object with a count of 0 or less is one the engine just created and still treats as local to the current thread. Lua gets it without a reference, so the variable does not keep it alive: the engine frees it at its next cleanup of local objects, normally by the next frame. Use it right away, or call `self:add_ref()` on it to keep it.
 
 When Lua is no longer referencing the object anywhere, REFramework releases that reference for you. This does not happen inside Lua's garbage collection: the reference is released a few frames after Lua has collected the object's userdata. The userdata has no `__gc` metamethod (`getmetatable(obj).__gc` is `nil`).
 

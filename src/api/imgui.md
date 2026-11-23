@@ -259,8 +259,10 @@ The `label` of `tree_node_ptr_id` and `tree_node_str_id` is drawn as it is. `%` 
 
 ### `imgui.collapsing_header(name)`
 
-### `imgui.load_font(filepath, size, [ranges])`
-Loads a font file from the `reframework/fonts` subdirectory at the specified `size` with optional Unicode `ranges` (an array of start, end pairs ending with 0). Returns a handle for use with `imgui.push_font()`. If `filepath` is nil, it will load the default font at the specified size.
+### `imgui.load_font(filepath, size)`
+Loads a font file from the `reframework/fonts` subdirectory at the specified `size`. Returns a handle for use with `imgui.push_font()`. If `filepath` is nil or the file does not exist, the handle is the default font at the specified size.
+
+Older builds took a third argument, `ranges`. Glyphs are now loaded from the font when they are first drawn, so it is no longer needed and is ignored.
 
 `filepath` must be relative. A path that contains `..` or starts with a drive or a root (`C:\foo`, `\foo`, `C:foo`) raises an error.
 

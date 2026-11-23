@@ -71,9 +71,11 @@ The `args` span contains raw pointers:
 
 | Index | Value |
 |-------|-------|
-| `args[0]` | Thread context (internal, rarely needed) |
+| `args[0]` | Thread context (internal, rarely needed). The return buffer for methods that return a struct, see below |
 | `args[1]` | `this` pointer of the instance the method was called on |
 | `args[2+]` | Method parameters in declaration order |
+
+**Methods that return a struct.** A method that returns a value type other than a primitive or an enum (`via.vec3`, `via.Quaternion`, `via.mat4`, `System.DateTime`, ...) receives the buffer for its return value as the first native argument. `args` follows the native order, so everything moves up one slot: `args[0]` is the return buffer, `args[1]` the thread context, `args[2]` `this` (instance methods), then the parameters; for a static method the parameters start at `args[2]`. In the post-hook, `retval` is the address of that buffer, not the value.
 
 Return `PreHookResult.Continue` to let the original method execute, or `PreHookResult.Skip` to suppress it entirely (the post-hook still fires).
 

@@ -288,8 +288,7 @@ Attempts to convert `value` to a `void*`.
 `value` can be any of the following types:
 
 * An [REManagedObject*](types/REManagedObject.md)
-* A lua number convertible to `int64_t`
-* A lua number convertible to `double`
+* A lua number. An integer is used as it is. A float is rounded to the nearest integer: `sdk.to_ptr(1.5)` is the same as `sdk.to_ptr(2)`. To keep a float's bits, use [sdk.float_to_ptr](#sdkfloat_to_ptrnumber)
 * A lua boolean
 * A `void*`, in which case it is returned as-is
 
@@ -310,7 +309,7 @@ Attempts to convert `obj` to `t`
 If `obj` is already a ValueType, it is returned unchanged.
 
 ### `sdk.float_to_ptr(number)`
-Converts `number` to a `void*`.
+Converts `number` to a `void*` that holds its bits as a 32-bit float (`System.Single`). Use it to change a `System.Single` argument or return value in a hook.
 
 ### `sdk.copy_to_clipboard(text)`
 
