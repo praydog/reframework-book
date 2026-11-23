@@ -61,9 +61,15 @@ Valid method names can be found in the Object Explorer. Find the type you're loo
 Returns an `RETypeDefinition*`.
 ### `self:get_field(name)`
 Return type is dependent on the field type.
+
+A literal (`const`) `System.String` field returns the constant's text.
 ### `self:set_field(name, value)`
+For a value type field, `value` can be a [ValueType](ValueType.md) of the field's type: its value is copied into the field. A `ValueType` of another type raises an error.
 ### `self:get_address()`
 ### `self:get_reference_count()`
+Returns the object's reference count.
+
+Right after the object's last reference was released, this returns 0, although the object still exists for about two more frames (see [self:release](#selfrelease)).
 
 ### `self:get_object_size()`
 Returns the size of the object in bytes.
@@ -79,18 +85,46 @@ Will only work on native `via` types.
 Only use these if necessary!
 
 ### `self:add_ref()`
-Increments the object's internal reference count.
+Increments the object's internal reference count. Returns the object, so the call can be chained.
+
+Lua holds at most one reference per object this way: calling `add_ref()` again on an object Lua already holds a reference to adds nothing.
+
+Calling it on an object you gave up with `self:release()` takes a reference again, as long as the object still exists. The object it returns is the same Lua object you called it on.
 
 ### `self:add_ref_permanent()`
 Increments the object's internal reference count without REFramework managing it. Any objects created with REFramework and also using this method will not be deleted after the Lua state is destroyed.
 
 ### `self:release()`
-Decrements the object's internal reference count. Destroys the object if it reaches 0. Can only be used on objects managed by Lua.
+Decrements the object's internal reference count. Can only be used on objects managed by Lua.
+
+If that was the last reference, the object is not destroyed inside the call. REFramework passes the last release on to the engine two frames later, on the game thread at a frame boundary. The engine destroys the object then, or in some games a few frames after that. During those two frames:
+
+* `self:get_reference_count()` already returns 0.
+* Another `self:release()` or `self:force_release()` on the object does nothing: there is no reference left to give up.
+* `self:add_ref()` takes a new reference and keeps the object alive.
+
+The delay is what makes `add_ref()` followed by `release()` safe on an object you just created. A small new object lives in a memory page the engine keeps for the current thread's new objects, and `add_ref()` makes the object's reference the only thing that keeps that page alive. Releasing it before the thread's next cleanup would destroy the object and free the page while the engine still allocates from it, and the game could crash some frames later in unrelated code. Two frames later the cleanup has run.
+
+```lua
+local arr = sdk.create_managed_array("System.Int32", 4):add_ref()
+
+-- ... use arr, also in later frames ...
+
+arr:release()
+-- arr:get_reference_count() is 0 now; the array is destroyed two frames later.
+-- Don't use arr after this.
+```
 
 ### `self:force_release()`
-Decrements the object's internal reference count. Destroys the object if it reaches 0. Can be used on any REManagedObject. Can crash the game or cause undefined behavior.
+Decrements the object's internal reference count, also when Lua holds no reference to it. Can be used on any REManagedObject. Can crash the game or cause undefined behavior.
 
-When a new Lua reference is created to an [REManagedObject](REManagedObject.md), REFramework automatically increments its reference count internally with `self:add_ref()`. This will keep the object alive until you are no longer referencing the object in Lua. `self:release()` is automatically called when Lua is no longer referencing the object anywhere.
+The object is destroyed when the count reaches 0, with the same two-frame delay as for [self:release](#selfrelease).
+
+### Automatic reference counting
+
+When a new Lua reference is created to an [REManagedObject](REManagedObject.md), REFramework automatically increments its reference count internally with `self:add_ref()`. This will keep the object alive until you are no longer referencing the object in Lua.
+
+When Lua is no longer referencing the object anywhere, REFramework releases that reference for you. This does not happen inside Lua's garbage collection: the reference is released a few frames after Lua has collected the object's userdata. The userdata has no `__gc` metamethod (`getmetatable(obj).__gc` is `nil`).
 
 The only time you will need to manually call `self:add_ref()` and `self:release()` is when a newly created object is returned by the engine, e.g. an array, or something from `sdk.create_instance()`.
 
@@ -110,3 +144,7 @@ A more in-depth explanation can be found in the "FrameGC Algorithm" section of t
 ### `self:write_qword(offset, value)`
 ### `self:write_float(offset, value)`
 ### `self:write_double(offset, value)`
+
+`offset` is in bytes from the start of the object. The whole value must lie inside the object: `read_qword` needs 8 bytes starting at `offset`, `read_byte` needs one. A read that does not fit returns 0, and a write that does not fit is dropped. Neither raises an error.
+
+The limit is the size of the object's type (`self:get_type_definition():get_size()`). Arrays and `System.String` objects are the exception: they are bounded by their real size, the one `self:get_object_size()` returns. So an array's elements can be read, and so can a String's length (at offset `0x10`) and its UTF-16 characters (from offset `0x14`).

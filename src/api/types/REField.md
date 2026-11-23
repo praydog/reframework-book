@@ -17,3 +17,5 @@ Returns the data contained in the field for `obj`.
   - `nil`, if the field is static
   - [REManagedObject](REManagedObject.md)*
   - `void*` pointing to a [REManagedObject](REManagedObject.md) or [ValueType](ValueType.md)
+
+For a literal (`const`) `System.String` field, returns the constant's text as a Lua string. The same goes for [REManagedObject:get_field](REManagedObject.md#selfget_fieldname) and `obj.field_name`.
