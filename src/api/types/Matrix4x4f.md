@@ -45,7 +45,7 @@ Returns a copy of `self`.
 `Matrix4x4f` [Vector4f](VectorXf.md) multiplication.
 
 ### `Matrix4x4f[i]`
-`Matrix4x4f` element indexing (read). Valid range is `[0, 4)`. Returns a [Vector4f](VectorXf.md).
+`Matrix4x4f` element indexing (read). Valid range is `[0, 4)`. Returns a [Vector4f](VectorXf.md). An index outside the range returns `nil`.
 
 ### `Matrix4x4f[i] = Vector4f`
-`Matrix4x4f` element assignment (write). Sets row `i` to the given [Vector4f](VectorXf.md).
+`Matrix4x4f` element assignment (write). Sets row `i` to the given [Vector4f](VectorXf.md). An index outside `[0, 4)` raises an error.

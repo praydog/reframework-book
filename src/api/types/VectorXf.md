@@ -95,4 +95,7 @@ All Vector3f methods, plus `w` field.
 `VectorXf` subtraction.
 
 ### `VectorXf * scalar`
-`VectorXf` `scalar` multiplication.
+### `scalar * VectorXf`
+`VectorXf` `scalar` multiplication. The scalar can be on either side.
+
+Multiplying two vectors (`VectorXf * VectorXf`) raises an error.

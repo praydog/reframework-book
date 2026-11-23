@@ -77,7 +77,7 @@ Returns a copy of `self`.
 `Quaternion` [Vector4f](VectorXf.md) multiplication.
 
 ### `Quaternion[i]`
-`Quaternion` element indexing (read). Valid range is `[0, 4)`.
+`Quaternion` element indexing (read). Valid range is `[0, 4)`. An index outside the range returns `nil`.
 
 ### `Quaternion[i] = float`
-`Quaternion` element assignment (write). Sets component `i` to the given float.
+`Quaternion` element assignment (write). Sets component `i` to the given float. An index outside `[0, 4)` raises an error.

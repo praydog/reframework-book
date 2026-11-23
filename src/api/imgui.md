@@ -135,6 +135,10 @@ Ends the last `begin_window` call. Required.
 ### `imgui.end_rect(additional_size, rounding)`
 These two methods draw a rectangle around the elements between `begin_rect` and `end_rect`
 
+`additional_size` is optional: extra space in pixels between the elements and the rectangle. Defaults to 0.
+
+`rounding` is optional: the corner rounding of the rectangle. Defaults to the style's frame rounding.
+
 ### `imgui.begin_disabled(disabled=true)`
 ### `imgui.end_disabled()`
 
@@ -162,6 +166,8 @@ Draws text.
 Draws text with color.
 
 `color` is an integer color in the form ARGB.
+
+`text` is drawn as it is. `%` needs no escaping.
 
 ### `imgui.checkbox(label, value)`
 Returns a tuple of `changed`, `value`
@@ -242,6 +248,8 @@ Returns a tuple of `changed`, `value`
 ### `imgui.tree_pop()`
 All of the above `tree` functions must have a corresponding `tree_pop`!
 
+The `label` of `tree_node_ptr_id` and `tree_node_str_id` is drawn as it is. `%` needs no escaping.
+
 ### `imgui.same_line()`
 ### `imgui.spacing()`
 ### `imgui.new_line()`
@@ -253,6 +261,8 @@ All of the above `tree` functions must have a corresponding `tree_pop`!
 
 ### `imgui.load_font(filepath, size, [ranges])`
 Loads a font file from the `reframework/fonts` subdirectory at the specified `size` with optional Unicode `ranges` (an array of start, end pairs ending with 0). Returns a handle for use with `imgui.push_font()`. If `filepath` is nil, it will load the default font at the specified size.
+
+`filepath` must be relative. A path that contains `..` or starts with a drive or a root (`C:\foo`, `\foo`, `C:foo`) raises an error.
 
 ### `imgui.push_font(font, size)`
 Sets the font to be used for the next set of ImGui widgets/draw commands until [imgui.pop_font](#imguipop_font) is called. `size` is optional.
@@ -285,7 +295,10 @@ enum ImGuiCond_
 
 ### `imgui.pop_id()`
 
-### `imgui.get_id()`
+### `imgui.get_id(id)`
+`id` can be an `int`, `const char*`, or `void*`.
+
+Returns the ImGui ID of `id`. Like a widget's ID, it is hashed with the current ID stack, so the same `id` gives a different result inside another [imgui.push_id](#imguipush_idid) scope.
 
 ### `imgui.get_mouse()`
 Returns a [Vector2f](types/VectorXf.md) corresponding to the user's mouse position in window space.
@@ -362,10 +375,10 @@ Returns true if the specified mouse `button` was released during the current fra
 Returns true if the specified mouse `button` was double-clicked during the current frame.
 ### `imgui.indent(indent_width)`
 
-Indents the current line by `indent_width` pixels.
+Indents the current line by `indent_width` pixels. Fractional widths work. A width of 0 indents by the style's default indent spacing.
 ### `imgui.unindent(indent_width)`
 
-Unindents the current line by `indent_width` pixels.
+Unindents the current line by `indent_width` pixels. Fractional widths work. A width of 0 unindents by the style's default indent spacing.
 ### `imgui.begin_tooltip()`
 
 Starts a tooltip window that will be drawn at the current cursor position.
@@ -374,7 +387,7 @@ Starts a tooltip window that will be drawn at the current cursor position.
 Ends the current tooltip window.
 ### `imgui.set_tooltip(text)`
 
-Sets the text for the current tooltip window.
+Sets the text for the current tooltip window. `text` is shown as it is. `%` needs no escaping.
 ### `imgui.open_popup(str_id, flags)`
 
 Opens a popup with the specified str_id and flags.
@@ -501,15 +514,23 @@ Returns the maximum vertical scroll position.
 ### `imgui.set_scroll_here_x(center_x_ratio)`
 
 Centers the horizontal scroll position.
+
+`center_x_ratio` is optional and defaults to 0.5 (centered). 0 puts the current cursor position at the left edge of the visible area, 1 at the right edge.
 ### `imgui.set_scroll_here_y(center_y_ratio)`
 
 Centers the vertical scroll position.
+
+`center_y_ratio` is optional and defaults to 0.5 (centered). 0 puts the current cursor position at the top edge of the visible area, 1 at the bottom edge.
 ### `imgui.set_scroll_from_pos_x(local_x, center_x_ratio)`
 
 Sets the horizontal scroll position from the specified `local_x` and `center_x_ratio`.
+
+`center_x_ratio` is optional and defaults to 0.5 (centered).
 ### `imgui.set_scroll_from_pos_y(local_y, center_y_ratio)`
 
 Sets the vertical scroll position from the specified `local_y` and `center_y_ratio`.
+
+`center_y_ratio` is optional and defaults to 0.5 (centered).
 
 ## Table API
 ### `imgui.begin_table(str_id, column, flags, outer_size, inner_width)`
@@ -565,6 +586,8 @@ Returns the current row index.
 ### `imgui.table_get_column_name(column)`
 
 Returns the name of the specified `column` in the current table.
+
+`column` is optional and defaults to the current column.
 ### `imgui.table_get_column_flags(column)`
 
 Returns the flags of the specified `column` in the current table.
