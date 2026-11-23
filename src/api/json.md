@@ -34,5 +34,9 @@ Takes a Lua value (usually a table) and turns it into a JSON string. Returns an 
 ### `json.load_file(filepath)`
 Loads a JSON file identified by `filepath` relative to the `reframework/data` subdirectory and returns it as a Lua value (usually a table). Returns `nil` if the file does not exist.
 
+`filepath` must be relative. A path that contains `..` or starts with a drive or a root (`C:\foo`, `\foo`, `C:foo`) raises an error.
+
 ### `json.dump_file(filepath, value, [indent])`
 Takes a Lua value (usually a table), and turns it into a JSON file identified as `filepath` relative to the `reframework/data` subdirectory.  Returns `true` if the dump was successful, `false` otherwise. If unspecified, `indent` will default to 4
+
+`filepath` must be relative. With a path that contains `..` or starts with a drive or a root (`C:\foo`, `\foo`, `C:foo`), nothing is written and `false` is returned.
