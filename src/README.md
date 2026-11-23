@@ -129,6 +129,12 @@ extern "C" __declspec(dllexport) bool reframework_plugin_initialize(const REFram
 
 Optionally, you can specify a DllMain if for example your plugin absolutely needs to load immediately, or do not want the additional functionality of REFramework's plugin API.
 
+### Notes on the plugin API
+* Callbacks can be registered at any time, also from inside another callback: for example `on_imgui_frame` from your first `on_present` call. A callback registered while its own event is being handled is first called the next time the event occurs.
+* `type_definition->get_full_name(type, out, out_size, out_len)` writes a NUL-terminated string, so `out_size` must be larger than the name's length. If it is not, the function returns `REFRAMEWORK_ERROR_OUT_TOO_SMALL`. The `get_full_name()` wrapper in `API.hpp` takes care of this.
+* `get_methods`, `get_fields` and `get_params` always write their count out-parameter. It is 0 when there is nothing to return.
+* `managed_object->release` does not destroy an object inside the call. The last release of an object is carried out two frames later on the game thread, and `managed_object->get_ref_count` already reads 0 in the meantime. See [REManagedObject:release](api/types/REManagedObject.md#selfrelease) for the details, which are the same for plugins.
+
 ### Example of using native SDK functionality
 ```cpp
 // Grabbing the game window size with a C++ call and invoke
