@@ -260,6 +260,8 @@ end)
 <h3 id="imguibegin_rect"><a class="header" href="#imguibegin_rect"><code>imgui.begin_rect()</code></a></h3>
 <h3 id="imguiend_rectadditional_size-rounding"><a class="header" href="#imguiend_rectadditional_size-rounding"><code>imgui.end_rect(additional_size, rounding)</code></a></h3>
 <p>These two methods draw a rectangle around the elements between <code>begin_rect</code> and <code>end_rect</code></p>
+<p><code>additional_size</code> is optional: extra space in pixels between the elements and the rectangle. Defaults to 0.</p>
+<p><code>rounding</code> is optional: the corner rounding of the rectangle. Defaults to the style's frame rounding.</p>
 <h3 id="imguibegin_disableddisabledtrue"><a class="header" href="#imguibegin_disableddisabledtrue"><code>imgui.begin_disabled(disabled=true)</code></a></h3>
 <h3 id="imguiend_disabled"><a class="header" href="#imguiend_disabled"><code>imgui.end_disabled()</code></a></h3>
 <p>These two methods will disable and darken elements in between it.</p>
@@ -277,6 +279,7 @@ end)
 <h3 id="imguitext_coloredtext-color"><a class="header" href="#imguitext_coloredtext-color"><code>imgui.text_colored(text, color)</code></a></h3>
 <p>Draws text with color.</p>
 <p><code>color</code> is an integer color in the form ARGB.</p>
+<p><code>text</code> is drawn as it is. <code>%</code> needs no escaping.</p>
 <h3 id="imguicheckboxlabel-value"><a class="header" href="#imguicheckboxlabel-value"><code>imgui.checkbox(label, value)</code></a></h3>
 <p>Returns a tuple of <code>changed</code>, <code>value</code></p>
 <h3 id="imguidrag_floatlabel-value-speed-min-max-display_format-optional"><a class="header" href="#imguidrag_floatlabel-value-speed-min-max-display_format-optional"><code>imgui.drag_float(label, value, speed, min, max, display_format (optional))</code></a></h3>
@@ -324,6 +327,7 @@ end)
 <h3 id="imguitree_node_str_idid-label"><a class="header" href="#imguitree_node_str_idid-label"><code>imgui.tree_node_str_id(id, label)</code></a></h3>
 <h3 id="imguitree_pop"><a class="header" href="#imguitree_pop"><code>imgui.tree_pop()</code></a></h3>
 <p>All of the above <code>tree</code> functions must have a corresponding <code>tree_pop</code>!</p>
+<p>The <code>label</code> of <code>tree_node_ptr_id</code> and <code>tree_node_str_id</code> is drawn as it is. <code>%</code> needs no escaping.</p>
 <h3 id="imguisame_line"><a class="header" href="#imguisame_line"><code>imgui.same_line()</code></a></h3>
 <h3 id="imguispacing"><a class="header" href="#imguispacing"><code>imgui.spacing()</code></a></h3>
 <h3 id="imguinew_line"><a class="header" href="#imguinew_line"><code>imgui.new_line()</code></a></h3>
@@ -331,8 +335,10 @@ end)
 <h3 id="imguiis_item_active"><a class="header" href="#imguiis_item_active"><code>imgui.is_item_active()</code></a></h3>
 <h3 id="imguiis_item_focused"><a class="header" href="#imguiis_item_focused"><code>imgui.is_item_focused()</code></a></h3>
 <h3 id="imguicollapsing_headername"><a class="header" href="#imguicollapsing_headername"><code>imgui.collapsing_header(name)</code></a></h3>
-<h3 id="imguiload_fontfilepath-size-ranges"><a class="header" href="#imguiload_fontfilepath-size-ranges"><code>imgui.load_font(filepath, size, [ranges])</code></a></h3>
-<p>Loads a font file from the <code>reframework/fonts</code> subdirectory at the specified <code>size</code> with optional Unicode <code>ranges</code> (an array of start, end pairs ending with 0). Returns a handle for use with <code>imgui.push_font()</code>. If <code>filepath</code> is nil, it will load the default font at the specified size.</p>
+<h3 id="imguiload_fontfilepath-size"><a class="header" href="#imguiload_fontfilepath-size"><code>imgui.load_font(filepath, size)</code></a></h3>
+<p>Loads a font file from the <code>reframework/fonts</code> subdirectory at the specified <code>size</code>. Returns a handle for use with <code>imgui.push_font()</code>. If <code>filepath</code> is nil or the file does not exist, the handle is the default font at the specified size.</p>
+<p>Older builds took a third argument, <code>ranges</code>. Glyphs are now loaded from the font when they are first drawn, so it is no longer needed and is ignored.</p>
+<p><code>filepath</code> must be relative. A path that contains <code>..</code> or starts with a drive or a root (<code>C:\foo</code>, <code>\foo</code>, <code>C:foo</code>) raises an error.</p>
 <h3 id="imguipush_fontfont-size"><a class="header" href="#imguipush_fontfont-size"><code>imgui.push_font(font, size)</code></a></h3>
 <p>Sets the font to be used for the next set of ImGui widgets/draw commands until <a href="#imguipop_font">imgui.pop_font</a> is called. <code>size</code> is optional.</p>
 <h3 id="imguipop_font"><a class="header" href="#imguipop_font"><code>imgui.pop_font()</code></a></h3>
@@ -355,7 +361,9 @@ end)
 <h3 id="imguipush_idid"><a class="header" href="#imguipush_idid"><code>imgui.push_id(id)</code></a></h3>
 <p><code>id</code> can be an <code>int</code>, <code>const char*</code>, or <code>void*</code>.</p>
 <h3 id="imguipop_id"><a class="header" href="#imguipop_id"><code>imgui.pop_id()</code></a></h3>
-<h3 id="imguiget_id"><a class="header" href="#imguiget_id"><code>imgui.get_id()</code></a></h3>
+<h3 id="imguiget_idid"><a class="header" href="#imguiget_idid"><code>imgui.get_id(id)</code></a></h3>
+<p><code>id</code> can be an <code>int</code>, <code>const char*</code>, or <code>void*</code>.</p>
+<p>Returns the ImGui ID of <code>id</code>. Like a widget's ID, it is hashed with the current ID stack, so the same <code>id</code> gives a different result inside another <a href="#imguipush_idid">imgui.push_id</a> scope.</p>
 <h3 id="imguiget_mouse"><a class="header" href="#imguiget_mouse"><code>imgui.get_mouse()</code></a></h3>
 <p>Returns a <a href="types/VectorXf.html">Vector2f</a> corresponding to the user's mouse position in window space.</p>
 <h3 id="imguiprogress_barprogress-size-overlay"><a class="header" href="#imguiprogress_barprogress-size-overlay"><code>imgui.progress_bar(progress, size, overlay)</code></a></h3>
@@ -409,15 +417,15 @@ end)
 <h3 id="imguiis_mouse_double_clickedbutton"><a class="header" href="#imguiis_mouse_double_clickedbutton"><code>imgui.is_mouse_double_clicked(button)</code></a></h3>
 <p>Returns true if the specified mouse <code>button</code> was double-clicked during the current frame.</p>
 <h3 id="imguiindentindent_width"><a class="header" href="#imguiindentindent_width"><code>imgui.indent(indent_width)</code></a></h3>
-<p>Indents the current line by <code>indent_width</code> pixels.</p>
+<p>Indents the current line by <code>indent_width</code> pixels. Fractional widths work. A width of 0 indents by the style's default indent spacing.</p>
 <h3 id="imguiunindentindent_width"><a class="header" href="#imguiunindentindent_width"><code>imgui.unindent(indent_width)</code></a></h3>
-<p>Unindents the current line by <code>indent_width</code> pixels.</p>
+<p>Unindents the current line by <code>indent_width</code> pixels. Fractional widths work. A width of 0 unindents by the style's default indent spacing.</p>
 <h3 id="imguibegin_tooltip"><a class="header" href="#imguibegin_tooltip"><code>imgui.begin_tooltip()</code></a></h3>
 <p>Starts a tooltip window that will be drawn at the current cursor position.</p>
 <h3 id="imguiend_tooltip"><a class="header" href="#imguiend_tooltip"><code>imgui.end_tooltip()</code></a></h3>
 <p>Ends the current tooltip window.</p>
 <h3 id="imguiset_tooltiptext"><a class="header" href="#imguiset_tooltiptext"><code>imgui.set_tooltip(text)</code></a></h3>
-<p>Sets the text for the current tooltip window.</p>
+<p>Sets the text for the current tooltip window. <code>text</code> is shown as it is. <code>%</code> needs no escaping.</p>
 <h3 id="imguiopen_popupstr_id-flags"><a class="header" href="#imguiopen_popupstr_id-flags"><code>imgui.open_popup(str_id, flags)</code></a></h3>
 <p>Opens a popup with the specified str_id and flags.</p>
 <h3 id="imguibegin_popupstr_id-flags"><a class="header" href="#imguibegin_popupstr_id-flags"><code>imgui.begin_popup(str_id, flags)</code></a></h3>
@@ -501,12 +509,16 @@ end)
 <p>Returns the maximum vertical scroll position.</p>
 <h3 id="imguiset_scroll_here_xcenter_x_ratio"><a class="header" href="#imguiset_scroll_here_xcenter_x_ratio"><code>imgui.set_scroll_here_x(center_x_ratio)</code></a></h3>
 <p>Centers the horizontal scroll position.</p>
+<p><code>center_x_ratio</code> is optional and defaults to 0.5 (centered). 0 puts the current cursor position at the left edge of the visible area, 1 at the right edge.</p>
 <h3 id="imguiset_scroll_here_ycenter_y_ratio"><a class="header" href="#imguiset_scroll_here_ycenter_y_ratio"><code>imgui.set_scroll_here_y(center_y_ratio)</code></a></h3>
 <p>Centers the vertical scroll position.</p>
+<p><code>center_y_ratio</code> is optional and defaults to 0.5 (centered). 0 puts the current cursor position at the top edge of the visible area, 1 at the bottom edge.</p>
 <h3 id="imguiset_scroll_from_pos_xlocal_x-center_x_ratio"><a class="header" href="#imguiset_scroll_from_pos_xlocal_x-center_x_ratio"><code>imgui.set_scroll_from_pos_x(local_x, center_x_ratio)</code></a></h3>
 <p>Sets the horizontal scroll position from the specified <code>local_x</code> and <code>center_x_ratio</code>.</p>
+<p><code>center_x_ratio</code> is optional and defaults to 0.5 (centered).</p>
 <h3 id="imguiset_scroll_from_pos_ylocal_y-center_y_ratio"><a class="header" href="#imguiset_scroll_from_pos_ylocal_y-center_y_ratio"><code>imgui.set_scroll_from_pos_y(local_y, center_y_ratio)</code></a></h3>
 <p>Sets the vertical scroll position from the specified <code>local_y</code> and <code>center_y_ratio</code>.</p>
+<p><code>center_y_ratio</code> is optional and defaults to 0.5 (centered).</p>
 <h2 id="table-api"><a class="header" href="#table-api">Table API</a></h2>
 <h3 id="imguibegin_tablestr_id-column-flags-outer_size-inner_width"><a class="header" href="#imguibegin_tablestr_id-column-flags-outer_size-inner_width"><code>imgui.begin_table(str_id, column, flags, outer_size, inner_width)</code></a></h3>
 <p>Begins a new table with the specified <code>str_id</code>, <code>column</code> count, <code>flags</code>, <code>outer_size</code>, and <code>inner_width</code>.</p>
@@ -547,6 +559,7 @@ end)
 <p>Returns the current row index.</p>
 <h3 id="imguitable_get_column_namecolumn"><a class="header" href="#imguitable_get_column_namecolumn"><code>imgui.table_get_column_name(column)</code></a></h3>
 <p>Returns the name of the specified <code>column</code> in the current table.</p>
+<p><code>column</code> is optional and defaults to the current column.</p>
 <h3 id="imguitable_get_column_flagscolumn"><a class="header" href="#imguitable_get_column_flagscolumn"><code>imgui.table_get_column_flags(column)</code></a></h3>
 <p>Returns the flags of the specified <code>column</code> in the current table.</p>
 <h3 id="imguitable_set_bg_colortarget-color-column"><a class="header" href="#imguitable_set_bg_colortarget-color-column"><code>imgui.table_set_bg_color(target, color, column)</code></a></h3>

@@ -145,6 +145,10 @@
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <h3 id="valuetypenewtype_definition"><a class="header" href="#valuetypenewtype_definition"><code>ValueType.new(type_definition)</code></a></h3>
 <h3 id="selfcallname-args"><a class="header" href="#selfcallname-args"><code>self:call(name, args...)</code></a></h3>
+<p>Calls the method <code>name</code> of the value's type, with the value as <code>this</code>. The return value depends on the method's return type.</p>
+<p>The full function prototype can be passed as <code>name</code>, as with <a href="REManagedObject.html#selfcallmethod_name-args">REManagedObject:call</a>.</p>
+<p>Changes the method makes to the value are written back into this <code>ValueType</code>.</p>
+<p>Methods the type inherits from <code>System.Object</code> or <code>System.Enum</code>, such as <code>GetType</code> and <code>ToString</code>, can be called as well.</p>
 <h3 id="selfget_fieldname"><a class="header" href="#selfget_fieldname"><code>self:get_field(name)</code></a></h3>
 <h3 id="selfset_fieldname-value"><a class="header" href="#selfset_fieldname-value"><code>self:set_field(name, value)</code></a></h3>
 <p>Note that this does not change anything in-game. <code>ValueType</code> is just a local copy.</p>
@@ -168,6 +172,7 @@
 <h3 id="selfwrite_qwordoffset-value"><a class="header" href="#selfwrite_qwordoffset-value"><code>self:write_qword(offset, value)</code></a></h3>
 <h3 id="selfwrite_floatoffset-value"><a class="header" href="#selfwrite_floatoffset-value"><code>self:write_float(offset, value)</code></a></h3>
 <h3 id="selfwrite_doubleoffset-value"><a class="header" href="#selfwrite_doubleoffset-value"><code>self:write_double(offset, value)</code></a></h3>
+<p><code>offset</code> is in bytes from the start of the <code>ValueType</code>'s data. The whole value must lie inside the data: a read that does not fit returns 0, and a write that does not fit is dropped.</p>
 
                     </main>
 

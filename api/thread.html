@@ -150,7 +150,7 @@
 <h2 id="threadget_hook_storage"><a class="header" href="#threadget_hook_storage"><code>thread.get_hook_storage()</code></a></h2>
 <p>Returns the ephemeral hook storage meant to be used within <a href="sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a>.</p>
 <p>This is preferred over storing variables you need in a global variable in the <code>pre</code> hook when you need the data in the <code>post</code> hook.</p>
-<p>The hook storage is popped/destroyed at the end of the <code>post</code> hook. Safe to be used within a recursive context.</p>
+<p>The hook storage is popped/destroyed at the end of the <code>post</code> hook. Safe to be used within a recursive context: when your callback calls another hooked method, that call gets its own storage, and <code>thread.get_hook_storage()</code> returns yours again once the call has returned. The table is then cleared and reused for later hooks, so don't keep a reference to it past the <code>post</code> hook; copy the values you need.</p>
 <p>This API is preferred because there are no longer any guarantees that the entire hook will be locked during pre/post hooks, due to deadlocking issues seen.</p>
 <h3 id="example"><a class="header" href="#example">Example</a></h3>
 <pre><code class="language-lua">local pawn_t = sdk.find_type_definition(&quot;app.Pawn&quot;)

@@ -165,16 +165,17 @@ static void MyPostHook(ref ulong retval) { ... }
 <h3 id="argument-layout"><a class="header" href="#argument-layout">Argument layout</a></h3>
 <p>The <code>args</code> span contains the raw call arguments as <code>ulong</code> values:</p>
 <table><thead><tr><th>Index</th><th>Contents</th></tr></thead><tbody>
-<tr><td><code>args[0]</code></td><td>Thread context pointer (rarely needed — used for internal runtime calls)</td></tr>
+<tr><td><code>args[0]</code></td><td>Thread context pointer (rarely needed — used for internal runtime calls). The return buffer for methods that return a struct, see below</td></tr>
 <tr><td><code>args[1]</code></td><td><code>this</code> pointer for <strong>instance methods</strong></td></tr>
 <tr><td><code>args[2]</code>, <code>args[3]</code>, ...</td><td>Method parameters, in declaration order</td></tr>
 </tbody></table>
 <p>For <strong>static methods</strong> there is no <code>this</code> pointer — parameters start at <code>args[1]</code>:</p>
 <table><thead><tr><th>Index</th><th>Contents</th></tr></thead><tbody>
-<tr><td><code>args[0]</code></td><td>Thread context</td></tr>
+<tr><td><code>args[0]</code></td><td>Thread context (the return buffer for methods that return a struct, see below)</td></tr>
 <tr><td><code>args[1]</code></td><td>First parameter</td></tr>
 <tr><td><code>args[2]</code></td><td>Second parameter, etc.</td></tr>
 </tbody></table>
+<p><strong>Methods that return a struct.</strong> A method that returns a value type other than a primitive or an enum (<code>via.vec3</code>, <code>via.Quaternion</code>, <code>via.mat4</code>, <code>System.DateTime</code>, ...) receives the buffer for its return value as the first native argument. <code>args</code> follows the native order, so everything moves up one slot: <code>args[0]</code> is the return buffer, <code>args[1]</code> the thread context, <code>args[2]</code> <code>this</code> (instance methods), then the parameters; for a static method the parameters start at <code>args[2]</code>. In the post-hook, <code>retval</code> is the address of that buffer, not the value.</p>
 <h3 id="converting-arguments"><a class="header" href="#converting-arguments">Converting arguments</a></h3>
 <p>Reference-type arguments (objects, strings, arrays) are raw addresses. Convert them with <code>ManagedObject.ToManagedObject</code>, then cast to a typed proxy:</p>
 <pre><code class="language-csharp">[MethodHook(typeof(app.SaveDataService), nameof(app.SaveDataService.writeSaveData), MethodHookType.Pre)]
@@ -186,7 +187,7 @@ static PreHookResult OnWriteSave(Span&lt;ulong&gt; args) {
     return PreHookResult.Continue;
 }
 </code></pre>
-<p>Value-type parameters (<code>int</code>, <code>float</code>, <code>bool</code>, enums) are stored directly in the <code>ulong</code> — cast them to the appropriate type.</p>
+<p>Integer, <code>bool</code> and enum parameters are stored directly in the <code>ulong</code>: cast them. <code>float</code> and <code>double</code> parameters are stored as their bits: use <code>BitConverter.Int32BitsToSingle((int)args[n])</code> or <code>BitConverter.Int64BitsToDouble((long)args[n])</code>. Structs larger than 8 bytes arrive as a pointer to the value.</p>
 <h3 id="return-value"><a class="header" href="#return-value">Return value</a></h3>
 <table><thead><tr><th>Return</th><th>Effect</th></tr></thead><tbody>
 <tr><td><code>PreHookResult.Continue</code></td><td>Proceed to the original method (and any post-hooks)</td></tr>
@@ -216,7 +217,9 @@ static void OnPost()
 <p>The meaning of <code>retval</code> depends on the method's return type:</p>
 <table><thead><tr><th>Return type</th><th>What <code>retval</code> contains</th></tr></thead><tbody>
 <tr><td>Reference type (object, string, array)</td><td>Object address — convert with <code>ManagedObject.ToManagedObject(retval)</code></td></tr>
-<tr><td>Value type (<code>int</code>, <code>float</code>, <code>bool</code>, enum)</td><td>The raw value — cast directly</td></tr>
+<tr><td>Integer, <code>bool</code>, enum</td><td>The raw value — cast directly</td></tr>
+<tr><td><code>float</code>, <code>double</code></td><td>The value's bits — <code>BitConverter.Int32BitsToSingle((int)retval)</code> or <code>BitConverter.Int64BitsToDouble((long)retval)</code></td></tr>
+<tr><td>Struct (a value type other than a primitive or an enum)</td><td>Address of the return buffer, see <a href="#argument-layout">Argument layout</a></td></tr>
 <tr><td><code>void</code></td><td>Undefined — do not read</td></tr>
 </tbody></table>
 <p>Reading a reference-type return:</p>

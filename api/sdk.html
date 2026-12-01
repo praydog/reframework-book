@@ -289,6 +289,16 @@ local function post_function(retval)
     return retval
 end
 </code></pre>
+<h4 id="methods-that-return-a-struct"><a class="header" href="#methods-that-return-a-struct">Methods that return a struct</a></h4>
+<p>Methods that return a value type other than a primitive or an enum (<code>via.vec3</code>, <code>via.Quaternion</code>, <code>via.mat4</code>, <code>via.Size</code>, and so on) receive the buffer for that return value as their first native argument. <code>args</code> follows the native order for them, so everything moves up one slot:</p>
+<ul>
+<li><code>args[1]</code> = the return buffer</li>
+<li><code>args[2]</code> = thread_context</li>
+<li><code>args[3]</code> = &quot;this&quot; (instance methods), then the parameters; for a static method the parameters start at <code>args[3]</code></li>
+</ul>
+<p>Struct parameters (larger than 8 bytes) arrive as pointers to the value; read them with e.g. <code>sdk.to_valuetype(args[3], &quot;via.vec3&quot;)</code>. In the post function, <code>retval</code> is the return buffer.</p>
+<h4 id="lifetime-of-args"><a class="header" href="#lifetime-of-args">Lifetime of <code>args</code></a></h4>
+<p>The <code>args</code> table is only valid inside the pre function. When the pre function returns, the table is cleared and reused for later hooks, so a reference kept after that (in a global, an upvalue or <a href="thread.html#threadget_hook_storage">thread.get_hook_storage()</a>) will be empty or hold another call's values. Copy the values you need instead of keeping the table. The hook storage table itself is reused the same way once the post function returns.</p>
 <p>Example hook:</p>
 <pre><code class="language-lua">local function on_pre_get_timescale(args)
 end
@@ -347,8 +357,7 @@ sdk.hook(sdk.find_type_definition(&quot;via.Scene&quot;):get_method(&quot;get_Ti
 <p><code>value</code> can be any of the following types:</p>
 <ul>
 <li>An <a href="types/REManagedObject.html">REManagedObject*</a></li>
-<li>A lua number convertible to <code>int64_t</code></li>
-<li>A lua number convertible to <code>double</code></li>
+<li>A lua number. An integer is used as it is. A float is rounded to the nearest integer: <code>sdk.to_ptr(1.5)</code> is the same as <code>sdk.to_ptr(2)</code>. To keep a float's bits, use <a href="#sdkfloat_to_ptrnumber">sdk.float_to_ptr</a></li>
 <li>A lua boolean</li>
 <li>A <code>void*</code>, in which case it is returned as-is</li>
 </ul>
@@ -367,7 +376,7 @@ sdk.hook(sdk.find_type_definition(&quot;via.Scene&quot;):get_method(&quot;get_Ti
 If <code>obj</code> is already a ValueType, it is returned unchanged.</li>
 </ul>
 <h3 id="sdkfloat_to_ptrnumber"><a class="header" href="#sdkfloat_to_ptrnumber"><code>sdk.float_to_ptr(number)</code></a></h3>
-<p>Converts <code>number</code> to a <code>void*</code>.</p>
+<p>Converts <code>number</code> to a <code>void*</code> that holds its bits as a 32-bit float (<code>System.Single</code>). Use it to change a <code>System.Single</code> argument or return value in a hook.</p>
 <h3 id="sdkcopy_to_clipboardtext"><a class="header" href="#sdkcopy_to_clipboardtext"><code>sdk.copy_to_clipboard(text)</code></a></h3>
 <p>Copies <code>text</code> to the clipboard. Returns <code>true</code> on success, <code>false</code> if clipboard operations fail.</p>
 <h3 id="sdkto_resourceptr"><a class="header" href="#sdkto_resourceptr"><code>sdk.to_resource(ptr)</code></a></h3>

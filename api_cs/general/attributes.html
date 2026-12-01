@@ -190,10 +190,11 @@ public static void OnUnload()
 <p><strong>Signature:</strong> <code>static PreHookResult Method(Span&lt;ulong&gt; args)</code></p>
 <p>The <code>args</code> span contains raw pointers:</p>
 <table><thead><tr><th>Index</th><th>Value</th></tr></thead><tbody>
-<tr><td><code>args[0]</code></td><td>Thread context (internal, rarely needed)</td></tr>
+<tr><td><code>args[0]</code></td><td>Thread context (internal, rarely needed). The return buffer for methods that return a struct, see below</td></tr>
 <tr><td><code>args[1]</code></td><td><code>this</code> pointer of the instance the method was called on</td></tr>
 <tr><td><code>args[2+]</code></td><td>Method parameters in declaration order</td></tr>
 </tbody></table>
+<p><strong>Methods that return a struct.</strong> A method that returns a value type other than a primitive or an enum (<code>via.vec3</code>, <code>via.Quaternion</code>, <code>via.mat4</code>, <code>System.DateTime</code>, ...) receives the buffer for its return value as the first native argument. <code>args</code> follows the native order, so everything moves up one slot: <code>args[0]</code> is the return buffer, <code>args[1]</code> the thread context, <code>args[2]</code> <code>this</code> (instance methods), then the parameters; for a static method the parameters start at <code>args[2]</code>. In the post-hook, <code>retval</code> is the address of that buffer, not the value.</p>
 <p>Return <code>PreHookResult.Continue</code> to let the original method execute, or <code>PreHookResult.Skip</code> to suppress it entirely (the post-hook still fires).</p>
 <pre><code class="language-csharp">[MethodHook(typeof(app.SaveServiceManager), nameof(app.SaveServiceManager.reloadSaveSlotInfo), MethodHookType.Pre)]
 static PreHookResult OnPreReload(Span&lt;ulong&gt; args)

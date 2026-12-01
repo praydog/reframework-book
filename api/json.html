@@ -164,8 +164,10 @@ local function f() end
 <p>Takes a Lua value (usually a table) and turns it into a JSON string. Returns an empty string on error. If unspecified, <code>indent</code> will default to -1.</p>
 <h3 id="jsonload_filefilepath"><a class="header" href="#jsonload_filefilepath"><code>json.load_file(filepath)</code></a></h3>
 <p>Loads a JSON file identified by <code>filepath</code> relative to the <code>reframework/data</code> subdirectory and returns it as a Lua value (usually a table). Returns <code>nil</code> if the file does not exist.</p>
+<p><code>filepath</code> must be relative. A path that contains <code>..</code> or starts with a drive or a root (<code>C:\foo</code>, <code>\foo</code>, <code>C:foo</code>) raises an error.</p>
 <h3 id="jsondump_filefilepath-value-indent"><a class="header" href="#jsondump_filefilepath-value-indent"><code>json.dump_file(filepath, value, [indent])</code></a></h3>
 <p>Takes a Lua value (usually a table), and turns it into a JSON file identified as <code>filepath</code> relative to the <code>reframework/data</code> subdirectory.  Returns <code>true</code> if the dump was successful, <code>false</code> otherwise. If unspecified, <code>indent</code> will default to 4</p>
+<p><code>filepath</code> must be relative. With a path that contains <code>..</code> or starts with a drive or a root (<code>C:\foo</code>, <code>\foo</code>, <code>C:foo</code>), nothing is written and <code>false</code> is returned.</p>
 
                     </main>
 

@@ -191,9 +191,9 @@
 <h3 id="quaternion--vector4f"><a class="header" href="#quaternion--vector4f"><code>Quaternion * Vector4f</code></a></h3>
 <p><code>Quaternion</code> <a href="VectorXf.html">Vector4f</a> multiplication.</p>
 <h3 id="quaternioni"><a class="header" href="#quaternioni"><code>Quaternion[i]</code></a></h3>
-<p><code>Quaternion</code> element indexing (read). Valid range is <code>[0, 4)</code>.</p>
+<p><code>Quaternion</code> element indexing (read). Valid range is <code>[0, 4)</code>. An index outside the range returns <code>nil</code>.</p>
 <h3 id="quaternioni--float"><a class="header" href="#quaternioni--float"><code>Quaternion[i] = float</code></a></h3>
-<p><code>Quaternion</code> element assignment (write). Sets component <code>i</code> to the given float.</p>
+<p><code>Quaternion</code> element assignment (write). Sets component <code>i</code> to the given float. An index outside <code>[0, 4)</code> raises an error.</p>
 
                     </main>
 

@@ -170,9 +170,9 @@
 <h3 id="matrix4x4f--vector4f"><a class="header" href="#matrix4x4f--vector4f"><code>Matrix4x4f * Vector4f</code></a></h3>
 <p><code>Matrix4x4f</code> <a href="VectorXf.html">Vector4f</a> multiplication.</p>
 <h3 id="matrix4x4fi"><a class="header" href="#matrix4x4fi"><code>Matrix4x4f[i]</code></a></h3>
-<p><code>Matrix4x4f</code> element indexing (read). Valid range is <code>[0, 4)</code>. Returns a <a href="VectorXf.html">Vector4f</a>.</p>
+<p><code>Matrix4x4f</code> element indexing (read). Valid range is <code>[0, 4)</code>. Returns a <a href="VectorXf.html">Vector4f</a>. An index outside the range returns <code>nil</code>.</p>
 <h3 id="matrix4x4fi--vector4f"><a class="header" href="#matrix4x4fi--vector4f"><code>Matrix4x4f[i] = Vector4f</code></a></h3>
-<p><code>Matrix4x4f</code> element assignment (write). Sets row <code>i</code> to the given <a href="VectorXf.html">Vector4f</a>.</p>
+<p><code>Matrix4x4f</code> element assignment (write). Sets row <code>i</code> to the given <a href="VectorXf.html">Vector4f</a>. An index outside <code>[0, 4)</code> raises an error.</p>
 
                     </main>
 

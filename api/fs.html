@@ -146,9 +146,10 @@
 <h2 id="path-safety-rules"><a class="header" href="#path-safety-rules">Path Safety Rules</a></h2>
 <p>All file APIs (<code>fs.read</code>, <code>fs.write</code>, <code>fs.glob</code>, <code>io.open</code>, <code>io.lines</code>, <code>io.input</code>, <code>io.output</code>, <code>require</code>, <code>package.loadlib</code>) enforce the following rules:</p>
 <ul>
-<li>All paths are <strong>relative</strong>; absolute paths are rejected.</li>
+<li>All paths are <strong>relative</strong>. A path with a drive or a root raises an error: <code>C:\foo</code>, but also <code>\foo</code>, <code>/foo</code> and <code>C:foo</code>.</li>
 <li>Parent directory traversal (<code>..</code>) is rejected.</li>
-<li>Writing <code>.dll</code> or <code>.exe</code> files is blocked.</li>
+<li><code>fs</code> and <code>io</code> functions refuse <code>.dll</code> and <code>.exe</code> files, so a script can't write one. The check uses the name Windows gives the file, which drops trailing dots and spaces, so a name like <code>x.dll.</code> is refused too.</li>
+<li><code>fs</code> and <code>io</code> functions and <code>package.loadlib</code> reject paths that contain a NUL character.</li>
 <li>By default, paths resolve under <code>reframework/data/</code>.</li>
 </ul>
 <h3 id="path-tokens"><a class="header" href="#path-tokens">Path Tokens</a></h3>
@@ -167,8 +168,9 @@
 </ul>
 <h2 id="require-and-packageloadlib"><a class="header" href="#require-and-packageloadlib">require and package.loadlib</a></h2>
 <ul>
-<li><code>require</code> is wrapped with the same path safety rules. <code>package.path</code>, <code>package.cpath</code>, and <code>package.searchers</code> are reset to pristine values before each <code>require</code> call.</li>
-<li><code>package.loadlib</code> is restricted to safe paths and only allows <code>.dll</code> extensions.</li>
+<li><code>require</code> is wrapped with the same path safety rules: a module name containing <code>..</code> or starting with a drive or a root raises an error. <code>package.path</code>, <code>package.cpath</code>, and <code>package.searchers</code> are reset to pristine values before each <code>require</code> call.</li>
+<li><code>package.loadlib(path, funcname)</code> is restricted to safe paths and only allows <code>.dll</code> extensions. The DLL is loaded from the resolved path, by default inside <code>reframework/data/</code>. It is not looked up by name in the game directory, the system directories or <code>PATH</code>. On failure it returns <code>nil</code> plus an error message, like Lua's own <code>package.loadlib</code>.</li>
+<li>Both only load a native library from a file that is a <code>.dll</code> under its real name on disk. A file with another name that is reached through its 8.3 short name (<code>X~1.DLL</code>) is refused.</li>
 </ul>
 <p>For a complete list of available Lua standard libraries and disabled functions, see <a href="general/Lua-Standard-Libraries.html">Lua Standard Libraries</a>.</p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>

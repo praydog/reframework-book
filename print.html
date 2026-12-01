@@ -229,6 +229,13 @@ extern &quot;C&quot; __declspec(dllexport) bool reframework_plugin_initialize(co
 }
 </code></pre>
 <p>Optionally, you can specify a DllMain if for example your plugin absolutely needs to load immediately, or do not want the additional functionality of REFramework's plugin API.</p>
+<h3 id="notes-on-the-plugin-api"><a class="header" href="#notes-on-the-plugin-api">Notes on the plugin API</a></h3>
+<ul>
+<li>Callbacks can be registered at any time, also from inside another callback: for example <code>on_imgui_frame</code> from your first <code>on_present</code> call. A callback registered while its own event is being handled is first called the next time the event occurs.</li>
+<li><code>type_definition-&gt;get_full_name(type, out, out_size, out_len)</code> writes a NUL-terminated string, so <code>out_size</code> must be larger than the name's length. If it is not, the function returns <code>REFRAMEWORK_ERROR_OUT_TOO_SMALL</code>. The <code>get_full_name()</code> wrapper in <code>API.hpp</code> takes care of this.</li>
+<li><code>get_methods</code>, <code>get_fields</code> and <code>get_params</code> always write their count out-parameter. It is 0 when there is nothing to return.</li>
+<li><code>managed_object-&gt;release</code> does not destroy an object inside the call. The last release of an object is carried out two frames later on the game thread, and <code>managed_object-&gt;get_ref_count</code> already reads 0 in the meantime. See <a href="api/types/REManagedObject.html#selfrelease">REManagedObject:release</a> for the details, which are the same for plugins.</li>
+</ul>
 <h3 id="example-of-using-native-sdk-functionality"><a class="header" href="#example-of-using-native-sdk-functionality">Example of using native SDK functionality</a></h3>
 <pre><code class="language-cpp">// Grabbing the game window size with a C++ call and invoke
 auto&amp; api = API::get();
@@ -1381,7 +1388,7 @@ end)
 <p>See also:</p>
 <ul>
 <li><a href="api/general/Notes-on-Return-Types.html">Notes on Return Types</a> — How method return values are auto-converted.</li>
-<li><a href="api/general/Notes-on-Method-Arguments.html">Notes on Method Arguments</a> — Handling ByRef parameters in hooks.</li>
+<li><a href="api/general/Notes-on-Method-Arguments.html">Notes on Method Arguments</a> — How numbers are passed to method calls, and handling ByRef parameters in hooks.</li>
 <li><a href="api/general/best-practices.html">Best Practices</a> — Shared state, hooking gotchas, and performance tips.</li>
 <li><a href="api/general/Lua-Standard-Libraries.html">Lua Standard Libraries</a> — Which Lua standard libraries are available and which functions are disabled.</li>
 </ul>
@@ -1433,6 +1440,20 @@ end)
 </li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="notes-on-method-arguments"><a class="header" href="#notes-on-method-arguments">Notes on Method Arguments</a></h1>
+<h2 id="number-arguments-in-method-calls"><a class="header" href="#number-arguments-in-method-calls">Number arguments in method calls</a></h2>
+<p>This applies to <a href="api/general/../types/REManagedObject.html#selfcallmethod_name-args">REManagedObject:call</a>, <code>obj:method(...)</code>, <a href="api/general/../types/REMethodDefinition.html#selfcallobj-args">REMethodDefinition:call</a>, <a href="api/general/../sdk.html#sdkcall_native_funcobject-type_definition-method_name-args">sdk.call_native_func</a> and <a href="api/general/../types/ValueType.html#selfcallname-args">ValueType:call</a>.</p>
+<p>A Lua number is converted to the type of the parameter it is passed to. It does not matter whether it is an integer or a float in Lua:</p>
+<ul>
+<li><code>System.Single</code> and <code>System.Double</code> parameters get a floating point value: <code>5</code> arrives as <code>5.0</code>.</li>
+<li>Integer, <code>System.Boolean</code>, <code>System.Char</code> and enum parameters get an integer. A float loses its fraction: <code>4 / 2</code> (which is <code>2.0</code> in Lua) arrives as <code>2</code>.</li>
+<li><code>out</code>, <code>ref</code> and pointer parameters take an address. A Lua integer passed there is used as that address.</li>
+</ul>
+<pre><code class="language-lua">local sqrt = sdk.find_type_definition(&quot;System.Math&quot;):get_method(&quot;Sqrt(System.Double)&quot;)
+local root = sqrt:call(nil, 4) -- 2.0
+
+local str = sdk.create_managed_string(&quot;ABCDEF&quot;)
+local tail = str:call(&quot;Substring(System.Int32)&quot;, 4 / 2) -- &quot;CDEF&quot;
+</code></pre>
 <h2 id="sdkhook-method-arguments"><a class="header" href="#sdkhook-method-arguments"><a href="api/general/../sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a> method arguments</a></h2>
 <p><code>ByRef</code> parameters are not correctly supported by REFramework. <code>ByRef</code> parameters are essentially <code>T**</code> instead of <code>T*</code> type pointers. They are usually used for out parameters.</p>
 <p>These will need to be manually dereferenced using a trick by instantiating a <code>System.UInt64</code> and reading the <code>mValue</code> field to dereference it.</p>
@@ -1617,9 +1638,10 @@ Draws a 3D capsule with a 2D approximation in world space.</p>
 <h2 id="path-safety-rules"><a class="header" href="#path-safety-rules">Path Safety Rules</a></h2>
 <p>All file APIs (<code>fs.read</code>, <code>fs.write</code>, <code>fs.glob</code>, <code>io.open</code>, <code>io.lines</code>, <code>io.input</code>, <code>io.output</code>, <code>require</code>, <code>package.loadlib</code>) enforce the following rules:</p>
 <ul>
-<li>All paths are <strong>relative</strong>; absolute paths are rejected.</li>
+<li>All paths are <strong>relative</strong>. A path with a drive or a root raises an error: <code>C:\foo</code>, but also <code>\foo</code>, <code>/foo</code> and <code>C:foo</code>.</li>
 <li>Parent directory traversal (<code>..</code>) is rejected.</li>
-<li>Writing <code>.dll</code> or <code>.exe</code> files is blocked.</li>
+<li><code>fs</code> and <code>io</code> functions refuse <code>.dll</code> and <code>.exe</code> files, so a script can't write one. The check uses the name Windows gives the file, which drops trailing dots and spaces, so a name like <code>x.dll.</code> is refused too.</li>
+<li><code>fs</code> and <code>io</code> functions and <code>package.loadlib</code> reject paths that contain a NUL character.</li>
 <li>By default, paths resolve under <code>reframework/data/</code>.</li>
 </ul>
 <h3 id="path-tokens"><a class="header" href="#path-tokens">Path Tokens</a></h3>
@@ -1638,8 +1660,9 @@ Draws a 3D capsule with a 2D approximation in world space.</p>
 </ul>
 <h2 id="require-and-packageloadlib"><a class="header" href="#require-and-packageloadlib">require and package.loadlib</a></h2>
 <ul>
-<li><code>require</code> is wrapped with the same path safety rules. <code>package.path</code>, <code>package.cpath</code>, and <code>package.searchers</code> are reset to pristine values before each <code>require</code> call.</li>
-<li><code>package.loadlib</code> is restricted to safe paths and only allows <code>.dll</code> extensions.</li>
+<li><code>require</code> is wrapped with the same path safety rules: a module name containing <code>..</code> or starting with a drive or a root raises an error. <code>package.path</code>, <code>package.cpath</code>, and <code>package.searchers</code> are reset to pristine values before each <code>require</code> call.</li>
+<li><code>package.loadlib(path, funcname)</code> is restricted to safe paths and only allows <code>.dll</code> extensions. The DLL is loaded from the resolved path, by default inside <code>reframework/data/</code>. It is not looked up by name in the game directory, the system directories or <code>PATH</code>. On failure it returns <code>nil</code> plus an error message, like Lua's own <code>package.loadlib</code>.</li>
+<li>Both only load a native library from a file that is a <code>.dll</code> under its real name on disk. A file with another name that is reached through its 8.3 short name (<code>X~1.DLL</code>) is refused.</li>
 </ul>
 <p>For a complete list of available Lua standard libraries and disabled functions, see <a href="api/general/Lua-Standard-Libraries.html">Lua Standard Libraries</a>.</p>
 <h2 id="methods-1"><a class="header" href="#methods-1">Methods</a></h2>
@@ -1779,6 +1802,8 @@ end)
 <h3 id="imguibegin_rect"><a class="header" href="#imguibegin_rect"><code>imgui.begin_rect()</code></a></h3>
 <h3 id="imguiend_rectadditional_size-rounding"><a class="header" href="#imguiend_rectadditional_size-rounding"><code>imgui.end_rect(additional_size, rounding)</code></a></h3>
 <p>These two methods draw a rectangle around the elements between <code>begin_rect</code> and <code>end_rect</code></p>
+<p><code>additional_size</code> is optional: extra space in pixels between the elements and the rectangle. Defaults to 0.</p>
+<p><code>rounding</code> is optional: the corner rounding of the rectangle. Defaults to the style's frame rounding.</p>
 <h3 id="imguibegin_disableddisabledtrue"><a class="header" href="#imguibegin_disableddisabledtrue"><code>imgui.begin_disabled(disabled=true)</code></a></h3>
 <h3 id="imguiend_disabled"><a class="header" href="#imguiend_disabled"><code>imgui.end_disabled()</code></a></h3>
 <p>These two methods will disable and darken elements in between it.</p>
@@ -1796,6 +1821,7 @@ end)
 <h3 id="imguitext_coloredtext-color"><a class="header" href="#imguitext_coloredtext-color"><code>imgui.text_colored(text, color)</code></a></h3>
 <p>Draws text with color.</p>
 <p><code>color</code> is an integer color in the form ARGB.</p>
+<p><code>text</code> is drawn as it is. <code>%</code> needs no escaping.</p>
 <h3 id="imguicheckboxlabel-value"><a class="header" href="#imguicheckboxlabel-value"><code>imgui.checkbox(label, value)</code></a></h3>
 <p>Returns a tuple of <code>changed</code>, <code>value</code></p>
 <h3 id="imguidrag_floatlabel-value-speed-min-max-display_format-optional"><a class="header" href="#imguidrag_floatlabel-value-speed-min-max-display_format-optional"><code>imgui.drag_float(label, value, speed, min, max, display_format (optional))</code></a></h3>
@@ -1843,6 +1869,7 @@ end)
 <h3 id="imguitree_node_str_idid-label"><a class="header" href="#imguitree_node_str_idid-label"><code>imgui.tree_node_str_id(id, label)</code></a></h3>
 <h3 id="imguitree_pop"><a class="header" href="#imguitree_pop"><code>imgui.tree_pop()</code></a></h3>
 <p>All of the above <code>tree</code> functions must have a corresponding <code>tree_pop</code>!</p>
+<p>The <code>label</code> of <code>tree_node_ptr_id</code> and <code>tree_node_str_id</code> is drawn as it is. <code>%</code> needs no escaping.</p>
 <h3 id="imguisame_line"><a class="header" href="#imguisame_line"><code>imgui.same_line()</code></a></h3>
 <h3 id="imguispacing"><a class="header" href="#imguispacing"><code>imgui.spacing()</code></a></h3>
 <h3 id="imguinew_line"><a class="header" href="#imguinew_line"><code>imgui.new_line()</code></a></h3>
@@ -1850,8 +1877,10 @@ end)
 <h3 id="imguiis_item_active"><a class="header" href="#imguiis_item_active"><code>imgui.is_item_active()</code></a></h3>
 <h3 id="imguiis_item_focused"><a class="header" href="#imguiis_item_focused"><code>imgui.is_item_focused()</code></a></h3>
 <h3 id="imguicollapsing_headername"><a class="header" href="#imguicollapsing_headername"><code>imgui.collapsing_header(name)</code></a></h3>
-<h3 id="imguiload_fontfilepath-size-ranges"><a class="header" href="#imguiload_fontfilepath-size-ranges"><code>imgui.load_font(filepath, size, [ranges])</code></a></h3>
-<p>Loads a font file from the <code>reframework/fonts</code> subdirectory at the specified <code>size</code> with optional Unicode <code>ranges</code> (an array of start, end pairs ending with 0). Returns a handle for use with <code>imgui.push_font()</code>. If <code>filepath</code> is nil, it will load the default font at the specified size.</p>
+<h3 id="imguiload_fontfilepath-size"><a class="header" href="#imguiload_fontfilepath-size"><code>imgui.load_font(filepath, size)</code></a></h3>
+<p>Loads a font file from the <code>reframework/fonts</code> subdirectory at the specified <code>size</code>. Returns a handle for use with <code>imgui.push_font()</code>. If <code>filepath</code> is nil or the file does not exist, the handle is the default font at the specified size.</p>
+<p>Older builds took a third argument, <code>ranges</code>. Glyphs are now loaded from the font when they are first drawn, so it is no longer needed and is ignored.</p>
+<p><code>filepath</code> must be relative. A path that contains <code>..</code> or starts with a drive or a root (<code>C:\foo</code>, <code>\foo</code>, <code>C:foo</code>) raises an error.</p>
 <h3 id="imguipush_fontfont-size"><a class="header" href="#imguipush_fontfont-size"><code>imgui.push_font(font, size)</code></a></h3>
 <p>Sets the font to be used for the next set of ImGui widgets/draw commands until <a href="api/imgui.html#imguipop_font">imgui.pop_font</a> is called. <code>size</code> is optional.</p>
 <h3 id="imguipop_font"><a class="header" href="#imguipop_font"><code>imgui.pop_font()</code></a></h3>
@@ -1874,7 +1903,9 @@ end)
 <h3 id="imguipush_idid"><a class="header" href="#imguipush_idid"><code>imgui.push_id(id)</code></a></h3>
 <p><code>id</code> can be an <code>int</code>, <code>const char*</code>, or <code>void*</code>.</p>
 <h3 id="imguipop_id"><a class="header" href="#imguipop_id"><code>imgui.pop_id()</code></a></h3>
-<h3 id="imguiget_id"><a class="header" href="#imguiget_id"><code>imgui.get_id()</code></a></h3>
+<h3 id="imguiget_idid"><a class="header" href="#imguiget_idid"><code>imgui.get_id(id)</code></a></h3>
+<p><code>id</code> can be an <code>int</code>, <code>const char*</code>, or <code>void*</code>.</p>
+<p>Returns the ImGui ID of <code>id</code>. Like a widget's ID, it is hashed with the current ID stack, so the same <code>id</code> gives a different result inside another <a href="api/imgui.html#imguipush_idid">imgui.push_id</a> scope.</p>
 <h3 id="imguiget_mouse"><a class="header" href="#imguiget_mouse"><code>imgui.get_mouse()</code></a></h3>
 <p>Returns a <a href="api/types/VectorXf.html">Vector2f</a> corresponding to the user's mouse position in window space.</p>
 <h3 id="imguiprogress_barprogress-size-overlay"><a class="header" href="#imguiprogress_barprogress-size-overlay"><code>imgui.progress_bar(progress, size, overlay)</code></a></h3>
@@ -1928,15 +1959,15 @@ end)
 <h3 id="imguiis_mouse_double_clickedbutton"><a class="header" href="#imguiis_mouse_double_clickedbutton"><code>imgui.is_mouse_double_clicked(button)</code></a></h3>
 <p>Returns true if the specified mouse <code>button</code> was double-clicked during the current frame.</p>
 <h3 id="imguiindentindent_width"><a class="header" href="#imguiindentindent_width"><code>imgui.indent(indent_width)</code></a></h3>
-<p>Indents the current line by <code>indent_width</code> pixels.</p>
+<p>Indents the current line by <code>indent_width</code> pixels. Fractional widths work. A width of 0 indents by the style's default indent spacing.</p>
 <h3 id="imguiunindentindent_width"><a class="header" href="#imguiunindentindent_width"><code>imgui.unindent(indent_width)</code></a></h3>
-<p>Unindents the current line by <code>indent_width</code> pixels.</p>
+<p>Unindents the current line by <code>indent_width</code> pixels. Fractional widths work. A width of 0 unindents by the style's default indent spacing.</p>
 <h3 id="imguibegin_tooltip"><a class="header" href="#imguibegin_tooltip"><code>imgui.begin_tooltip()</code></a></h3>
 <p>Starts a tooltip window that will be drawn at the current cursor position.</p>
 <h3 id="imguiend_tooltip"><a class="header" href="#imguiend_tooltip"><code>imgui.end_tooltip()</code></a></h3>
 <p>Ends the current tooltip window.</p>
 <h3 id="imguiset_tooltiptext"><a class="header" href="#imguiset_tooltiptext"><code>imgui.set_tooltip(text)</code></a></h3>
-<p>Sets the text for the current tooltip window.</p>
+<p>Sets the text for the current tooltip window. <code>text</code> is shown as it is. <code>%</code> needs no escaping.</p>
 <h3 id="imguiopen_popupstr_id-flags"><a class="header" href="#imguiopen_popupstr_id-flags"><code>imgui.open_popup(str_id, flags)</code></a></h3>
 <p>Opens a popup with the specified str_id and flags.</p>
 <h3 id="imguibegin_popupstr_id-flags"><a class="header" href="#imguibegin_popupstr_id-flags"><code>imgui.begin_popup(str_id, flags)</code></a></h3>
@@ -2020,12 +2051,16 @@ end)
 <p>Returns the maximum vertical scroll position.</p>
 <h3 id="imguiset_scroll_here_xcenter_x_ratio"><a class="header" href="#imguiset_scroll_here_xcenter_x_ratio"><code>imgui.set_scroll_here_x(center_x_ratio)</code></a></h3>
 <p>Centers the horizontal scroll position.</p>
+<p><code>center_x_ratio</code> is optional and defaults to 0.5 (centered). 0 puts the current cursor position at the left edge of the visible area, 1 at the right edge.</p>
 <h3 id="imguiset_scroll_here_ycenter_y_ratio"><a class="header" href="#imguiset_scroll_here_ycenter_y_ratio"><code>imgui.set_scroll_here_y(center_y_ratio)</code></a></h3>
 <p>Centers the vertical scroll position.</p>
+<p><code>center_y_ratio</code> is optional and defaults to 0.5 (centered). 0 puts the current cursor position at the top edge of the visible area, 1 at the bottom edge.</p>
 <h3 id="imguiset_scroll_from_pos_xlocal_x-center_x_ratio"><a class="header" href="#imguiset_scroll_from_pos_xlocal_x-center_x_ratio"><code>imgui.set_scroll_from_pos_x(local_x, center_x_ratio)</code></a></h3>
 <p>Sets the horizontal scroll position from the specified <code>local_x</code> and <code>center_x_ratio</code>.</p>
+<p><code>center_x_ratio</code> is optional and defaults to 0.5 (centered).</p>
 <h3 id="imguiset_scroll_from_pos_ylocal_y-center_y_ratio"><a class="header" href="#imguiset_scroll_from_pos_ylocal_y-center_y_ratio"><code>imgui.set_scroll_from_pos_y(local_y, center_y_ratio)</code></a></h3>
 <p>Sets the vertical scroll position from the specified <code>local_y</code> and <code>center_y_ratio</code>.</p>
+<p><code>center_y_ratio</code> is optional and defaults to 0.5 (centered).</p>
 <h2 id="table-api"><a class="header" href="#table-api">Table API</a></h2>
 <h3 id="imguibegin_tablestr_id-column-flags-outer_size-inner_width"><a class="header" href="#imguibegin_tablestr_id-column-flags-outer_size-inner_width"><code>imgui.begin_table(str_id, column, flags, outer_size, inner_width)</code></a></h3>
 <p>Begins a new table with the specified <code>str_id</code>, <code>column</code> count, <code>flags</code>, <code>outer_size</code>, and <code>inner_width</code>.</p>
@@ -2066,6 +2101,7 @@ end)
 <p>Returns the current row index.</p>
 <h3 id="imguitable_get_column_namecolumn"><a class="header" href="#imguitable_get_column_namecolumn"><code>imgui.table_get_column_name(column)</code></a></h3>
 <p>Returns the name of the specified <code>column</code> in the current table.</p>
+<p><code>column</code> is optional and defaults to the current column.</p>
 <h3 id="imguitable_get_column_flagscolumn"><a class="header" href="#imguitable_get_column_flagscolumn"><code>imgui.table_get_column_flags(column)</code></a></h3>
 <p>Returns the flags of the specified <code>column</code> in the current table.</p>
 <h3 id="imguitable_set_bg_colortarget-color-column"><a class="header" href="#imguitable_set_bg_colortarget-color-column"><code>imgui.table_set_bg_color(target, color, column)</code></a></h3>
@@ -2235,8 +2271,10 @@ local function f() end
 <p>Takes a Lua value (usually a table) and turns it into a JSON string. Returns an empty string on error. If unspecified, <code>indent</code> will default to -1.</p>
 <h3 id="jsonload_filefilepath"><a class="header" href="#jsonload_filefilepath"><code>json.load_file(filepath)</code></a></h3>
 <p>Loads a JSON file identified by <code>filepath</code> relative to the <code>reframework/data</code> subdirectory and returns it as a Lua value (usually a table). Returns <code>nil</code> if the file does not exist.</p>
+<p><code>filepath</code> must be relative. A path that contains <code>..</code> or starts with a drive or a root (<code>C:\foo</code>, <code>\foo</code>, <code>C:foo</code>) raises an error.</p>
 <h3 id="jsondump_filefilepath-value-indent"><a class="header" href="#jsondump_filefilepath-value-indent"><code>json.dump_file(filepath, value, [indent])</code></a></h3>
 <p>Takes a Lua value (usually a table), and turns it into a JSON file identified as <code>filepath</code> relative to the <code>reframework/data</code> subdirectory.  Returns <code>true</code> if the dump was successful, <code>false</code> otherwise. If unspecified, <code>indent</code> will default to 4</p>
+<p><code>filepath</code> must be relative. With a path that contains <code>..</code> or starts with a drive or a root (<code>C:\foo</code>, <code>\foo</code>, <code>C:foo</code>), nothing is written and <code>false</code> is returned.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="log"><a class="header" href="#log">log</a></h1>
 <p>Tools for logging to REFramework's log.</p>
 <h2 id="methods-4"><a class="header" href="#methods-4">Methods</a></h2>
@@ -2860,6 +2898,16 @@ local function post_function(retval)
     return retval
 end
 </code></pre>
+<h4 id="methods-that-return-a-struct"><a class="header" href="#methods-that-return-a-struct">Methods that return a struct</a></h4>
+<p>Methods that return a value type other than a primitive or an enum (<code>via.vec3</code>, <code>via.Quaternion</code>, <code>via.mat4</code>, <code>via.Size</code>, and so on) receive the buffer for that return value as their first native argument. <code>args</code> follows the native order for them, so everything moves up one slot:</p>
+<ul>
+<li><code>args[1]</code> = the return buffer</li>
+<li><code>args[2]</code> = thread_context</li>
+<li><code>args[3]</code> = &quot;this&quot; (instance methods), then the parameters; for a static method the parameters start at <code>args[3]</code></li>
+</ul>
+<p>Struct parameters (larger than 8 bytes) arrive as pointers to the value; read them with e.g. <code>sdk.to_valuetype(args[3], &quot;via.vec3&quot;)</code>. In the post function, <code>retval</code> is the return buffer.</p>
+<h4 id="lifetime-of-args"><a class="header" href="#lifetime-of-args">Lifetime of <code>args</code></a></h4>
+<p>The <code>args</code> table is only valid inside the pre function. When the pre function returns, the table is cleared and reused for later hooks, so a reference kept after that (in a global, an upvalue or <a href="api/thread.html#threadget_hook_storage">thread.get_hook_storage()</a>) will be empty or hold another call's values. Copy the values you need instead of keeping the table. The hook storage table itself is reused the same way once the post function returns.</p>
 <p>Example hook:</p>
 <pre><code class="language-lua">local function on_pre_get_timescale(args)
 end
@@ -2918,8 +2966,7 @@ sdk.hook(sdk.find_type_definition(&quot;via.Scene&quot;):get_method(&quot;get_Ti
 <p><code>value</code> can be any of the following types:</p>
 <ul>
 <li>An <a href="api/types/REManagedObject.html">REManagedObject*</a></li>
-<li>A lua number convertible to <code>int64_t</code></li>
-<li>A lua number convertible to <code>double</code></li>
+<li>A lua number. An integer is used as it is. A float is rounded to the nearest integer: <code>sdk.to_ptr(1.5)</code> is the same as <code>sdk.to_ptr(2)</code>. To keep a float's bits, use <a href="api/sdk.html#sdkfloat_to_ptrnumber">sdk.float_to_ptr</a></li>
 <li>A lua boolean</li>
 <li>A <code>void*</code>, in which case it is returned as-is</li>
 </ul>
@@ -2938,7 +2985,7 @@ sdk.hook(sdk.find_type_definition(&quot;via.Scene&quot;):get_method(&quot;get_Ti
 If <code>obj</code> is already a ValueType, it is returned unchanged.</li>
 </ul>
 <h3 id="sdkfloat_to_ptrnumber"><a class="header" href="#sdkfloat_to_ptrnumber"><code>sdk.float_to_ptr(number)</code></a></h3>
-<p>Converts <code>number</code> to a <code>void*</code>.</p>
+<p>Converts <code>number</code> to a <code>void*</code> that holds its bits as a 32-bit float (<code>System.Single</code>). Use it to change a <code>System.Single</code> argument or return value in a hook.</p>
 <h3 id="sdkcopy_to_clipboardtext"><a class="header" href="#sdkcopy_to_clipboardtext"><code>sdk.copy_to_clipboard(text)</code></a></h3>
 <p>Copies <code>text</code> to the clipboard. Returns <code>true</code> on success, <code>false</code> if clipboard operations fail.</p>
 <h3 id="sdkto_resourceptr"><a class="header" href="#sdkto_resourceptr"><code>sdk.to_resource(ptr)</code></a></h3>
@@ -3033,7 +3080,7 @@ If <code>obj</code> is already a ValueType, it is returned unchanged.</li>
 <h2 id="threadget_hook_storage"><a class="header" href="#threadget_hook_storage"><code>thread.get_hook_storage()</code></a></h2>
 <p>Returns the ephemeral hook storage meant to be used within <a href="api/sdk.html#sdkhookmethod_definition-pre_function-post_function-ignore_jmp">sdk.hook</a>.</p>
 <p>This is preferred over storing variables you need in a global variable in the <code>pre</code> hook when you need the data in the <code>post</code> hook.</p>
-<p>The hook storage is popped/destroyed at the end of the <code>post</code> hook. Safe to be used within a recursive context.</p>
+<p>The hook storage is popped/destroyed at the end of the <code>post</code> hook. Safe to be used within a recursive context: when your callback calls another hooked method, that call gets its own storage, and <code>thread.get_hook_storage()</code> returns yours again once the call has returned. The table is then cleared and reused for later hooks, so don't keep a reference to it past the <code>post</code> hook; copy the values you need.</p>
 <p>This API is preferred because there are no longer any guarantees that the entire hook will be locked during pre/post hooks, due to deadlocking issues seen.</p>
 <h3 id="example-2"><a class="header" href="#example-2">Example</a></h3>
 <pre><code class="language-lua">local pawn_t = sdk.find_type_definition(&quot;app.Pawn&quot;)
@@ -3115,7 +3162,9 @@ sdk.hook(
 <h3 id="vectorxf---vectorxf"><a class="header" href="#vectorxf---vectorxf"><code>VectorXf - VectorXf</code></a></h3>
 <p><code>VectorXf</code> subtraction.</p>
 <h3 id="vectorxf--scalar"><a class="header" href="#vectorxf--scalar"><code>VectorXf * scalar</code></a></h3>
-<p><code>VectorXf</code> <code>scalar</code> multiplication.</p>
+<h3 id="scalar--vectorxf"><a class="header" href="#scalar--vectorxf"><code>scalar * VectorXf</code></a></h3>
+<p><code>VectorXf</code> <code>scalar</code> multiplication. The scalar can be on either side.</p>
+<p>Multiplying two vectors (<code>VectorXf * VectorXf</code>) raises an error.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="matrix4x4f"><a class="header" href="#matrix4x4f">Matrix4x4f</a></h1>
 <h2 id="constructors"><a class="header" href="#constructors">Constructors</a></h2>
 <h3 id="matrix4x4fnew"><a class="header" href="#matrix4x4fnew"><code>Matrix4x4f.new()</code></a></h3>
@@ -3146,9 +3195,9 @@ sdk.hook(
 <h3 id="matrix4x4f--vector4f"><a class="header" href="#matrix4x4f--vector4f"><code>Matrix4x4f * Vector4f</code></a></h3>
 <p><code>Matrix4x4f</code> <a href="api/types/VectorXf.html">Vector4f</a> multiplication.</p>
 <h3 id="matrix4x4fi"><a class="header" href="#matrix4x4fi"><code>Matrix4x4f[i]</code></a></h3>
-<p><code>Matrix4x4f</code> element indexing (read). Valid range is <code>[0, 4)</code>. Returns a <a href="api/types/VectorXf.html">Vector4f</a>.</p>
+<p><code>Matrix4x4f</code> element indexing (read). Valid range is <code>[0, 4)</code>. Returns a <a href="api/types/VectorXf.html">Vector4f</a>. An index outside the range returns <code>nil</code>.</p>
 <h3 id="matrix4x4fi--vector4f"><a class="header" href="#matrix4x4fi--vector4f"><code>Matrix4x4f[i] = Vector4f</code></a></h3>
-<p><code>Matrix4x4f</code> element assignment (write). Sets row <code>i</code> to the given <a href="api/types/VectorXf.html">Vector4f</a>.</p>
+<p><code>Matrix4x4f</code> element assignment (write). Sets row <code>i</code> to the given <a href="api/types/VectorXf.html">Vector4f</a>. An index outside <code>[0, 4)</code> raises an error.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="quaternion"><a class="header" href="#quaternion">Quaternion</a></h1>
 <h2 id="constructors-1"><a class="header" href="#constructors-1">Constructors</a></h2>
 <h3 id="quaternionnew"><a class="header" href="#quaternionnew"><code>Quaternion.new()</code></a></h3>
@@ -3200,9 +3249,9 @@ sdk.hook(
 <h3 id="quaternion--vector4f"><a class="header" href="#quaternion--vector4f"><code>Quaternion * Vector4f</code></a></h3>
 <p><code>Quaternion</code> <a href="api/types/VectorXf.html">Vector4f</a> multiplication.</p>
 <h3 id="quaternioni"><a class="header" href="#quaternioni"><code>Quaternion[i]</code></a></h3>
-<p><code>Quaternion</code> element indexing (read). Valid range is <code>[0, 4)</code>.</p>
+<p><code>Quaternion</code> element indexing (read). Valid range is <code>[0, 4)</code>. An index outside the range returns <code>nil</code>.</p>
 <h3 id="quaternioni--float"><a class="header" href="#quaternioni--float"><code>Quaternion[i] = float</code></a></h3>
-<p><code>Quaternion</code> element assignment (write). Sets component <code>i</code> to the given float.</p>
+<p><code>Quaternion</code> element assignment (write). Sets component <code>i</code> to the given float. An index outside <code>[0, 4)</code> raises an error.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="recomponent"><a class="header" href="#recomponent">REComponent</a></h1>
 <p><code>REComponents</code> are fundamental building blocks for all <code>GameObjects</code>. They can be removed and added at runtime to <code>GameObjects</code>.</p>
 <p>Inherits from <a href="api/types/REManagedObject.html">REManagedObject</a>.</p>
@@ -3227,6 +3276,7 @@ sdk.hook(
 <li><a href="api/types/REManagedObject.html">REManagedObject</a>*</li>
 <li><code>void*</code> pointing to a <a href="api/types/REManagedObject.html">REManagedObject</a> or <a href="api/types/ValueType.html">ValueType</a></li>
 </ul>
+<p>For a literal (<code>const</code>) <code>System.String</code> field, returns the constant's text as a Lua string. The same goes for <a href="api/types/REManagedObject.html#selfget_fieldname">REManagedObject:get_field</a> and <code>obj.field_name</code>.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="remanagedobject"><a class="header" href="#remanagedobject">REManagedObject</a></h1>
 <p>REManagedObjects are the basic building blocks of most types in the engine (unless they're native types).</p>
 <p>They are returned from methods like:</p>
@@ -3275,9 +3325,13 @@ end
 <p>Returns an <code>RETypeDefinition*</code>.</p>
 <h3 id="selfget_fieldname"><a class="header" href="#selfget_fieldname"><code>self:get_field(name)</code></a></h3>
 <p>Return type is dependent on the field type.</p>
+<p>A literal (<code>const</code>) <code>System.String</code> field returns the constant's text.</p>
 <h3 id="selfset_fieldname-value"><a class="header" href="#selfset_fieldname-value"><code>self:set_field(name, value)</code></a></h3>
+<p>For a value type field, <code>value</code> can be a <a href="api/types/ValueType.html">ValueType</a> of the field's type: its value is copied into the field. A <code>ValueType</code> of another type raises an error.</p>
 <h3 id="selfget_address"><a class="header" href="#selfget_address"><code>self:get_address()</code></a></h3>
 <h3 id="selfget_reference_count"><a class="header" href="#selfget_reference_count"><code>self:get_reference_count()</code></a></h3>
+<p>Returns the object's reference count.</p>
+<p>Right after the object's last reference was released, this returns 0, although the object still exists for about two more frames (see <a href="api/types/REManagedObject.html#selfrelease">self:release</a>).</p>
 <h3 id="selfget_object_size"><a class="header" href="#selfget_object_size"><code>self:get_object_size()</code></a></h3>
 <p>Returns the size of the object in bytes.</p>
 <h3 id="selfdeserialize_nativedata-objects"><a class="header" href="#selfdeserialize_nativedata-objects"><code>self:deserialize_native(data, objects)</code></a></h3>
@@ -3287,14 +3341,35 @@ end
 <h2 id="dangerous-methods"><a class="header" href="#dangerous-methods">Dangerous Methods</a></h2>
 <p>Only use these if necessary!</p>
 <h3 id="selfadd_ref"><a class="header" href="#selfadd_ref"><code>self:add_ref()</code></a></h3>
-<p>Increments the object's internal reference count.</p>
+<p>Increments the object's internal reference count. Returns the object, so the call can be chained.</p>
+<p>Lua holds at most one reference per object this way: calling <code>add_ref()</code> again on an object Lua already holds a reference to adds nothing.</p>
+<p>Calling it on an object you gave up with <code>self:release()</code> takes a reference again, as long as the object still exists. The object it returns is the same Lua object you called it on.</p>
 <h3 id="selfadd_ref_permanent"><a class="header" href="#selfadd_ref_permanent"><code>self:add_ref_permanent()</code></a></h3>
 <p>Increments the object's internal reference count without REFramework managing it. Any objects created with REFramework and also using this method will not be deleted after the Lua state is destroyed.</p>
 <h3 id="selfrelease"><a class="header" href="#selfrelease"><code>self:release()</code></a></h3>
-<p>Decrements the object's internal reference count. Destroys the object if it reaches 0. Can only be used on objects managed by Lua.</p>
+<p>Decrements the object's internal reference count. Can only be used on objects managed by Lua.</p>
+<p>If that was the last reference, the object is not destroyed inside the call. REFramework passes the last release on to the engine two frames later, on the game thread at a frame boundary. The engine destroys the object then, or in some games a few frames after that. During those two frames:</p>
+<ul>
+<li><code>self:get_reference_count()</code> already returns 0.</li>
+<li>Another <code>self:release()</code> or <code>self:force_release()</code> on the object does nothing: there is no reference left to give up.</li>
+<li><code>self:add_ref()</code> takes a new reference and keeps the object alive.</li>
+</ul>
+<p>The delay is what makes <code>add_ref()</code> followed by <code>release()</code> safe on an object you just created. A small new object lives in a memory page the engine keeps for the current thread's new objects, and <code>add_ref()</code> makes the object's reference the only thing that keeps that page alive. Releasing it before the thread's next cleanup would destroy the object and free the page while the engine still allocates from it, and the game could crash some frames later in unrelated code. Two frames later the cleanup has run.</p>
+<pre><code class="language-lua">local arr = sdk.create_managed_array(&quot;System.Int32&quot;, 4):add_ref()
+
+-- ... use arr, also in later frames ...
+
+arr:release()
+-- arr:get_reference_count() is 0 now; the array is destroyed two frames later.
+-- Don't use arr after this.
+</code></pre>
 <h3 id="selfforce_release"><a class="header" href="#selfforce_release"><code>self:force_release()</code></a></h3>
-<p>Decrements the object's internal reference count. Destroys the object if it reaches 0. Can be used on any REManagedObject. Can crash the game or cause undefined behavior.</p>
-<p>When a new Lua reference is created to an <a href="api/types/REManagedObject.html">REManagedObject</a>, REFramework automatically increments its reference count internally with <code>self:add_ref()</code>. This will keep the object alive until you are no longer referencing the object in Lua. <code>self:release()</code> is automatically called when Lua is no longer referencing the object anywhere.</p>
+<p>Decrements the object's internal reference count, also when Lua holds no reference to it. Can be used on any REManagedObject. Can crash the game or cause undefined behavior.</p>
+<p>The object is destroyed when the count reaches 0, with the same two-frame delay as for <a href="api/types/REManagedObject.html#selfrelease">self:release</a>.</p>
+<h3 id="automatic-reference-counting"><a class="header" href="#automatic-reference-counting">Automatic reference counting</a></h3>
+<p>When a new Lua reference is created to an <a href="api/types/REManagedObject.html">REManagedObject</a> whose reference count is above 0, REFramework automatically increments its reference count internally with <code>self:add_ref()</code>. This will keep the object alive until you are no longer referencing the object in Lua.</p>
+<p>An object with a count of 0 or less is one the engine just created and still treats as local to the current thread. Lua gets it without a reference, so the variable does not keep it alive: the engine frees it at its next cleanup of local objects, normally by the next frame. Use it right away, or call <code>self:add_ref()</code> on it to keep it.</p>
+<p>When Lua is no longer referencing the object anywhere, REFramework releases that reference for you. This does not happen inside Lua's garbage collection: the reference is released a few frames after Lua has collected the object's userdata. The userdata has no <code>__gc</code> metamethod (<code>getmetatable(obj).__gc</code> is <code>nil</code>).</p>
 <p>The only time you will need to manually call <code>self:add_ref()</code> and <code>self:release()</code> is when a newly created object is returned by the engine, e.g. an array, or something from <code>sdk.create_instance()</code>.</p>
 <p>A more in-depth explanation can be found in the &quot;FrameGC Algorithm&quot; section of this GDC presentation by Capcom:</p>
 <p><a href="https://github.com/praydog/re-engine-blog-backup/blob/master/3d-reengine/2021_03_10_achieve_rapid_iteration_re_engine_design.md#framegc-method">https://github.com/kasicass/blog/blob/master/3d-reengine/2021_03_10_achieve_rapid_iteration_re_engine_design.md#framegc-algorithm-17</a></p>
@@ -3310,6 +3385,8 @@ end
 <h3 id="selfwrite_qwordoffset-value"><a class="header" href="#selfwrite_qwordoffset-value"><code>self:write_qword(offset, value)</code></a></h3>
 <h3 id="selfwrite_floatoffset-value"><a class="header" href="#selfwrite_floatoffset-value"><code>self:write_float(offset, value)</code></a></h3>
 <h3 id="selfwrite_doubleoffset-value"><a class="header" href="#selfwrite_doubleoffset-value"><code>self:write_double(offset, value)</code></a></h3>
+<p><code>offset</code> is in bytes from the start of the object. The whole value must lie inside the object: <code>read_qword</code> needs 8 bytes starting at <code>offset</code>, <code>read_byte</code> needs one. A read that does not fit returns 0, and a write that does not fit is dropped. Neither raises an error.</p>
+<p>The limit is the size of the object's type (<code>self:get_type_definition():get_size()</code>). Arrays and <code>System.String</code> objects are the exception: they are bounded by their real size, the one <code>self:get_object_size()</code> returns. So an array's elements can be read, and so can a String's length (at offset <code>0x10</code>) and its UTF-16 characters (from offset <code>0x14</code>).</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="remethoddefinition"><a class="header" href="#remethoddefinition">REMethodDefinition</a></h1>
 <p>Method descriptor.</p>
 <h2 id="methods-16"><a class="header" href="#methods-16">Methods</a></h2>
@@ -3445,6 +3522,10 @@ local holder = res:create_holder(&quot;via.motion.MotionFsm2ResourceHolder&quot;
 <h2 id="methods-21"><a class="header" href="#methods-21">Methods</a></h2>
 <h3 id="valuetypenewtype_definition"><a class="header" href="#valuetypenewtype_definition"><code>ValueType.new(type_definition)</code></a></h3>
 <h3 id="selfcallname-args"><a class="header" href="#selfcallname-args"><code>self:call(name, args...)</code></a></h3>
+<p>Calls the method <code>name</code> of the value's type, with the value as <code>this</code>. The return value depends on the method's return type.</p>
+<p>The full function prototype can be passed as <code>name</code>, as with <a href="api/types/REManagedObject.html#selfcallmethod_name-args">REManagedObject:call</a>.</p>
+<p>Changes the method makes to the value are written back into this <code>ValueType</code>.</p>
+<p>Methods the type inherits from <code>System.Object</code> or <code>System.Enum</code>, such as <code>GetType</code> and <code>ToString</code>, can be called as well.</p>
 <h3 id="selfget_fieldname-2"><a class="header" href="#selfget_fieldname-2"><code>self:get_field(name)</code></a></h3>
 <h3 id="selfset_fieldname-value-1"><a class="header" href="#selfset_fieldname-value-1"><code>self:set_field(name, value)</code></a></h3>
 <p>Note that this does not change anything in-game. <code>ValueType</code> is just a local copy.</p>
@@ -3468,6 +3549,7 @@ local holder = res:create_holder(&quot;via.motion.MotionFsm2ResourceHolder&quot;
 <h3 id="selfwrite_qwordoffset-value-1"><a class="header" href="#selfwrite_qwordoffset-value-1"><code>self:write_qword(offset, value)</code></a></h3>
 <h3 id="selfwrite_floatoffset-value-1"><a class="header" href="#selfwrite_floatoffset-value-1"><code>self:write_float(offset, value)</code></a></h3>
 <h3 id="selfwrite_doubleoffset-value-1"><a class="header" href="#selfwrite_doubleoffset-value-1"><code>self:write_double(offset, value)</code></a></h3>
+<p><code>offset</code> is in bytes from the start of the <code>ValueType</code>'s data. The whole value must lie inside the data: a read that does not fit returns 0, and a write that does not fit is dropped.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="reframeworknet"><a class="header" href="#reframeworknet">REFramework.NET</a></h1>
 <p>REFramework.NET is a C# scripting API that lets you build mods and plugins for RE Engine games. It provides direct access to the engine's type system, managed objects, and native functions through a generated typed proxy layer, with performance 3-7x faster than Lua (single-threaded) and up to 80x faster in multi-threaded scenarios.</p>
 <h2 id="features"><a class="header" href="#features">Features</a></h2>
@@ -4044,10 +4126,11 @@ public static void OnUnload()
 <p><strong>Signature:</strong> <code>static PreHookResult Method(Span&lt;ulong&gt; args)</code></p>
 <p>The <code>args</code> span contains raw pointers:</p>
 <table><thead><tr><th>Index</th><th>Value</th></tr></thead><tbody>
-<tr><td><code>args[0]</code></td><td>Thread context (internal, rarely needed)</td></tr>
+<tr><td><code>args[0]</code></td><td>Thread context (internal, rarely needed). The return buffer for methods that return a struct, see below</td></tr>
 <tr><td><code>args[1]</code></td><td><code>this</code> pointer of the instance the method was called on</td></tr>
 <tr><td><code>args[2+]</code></td><td>Method parameters in declaration order</td></tr>
 </tbody></table>
+<p><strong>Methods that return a struct.</strong> A method that returns a value type other than a primitive or an enum (<code>via.vec3</code>, <code>via.Quaternion</code>, <code>via.mat4</code>, <code>System.DateTime</code>, ...) receives the buffer for its return value as the first native argument. <code>args</code> follows the native order, so everything moves up one slot: <code>args[0]</code> is the return buffer, <code>args[1]</code> the thread context, <code>args[2]</code> <code>this</code> (instance methods), then the parameters; for a static method the parameters start at <code>args[2]</code>. In the post-hook, <code>retval</code> is the address of that buffer, not the value.</p>
 <p>Return <code>PreHookResult.Continue</code> to let the original method execute, or <code>PreHookResult.Skip</code> to suppress it entirely (the post-hook still fires).</p>
 <pre><code class="language-csharp">[MethodHook(typeof(app.SaveServiceManager), nameof(app.SaveServiceManager.reloadSaveSlotInfo), MethodHookType.Pre)]
 static PreHookResult OnPreReload(Span&lt;ulong&gt; args)
@@ -4203,16 +4286,17 @@ static void MyPostHook(ref ulong retval) { ... }
 <h3 id="argument-layout"><a class="header" href="#argument-layout">Argument layout</a></h3>
 <p>The <code>args</code> span contains the raw call arguments as <code>ulong</code> values:</p>
 <table><thead><tr><th>Index</th><th>Contents</th></tr></thead><tbody>
-<tr><td><code>args[0]</code></td><td>Thread context pointer (rarely needed — used for internal runtime calls)</td></tr>
+<tr><td><code>args[0]</code></td><td>Thread context pointer (rarely needed — used for internal runtime calls). The return buffer for methods that return a struct, see below</td></tr>
 <tr><td><code>args[1]</code></td><td><code>this</code> pointer for <strong>instance methods</strong></td></tr>
 <tr><td><code>args[2]</code>, <code>args[3]</code>, ...</td><td>Method parameters, in declaration order</td></tr>
 </tbody></table>
 <p>For <strong>static methods</strong> there is no <code>this</code> pointer — parameters start at <code>args[1]</code>:</p>
 <table><thead><tr><th>Index</th><th>Contents</th></tr></thead><tbody>
-<tr><td><code>args[0]</code></td><td>Thread context</td></tr>
+<tr><td><code>args[0]</code></td><td>Thread context (the return buffer for methods that return a struct, see below)</td></tr>
 <tr><td><code>args[1]</code></td><td>First parameter</td></tr>
 <tr><td><code>args[2]</code></td><td>Second parameter, etc.</td></tr>
 </tbody></table>
+<p><strong>Methods that return a struct.</strong> A method that returns a value type other than a primitive or an enum (<code>via.vec3</code>, <code>via.Quaternion</code>, <code>via.mat4</code>, <code>System.DateTime</code>, ...) receives the buffer for its return value as the first native argument. <code>args</code> follows the native order, so everything moves up one slot: <code>args[0]</code> is the return buffer, <code>args[1]</code> the thread context, <code>args[2]</code> <code>this</code> (instance methods), then the parameters; for a static method the parameters start at <code>args[2]</code>. In the post-hook, <code>retval</code> is the address of that buffer, not the value.</p>
 <h3 id="converting-arguments"><a class="header" href="#converting-arguments">Converting arguments</a></h3>
 <p>Reference-type arguments (objects, strings, arrays) are raw addresses. Convert them with <code>ManagedObject.ToManagedObject</code>, then cast to a typed proxy:</p>
 <pre><code class="language-csharp">[MethodHook(typeof(app.SaveDataService), nameof(app.SaveDataService.writeSaveData), MethodHookType.Pre)]
@@ -4224,7 +4308,7 @@ static PreHookResult OnWriteSave(Span&lt;ulong&gt; args) {
     return PreHookResult.Continue;
 }
 </code></pre>
-<p>Value-type parameters (<code>int</code>, <code>float</code>, <code>bool</code>, enums) are stored directly in the <code>ulong</code> — cast them to the appropriate type.</p>
+<p>Integer, <code>bool</code> and enum parameters are stored directly in the <code>ulong</code>: cast them. <code>float</code> and <code>double</code> parameters are stored as their bits: use <code>BitConverter.Int32BitsToSingle((int)args[n])</code> or <code>BitConverter.Int64BitsToDouble((long)args[n])</code>. Structs larger than 8 bytes arrive as a pointer to the value.</p>
 <h3 id="return-value"><a class="header" href="#return-value">Return value</a></h3>
 <table><thead><tr><th>Return</th><th>Effect</th></tr></thead><tbody>
 <tr><td><code>PreHookResult.Continue</code></td><td>Proceed to the original method (and any post-hooks)</td></tr>
@@ -4254,7 +4338,9 @@ static void OnPost()
 <p>The meaning of <code>retval</code> depends on the method's return type:</p>
 <table><thead><tr><th>Return type</th><th>What <code>retval</code> contains</th></tr></thead><tbody>
 <tr><td>Reference type (object, string, array)</td><td>Object address — convert with <code>ManagedObject.ToManagedObject(retval)</code></td></tr>
-<tr><td>Value type (<code>int</code>, <code>float</code>, <code>bool</code>, enum)</td><td>The raw value — cast directly</td></tr>
+<tr><td>Integer, <code>bool</code>, enum</td><td>The raw value — cast directly</td></tr>
+<tr><td><code>float</code>, <code>double</code></td><td>The value's bits — <code>BitConverter.Int32BitsToSingle((int)retval)</code> or <code>BitConverter.Int64BitsToDouble((long)retval)</code></td></tr>
+<tr><td>Struct (a value type other than a primitive or an enum)</td><td>Address of the return buffer, see <a href="api_cs/general/hooks.html#argument-layout">Argument layout</a></td></tr>
 <tr><td><code>void</code></td><td>Undefined — do not read</td></tr>
 </tbody></table>
 <p>Reading a reference-type return:</p>

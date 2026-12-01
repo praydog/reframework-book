@@ -231,6 +231,13 @@ extern &quot;C&quot; __declspec(dllexport) bool reframework_plugin_initialize(co
 }
 </code></pre>
 <p>Optionally, you can specify a DllMain if for example your plugin absolutely needs to load immediately, or do not want the additional functionality of REFramework's plugin API.</p>
+<h3 id="notes-on-the-plugin-api"><a class="header" href="#notes-on-the-plugin-api">Notes on the plugin API</a></h3>
+<ul>
+<li>Callbacks can be registered at any time, also from inside another callback: for example <code>on_imgui_frame</code> from your first <code>on_present</code> call. A callback registered while its own event is being handled is first called the next time the event occurs.</li>
+<li><code>type_definition-&gt;get_full_name(type, out, out_size, out_len)</code> writes a NUL-terminated string, so <code>out_size</code> must be larger than the name's length. If it is not, the function returns <code>REFRAMEWORK_ERROR_OUT_TOO_SMALL</code>. The <code>get_full_name()</code> wrapper in <code>API.hpp</code> takes care of this.</li>
+<li><code>get_methods</code>, <code>get_fields</code> and <code>get_params</code> always write their count out-parameter. It is 0 when there is nothing to return.</li>
+<li><code>managed_object-&gt;release</code> does not destroy an object inside the call. The last release of an object is carried out two frames later on the game thread, and <code>managed_object-&gt;get_ref_count</code> already reads 0 in the meantime. See <a href="api/types/REManagedObject.html#selfrelease">REManagedObject:release</a> for the details, which are the same for plugins.</li>
+</ul>
 <h3 id="example-of-using-native-sdk-functionality"><a class="header" href="#example-of-using-native-sdk-functionality">Example of using native SDK functionality</a></h3>
 <pre><code class="language-cpp">// Grabbing the game window size with a C++ call and invoke
 auto&amp; api = API::get();
